@@ -336,7 +336,9 @@
         { xIndex: 10, date: '2026-11-13', o: 28399.25, h: 28607.75, l: 27695.25, c: 28034.75, post: true },
         { xIndex: 11, date: '2026-11-16', o: 28062.50, h: 28279.25, l: 27234.75, c: 27284.25, post: true },
         { xIndex: 12, date: '2026-11-17', o: 27314.75, h: 27498.00, l: 26658.50, c: 27075.50, post: true },
-        { xIndex: 13, date: '2026-11-18', o: 27382.00, h: 27609.75, l: 26921.75, c: 27186.75, post: true }
+        { xIndex: 13, date: '2026-11-18', o: 27382.00, h: 27609.75, l: 26921.75, c: 27186.75, post: true },
+        { xIndex: 14, date: '2026-11-19', o: 27174.00, h: 27838.00, l: 26436.00, c: 26600.25, post: true },
+        { xIndex: 15, date: '2026-11-20', o: 26600.00, h: 26603.50, l: 24976.50, c: 25126.50, post: true }
       ];
 
       // Dummy dataset array with nulls on the right half so Chart.js scales the X-axis properly
@@ -566,7 +568,7 @@
           },
           scales: {
             y: {
-              min: 26500,
+              min: 24500,
               max: 29300,
               ticks: {
                 stepSize: 250,
@@ -604,7 +606,7 @@
       const btnZoomFull = document.getElementById('btnZoomFull');
 
       btnZoomActive.addEventListener('click', function() {
-        ndxChart.options.scales.y.min = 26500;
+        ndxChart.options.scales.y.min = 24500;
         ndxChart.options.scales.y.max = 29300;
         ndxChart.options.scales.y.ticks.stepSize = 250;
         btnZoomActive.classList.add('zoom-btn-active');
@@ -615,7 +617,7 @@
       });
 
       btnZoomFull.addEventListener('click', function() {
-        ndxChart.options.scales.y.min = 25800;
+        ndxChart.options.scales.y.min = 24000;
         ndxChart.options.scales.y.max = 30200;
         ndxChart.options.scales.y.ticks.stepSize = 500;
         btnZoomFull.classList.add('zoom-btn-active');

@@ -109,10 +109,10 @@
         <!-- Quick-Zoom Toggle Buttons -->
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button id="btnZoomActive" type="button" class="zoom-btn-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
-            Active Trading Zone ($910 – $1,220)
+            Active Trading Zone ($825 – $1,220)
           </button>
           <button id="btnZoomFull" type="button" class="zoom-btn-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
-            Full Levels Range ($900 – $1,470)
+            Full Levels Range ($800 – $1,470)
           </button>
         </div>
       </div>
@@ -328,7 +328,9 @@
         { xIndex: 10, date: '2026-11-13', o: 993.00, h: 1019.00, l: 993.00, c: 1007.60, post: true },
         { xIndex: 11, date: '2026-11-16', o: 997.50, h: 1007.00, l: 962.50, c: 973.90, post: true },
         { xIndex: 12, date: '2026-11-17', o: 971.00, h: 993.00, l: 963.50, c: 976.30, post: true },
-        { xIndex: 13, date: '2026-11-18', o: 974.00, h: 975.50, l: 940.00, c: 951.90, post: true }
+        { xIndex: 13, date: '2026-11-18', o: 974.00, h: 975.50, l: 940.00, c: 951.90, post: true },
+        { xIndex: 14, date: '2026-11-19', o: 951.00, h: 964.50, l: 905.50, c: 918.40, post: true },
+        { xIndex: 15, date: '2026-11-20', o: 906.00, h: 913.50, l: 873.00, c: 893.10, post: true }
       ];
 
       // Live Nov 13 intraday price marker on slot 10
@@ -594,7 +596,7 @@
           },
           scales: {
             y: {
-              min: 910,
+              min: 825,
               max: 1220,
               ticks: {
                 stepSize: 25,
@@ -632,7 +634,7 @@
       const btnZoomFull = document.getElementById('btnZoomFull');
 
       btnZoomActive.addEventListener('click', function() {
-        pazChart.options.scales.y.min = 910;
+        pazChart.options.scales.y.min = 825;
         pazChart.options.scales.y.max = 1220;
         pazChart.options.scales.y.ticks.stepSize = 25;
         btnZoomActive.classList.add('zoom-btn-active');
@@ -643,7 +645,7 @@
       });
 
       btnZoomFull.addEventListener('click', function() {
-        pazChart.options.scales.y.min = 900;
+        pazChart.options.scales.y.min = 800;
         pazChart.options.scales.y.max = 1470;
         pazChart.options.scales.y.ticks.stepSize = 50;
         btnZoomFull.classList.add('zoom-btn-active');

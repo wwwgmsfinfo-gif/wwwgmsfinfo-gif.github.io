@@ -115,7 +115,7 @@
         <!-- Quick-Zoom Toggle Buttons -->
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button id="btnZoomActive" type="button" class="zoom-btn-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
-            Active Trading Zone ($3,600 – $4,250)
+            Active Trading Zone ($3,400 – $4,250)
           </button>
           <button id="btnZoomFull" type="button" class="zoom-btn-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
             Full Levels Range ($3,500 – $4,800)
@@ -322,7 +322,9 @@
         { xIndex: 9, date: '2026-11-13', o: 3885.30, h: 3905.00, l: 3865.00, c: 3886.30 },
         { xIndex: 10, date: '2026-11-16', o: 3869.70, h: 3904.30, l: 3835.20, c: 3853.00, post: true },
         { xIndex: 11, date: '2026-11-17', o: 3859.50, h: 3894.00, l: 3839.20, c: 3864.20, post: true },
-        { xIndex: 12, date: '2026-11-18', o: 3855.20, h: 3859.30, l: 3721.80, c: 3741.90, post: true }
+        { xIndex: 12, date: '2026-11-18', o: 3855.20, h: 3859.30, l: 3721.80, c: 3741.90, post: true },
+        { xIndex: 13, date: '2026-11-19', o: 3730.30, h: 3759.50, l: 3620.60, c: 3685.50, post: true },
+        { xIndex: 14, date: '2026-11-20', o: 3633.80, h: 3638.10, l: 3502.90, c: 3515.40, post: true }
       ];
 
       const refPrice = 3892.50;
@@ -586,7 +588,7 @@
           },
           scales: {
             y: {
-              min: 3600,
+              min: 3400,
               max: 4250,
               ticks: {
                 stepSize: 100,
@@ -624,7 +626,7 @@
       const btnZoomFull = document.getElementById('btnZoomFull');
 
       btnZoomActive.addEventListener('click', function() {
-        assetChart.options.scales.y.min = 3600;
+        assetChart.options.scales.y.min = 3400;
         assetChart.options.scales.y.max = 4250;
         assetChart.options.scales.y.ticks.stepSize = 100;
         btnZoomActive.classList.add('zoom-btn-active');

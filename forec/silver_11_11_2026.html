@@ -315,7 +315,9 @@
         { xIndex: 11, date: '2026-11-13', o: 50.01, h: 50.72, l: 48.40, c: 49.12, post: true },
         { xIndex: 12, date: '2026-11-16', o: 48.40, h: 49.01, l: 46.46, c: 46.86, post: true },
         { xIndex: 13, date: '2026-11-17', o: 46.93, h: 47.92, l: 46.76, c: 47.36, post: true },
-        { xIndex: 14, date: '2026-11-18', o: 47.41, h: 47.53, l: 44.65, c: 45.06, post: true }
+        { xIndex: 14, date: '2026-11-18', o: 47.41, h: 47.53, l: 44.65, c: 45.06, post: true },
+        { xIndex: 15, date: '2026-11-19', o: 45.03, h: 45.78, l: 42.69, c: 44.36, post: true },
+        { xIndex: 16, date: '2026-11-20', o: 42.86, h: 43.18, l: 40.62, c: 41.07, post: true }
       ];
 
       // Dummy dataset array with nulls on the right half so Chart.js scales the X-axis properly
@@ -542,7 +544,7 @@
           },
           scales: {
             y: {
-              min: 44,
+              min: 38,
               max: 61.5,
               ticks: {
                 stepSize: 2.0,
@@ -580,7 +582,7 @@
       const btnZoomFull = document.getElementById('btnZoomFull');
 
       btnZoomActive.addEventListener('click', function() {
-        sizChart.options.scales.y.min = 44;
+        sizChart.options.scales.y.min = 38;
         sizChart.options.scales.y.max = 61.5;
         sizChart.options.scales.y.ticks.stepSize = 2.0;
         btnZoomActive.classList.add('zoom-btn-active');
@@ -591,7 +593,7 @@
       });
 
       btnZoomFull.addEventListener('click', function() {
-        sizChart.options.scales.y.min = 44;
+        sizChart.options.scales.y.min = 36;
         sizChart.options.scales.y.max = 72;
         sizChart.options.scales.y.ticks.stepSize = 4.0;
         btnZoomFull.classList.add('zoom-btn-active');

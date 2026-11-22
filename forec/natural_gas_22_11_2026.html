@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>natural_gas_22.11.2026</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js v4.4.1 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+      height: 560px;
+    }
+    @media (max-width: 640px) {
+      .chart-wrapper {
+        height: 460px;
+      }
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .zoom-btn-active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .zoom-btn-inactive {
+      background-color: #ffffff;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+    .zoom-btn-inactive:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="antialiased py-4 sm:py-6 px-3 sm:px-6 lg:px-8">
+
+  <!-- Main Container -->
+  <div class="max-w-6xl mx-auto space-y-5 sm:space-y-6">
+
+    <!-- Top Freshness Verification Banner -->
+    <div class="bg-slate-800 text-slate-100 text-xs font-mono px-4 py-2 rounded-lg flex flex-col sm:flex-row justify-between items-center gap-1 shadow-sm">
+      <span>[SYSTEM] reports_today generated: 2026-11-22 09:55 UTC</span>
+      <span class="text-emerald-400 font-semibold">FRESHNESS CHECK: PASSED (Reporting for Window: Nov 24–Dec 2, 2026)</span>
+    </div>
+
+    <!-- Executive Header Card with Prominent Safe Trading Gateway Bar -->
+    <header class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              FORECAST: UP / SHORT-SQUEEZE BREAKOUT (ABOVE $3.330 BANK TOWARD $3.500 CALL WALL) • 55%
+            </span>
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">HENRY HUB NATURAL GAS • NGZ26 (NYMEX)</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
+            NATURAL GAS (NGZ26) — 1–1.5 Week Forecast (Nov 24–Dec 2, 2026)
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 font-medium">
+            Last Settled Close (Nov 20): <span class="text-slate-900 font-bold">$3.411 / MMBtu</span> <span class="text-emerald-600 font-semibold">(+4.4% 1d • +5.6% 5d • +3.5% 10d • +17.7% 21d)</span> | Live Session: <span class="text-slate-700 font-semibold">Weekend Close (No Active Bar)</span> | Window: <span class="text-slate-800 font-semibold">Days 2–10 (Nov 24–Dec 2, 2026)</span>
+          </p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs text-slate-600 flex flex-col sm:items-end gap-1 shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="font-semibold text-slate-800">Target Zone:</span>
+            <span class="font-bold text-emerald-700">$3.500 – $3.650 (+2.6% … +7.0%)</span>
+          </div>
+          <div class="text-slate-500">
+            Invalidation Level: <span class="font-semibold text-rose-700">Daily Close &lt; $3.200 (-6.2%)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prominent Safe Trading Gateway Bar -->
+      <div class="bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-blue-950">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white font-bold text-xs shrink-0">P</span>
+          <div>
+            <span class="font-bold">Safe Trading Gateway (Natural Gas &amp; Commodities on PrivateX):</span>
+            <a href="https://privatex.trade" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-blue-700 hover:underline break-all ml-1">
+              https://privatex.trade
+            </a>
+          </div>
+        </div>
+        <a href="https://privatex.trade" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold tracking-wide transition shadow-sm shrink-0">
+          Open Safe Trade on PrivateX &rarr;
+        </a>
+      </div>
+    </header>
+
+    <!-- CHART SECTION -->
+    <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight uppercase">
+            CHART — NGZ26 Daily Candlesticks (Left Half), Forecast Target Band &amp; Option / Volume Bank Levels
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">Static candlestick display: Last 10 completed sessions (Nov 9 – Nov 20) occupy the left half; right half is reserved for the Nov 23–Dec 4 forecast window</p>
+        </div>
+        <!-- Quick-Zoom Toggle Buttons -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btnZoomActive" type="button" class="zoom-btn-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+            Active Trading Zone ($2.95 – $3.95)
+          </button>
+          <button id="btnZoomFull" type="button" class="zoom-btn-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+            Full Levels Range ($2.65 – $4.15)
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-Item Legend Box Above the Chart -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-slate-700">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-0.5 shrink-0">
+            <span class="w-2.5 h-3.5 bg-[#16a34a] border border-[#15803d] inline-block"></span>
+            <span class="w-2.5 h-3.5 bg-[#dc2626] border border-[#b91c1c] inline-block"></span>
+          </span>
+          <span>Candlesticks (Left Half): <strong class="font-semibold">NGZ26 Daily OHLC (Nov 9 – Nov 20, Settled at $3.411)</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-4 h-3.5 bg-emerald-500/20 border border-[#15803d] rounded-sm inline-block shrink-0"></span>
+          <span>Light-Green Band: <strong class="font-semibold">Forecast Target Zone ($3.500 – $3.650)</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-0 border-t-[3px] border-solid border-[#dc2626] inline-block shrink-0"></span>
+          <span>Red Solid Line: <strong class="font-semibold">Call Option Walls ($3.50 [2,327 OI], $3.85 [1,944 OI], $4.00 [1,190 OI])</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-0 border-t-[2.5px] border-solid border-[#16a34a] inline-block shrink-0"></span>
+          <span>Green Solid Line: <strong class="font-semibold">Put Option Walls ($3.15 [951 Calc OI], $3.00 [395 OI], $2.75 [562 OI])</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-0 border-t-2 border-dashed border-[#9333ea] inline-block shrink-0"></span>
+          <span>Purple Dashed Line: <strong class="font-semibold">3M 80% Volume Bank ($2.845 Lower / $3.330 Upper)</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-0 border-t-2 border-dotted border-[#dc2626] inline-block shrink-0"></span>
+          <span>Red Dotted Line: <strong class="font-semibold">Bullish Scenario Invalidation ($3.200)</strong></span>
+        </div>
+      </div>
+
+      <!-- Static Candlestick Chart Canvas -->
+      <div class="chart-wrapper">
+        <canvas id="ngzChart"></canvas>
+      </div>
+    </section>
+
+    <!-- 1. FORECAST (1–1.5 WEEKS) -->
+    <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+        1. Forecast (1–1.5 Weeks: Nov 24–Dec 2, 2026)
+      </h2>
+
+      <!-- Summary KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+          <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.1 Scenario Probabilities</div>
+          <div class="text-sm font-bold text-slate-900">
+            UP (Squeeze) <span class="text-emerald-600">55%</span> · FLAT <span class="text-amber-600">25%</span> · DOWN <span class="text-rose-600">20%</span>
+          </div>
+          <div class="text-xs text-slate-500 mt-0.5">Breakout above $3.330 Bank &amp; Cold Revisions vs High Storage</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+          <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.2 Target Range</div>
+          <div class="text-sm font-bold text-emerald-700">
+            $3.500 – $3.650 / MMBtu
+          </div>
+          <div class="text-xs text-slate-600 mt-0.5">+2.6% to +7.0% vs $3.411 Settle | Probing $3.500 Call Wall</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+          <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.3 Key Structural Pivot</div>
+          <div class="text-sm font-bold text-purple-700">$3.330 Upper 3M Volume Bank</div>
+          <div class="text-xs text-slate-600 mt-0.5">Fresh breakout (pos 1.17) turns former resistance into support</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+          <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.4 Scenario Invalidation</div>
+          <div class="text-sm font-bold text-rose-700">Daily Close &lt; $3.200</div>
+          <div class="text-xs text-slate-600 mt-0.5">Fails breakout &amp; breaks Nov 17–19 support (-6.2% buffer)</div>
+        </div>
+      </div>
+
+      <!-- Detailed Level & Scenario Argumentation -->
+      <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+        <p>
+          <strong class="text-slate-900">Analytical Forecast:</strong> Front-month NYMEX Henry Hub Natural Gas (<code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">NGZ26</code>) settled at <strong>$3.411/MMBtu</strong> on November 20 (<strong>+4.4% 1d</strong>, <strong>+5.6% 5d</strong>, <strong>+17.7% 21d</strong>), posting a fresh 66-session high and decisively breaking above the <strong>$3.330 upper 3-month volume bank</strong> (position <code class="font-mono text-xs">1.17</code>). Over the Days 2–10 window (Nov 24–Dec 2, 2026), our primary scenario (<strong>55% probability</strong>) projects a short-squeeze continuation into the <strong>$3.500–$3.650/MMBtu target zone</strong> (+2.6% to +7.0%) as price probes the major <strong>$3.500 Call Wall (2,327 OI)</strong>. Three aligned catalysts drive this upside: (1) <strong>Acute pre-expiry positioning squeeze</strong>, with Money Managers still heavily trapped net short at <strong>-211,476 contracts (4th annual percentile)</strong> heading into the Nov 24 <code class="font-mono text-xs">ONZ26</code> options expiration and Nov 25 <code class="font-mono text-xs">NGZ26</code> futures expiration—forcing a steep <strong>+9.9% contango roll</strong> into January <code class="font-mono text-xs">NGF27</code> ($3.75)—while Commercial Producers flipped net long (<strong>+17,530</strong>) and Swap Dealers hold <strong>+244,442 net long</strong>; (2) <strong>Sharp cold weather revisions</strong>, with 7-day cumulative HDDs revised up <strong>+12.3% to 137 HDDs</strong> and 7-day gas demand up <strong>+10.9% to 207,490 MMcf</strong>, peaking at <strong>24 HDDs on Nov 25–26</strong>; and (3) <strong>Structural export and global tightness</strong>, led by record US LNG feedgas at <strong>21.6 Bcf/d</strong> (BNEF), FERC approval of Cheniere's Sabine Pass expansion, and EU underground storage sitting at just <strong>69.6% full (-17.9 pp vs 5-yr avg)</strong>. A secondary consolidation scenario (<strong>25% probability</strong>) keeps price range-bound between <strong>$3.250 and $3.500</strong> as elevated US working storage (<strong>3,882 Bcf</strong>, +80 Bcf vs 5-yr avg) and robust dry gas production (<strong>112.7 Bcf/d</strong>) cap upside momentum. A bearish invalidation scenario (<strong>20% probability</strong>) is triggered by a daily close below <strong>$3.200</strong> (-6.2%), negating the volume-bank breakout and exposing the <strong>$3.150 Put Support Cluster</strong>. Execution routing: <a href="https://privatex.trade" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-semibold underline">https://privatex.trade</a>.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg p-3">
+          <strong class="text-slate-900">External Analysts:</strong> Institutional views remain split between seasonal supply weight and immediate expiry squeeze risk. In its November Short-Term Energy Outlook (STEO), the <em>U.S. EIA</em> projects a modest <strong>$2.87/MMBtu</strong> Nov–Mar winter average and <strong>$2.88/MMBtu</strong> for 2027, anchored by <strong>113 Bcf/d</strong> 2026 dry gas output. <em>SynMax</em>, which modeled a +24 Bcf build vs the +20 Bcf actual print, anticipates an imminent transition to withdrawals with a flat <strong>-1 Bcf</strong> for the week ended Nov 20 and <strong>-9 Bcf</strong> for the week ended Nov 27. Meanwhile, <em>Barchart</em> and trading desks emphasize that near-7-year record speculative short positioning combined with <strong>21.6 Bcf/d</strong> LNG feedgas creates acute upside short-squeeze risk directly into <code class="font-mono text-xs">NGZ26</code> expiration.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. WHY / FUNDAMENTAL & MICROSTRUCTURE BREAKDOWN -->
+    <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+        2. Why (Fundamental &amp; Microstructure Breakdown)
+      </h2>
+
+      <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+          <strong class="text-slate-900 block mb-1">2.1 Fundamental Drivers &amp; Macro Primacy (Storage, Weather Revisions, Production &amp; Global LNG):</strong>
+          <ul class="space-y-1.5">
+            <li><strong>EIA Underground Storage (Week Ended Nov 13):</strong> Working gas rose by <strong>+20 Bcf</strong> (bullish miss vs +25 Bcf consensus) to <strong>3,882 Bcf</strong> (<strong>92nd annual percentile</strong>), sitting <strong>+80 Bcf (+2.1%) above the 5-year average</strong> but <strong>-66 Bcf (-1.6%) below last year</strong>. Regional stocks: East <strong>938 Bcf</strong>, Midwest <strong>1,128 Bcf</strong>, South Central Non-Salt <strong>925 Bcf</strong>, and Salt Caverns <strong>323 Bcf</strong>.</li>
+            <li><strong>Weather &amp; Heating Demand Revisions:</strong> 7-day cumulative HDD forecasts were revised up <strong>+12.3% to 137 HDDs</strong>, lifting 7-day gas demand <strong>+10.9% to 207,490 MMcf</strong> (peaking at 24 HDDs on Nov 25–26). Notably, the 14-day HDD model carries a systematic warm bias, under-predicting realized cold by <strong>0.9 HDD/day</strong> on average.</li>
+            <li><strong>Production, LNG &amp; Global/Macro Context:</strong> Lower 48 dry gas production remains elevated at <strong>112.7 Bcf/d</strong> (Baker Hughes US gas rigs edged up <strong>+1 to 128</strong>), but record US LNG feedgas at <strong>21.6 Bcf/d</strong> absorbs surplus molecules. In Europe, GIE AGSI+ storage stands at just <strong>69.6% full (-17.9 pp vs 5-yr avg)</strong>, keeping TTF/JKM benchmarks elevated near <strong>$27.3–$27.6/MMBtu</strong>. Broader macro risk aversion remains high (<code class="font-mono text-xs">DXY 103.96</code>, <code class="font-mono text-xs">DFII10 2.88%</code>, <code class="font-mono text-xs">DGS10 5.04%</code>, <code class="font-mono text-xs">VIX 28.44</code>).</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+          <strong class="text-slate-900 block mb-1">2.2 Open Interest (OI), COT Positioning, Option Walls &amp; Curve Structure:</strong>
+          <ul class="space-y-1.5">
+            <li><strong>CFTC COT Positioning (Nov 17):</strong> Total OI stands at <strong>1,649,352</strong> (-2.8% 1w; spread share <strong>51.9%</strong>). <code class="font-mono text-xs">Money Managers</code> trimmed 13,019 shorts but remain deeply net short at <strong>-211,476 (4th %ile)</strong>. <code class="font-mono text-xs">Other Large Reportables</code> extended net shorts by 17,031 to <strong>-52,116 (91st %ile)</strong>. Conversely, <code class="font-mono text-xs">Producers</code> flipped net long to <strong>+17,530 (87th %ile)</strong> and <code class="font-mono text-xs">Swap Dealers</code> hold <strong>+244,442 net long (96th %ile)</strong>.</li>
+            <li><strong>Option Walls (as of Nov 18):</strong> Put/Call OI on comparable expiries rose to <strong>2.06 (+0.40)</strong>. Major overhead Call Walls sit at <strong>$3.50 (2,327 OI ONG27)</strong>, <strong>$3.85 (1,944 OI)</strong>, and <strong>$4.00 (1,190 OI)</strong>. Downside Put support is reinforced at <strong>$3.15</strong> (built +175 to 367 OI ONF27; <strong>951 calc OI</strong>), <strong>$3.00 (395 OI)</strong>, and <strong>$2.75 (562 OI)</strong>.</li>
+            <li><strong>Futures Curve Structure:</strong> <code class="font-mono text-xs">NGZ26</code> ($3.41) trades in steep <strong>+9.9% contango</strong> to peak-winter January <code class="font-mono text-xs">NGF27</code> (<strong>$3.75</strong>), before stepping down to February <code class="font-mono text-xs">NGG27</code> (<strong>$3.28</strong>) and dropping sharply into spring (<code class="font-mono text-xs">NGH27</code> <strong>$2.52, -26.1%</strong>).</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+          <strong class="text-slate-900 block mb-1">2.3 Cross-Asset &amp; Relative Value Context (Mandatory Check):</strong>
+          Natural Gas (<code class="font-mono text-xs">NGZ26</code>, <strong>+17.7% 21d</strong>) outperformed the <strong>Nasdaq-100</strong> (<code class="font-mono text-xs">25,126</code>, -11.9% 21d) by an extraordinary <strong>+29.6 percentage points</strong>. It also decoupled decisively from crude oil (<code class="font-mono text-xs">WTI $83.98</code>, <strong>-19.3% 21d</strong>; <code class="font-mono text-xs">Brent $92.57</code>, <strong>-18.4% 21d</strong>), insulated by domestic winter heating demand, AI/SpaceX <strong>$2.8B gas power plant demand</strong>, and record LNG export flows.
+        </div>
+
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+          <strong class="text-slate-900 block mb-1">2.4 Subordinate Technical Confirmation (Auxiliary Timing):</strong>
+          Momentum and flow indicators confirm the breakout: <code class="font-mono text-xs">RSI(14) = 61.70</code> (94th %ile, rising) and <code class="font-mono text-xs">MFI(14) = 65.50</code> (90th %ile), yielding a positive <strong><code class="font-mono text-xs">MFI minus RSI = +3.8</code></strong> ("money and price agree"). Price trades <strong>+11.30% above its 20-day SMA</strong> and <strong>+11.80% above its 50-day SMA</strong>, backed by a fresh <strong>SMA20/SMA50 golden cross (0 sessions ago)</strong>. Volatility is elevated (<code class="font-mono text-xs">ATR(14) = 5.14%</code>, 93rd %ile; 3M typical daily move <strong>2.11%</strong>).
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. UPCOMING EVENTS & TRIGGERS -->
+    <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+        3. Upcoming Events &amp; Triggers (Nov 24–Dec 2, 2026)
+      </h2>
+      <div class="table-wrap">
+        <table class="w-full text-sm text-left border-collapse min-w-[720px]">
+          <thead>
+            <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 font-semibold">
+              <th class="py-3 px-4">Event / Release</th>
+              <th class="py-3 px-4">Market Impact &amp; Transmission Mechanism for NGZ26</th>
+              <th class="py-3 px-4 whitespace-nowrap">Date</th>
+              <th class="py-3 px-4">Impact</th>
+              <th class="py-3 px-4">Reference / Prior</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr class="hover:bg-slate-50/80 bg-rose-50/30">
+              <td class="py-3 px-4 font-semibold text-slate-900">NOAA CPC 6–10 &amp; 8–14 Day Temperature Outlooks &amp; Daily LNG Feedgas Flows</td>
+              <td class="py-3 px-4">High-frequency weather model runs and terminal nominations; sustained cold revisions (&gt;137 HDDs) and LNG flows above 21.6 Bcf/d directly fuel the breakout above $3.330.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">Daily</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+              <td class="py-3 px-4">137 HDDs (+12.3% rev) / 21.6 Bcf/d LNG</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 bg-amber-50/30">
+              <td class="py-3 px-4 font-semibold text-slate-900">NYMEX December Natural Gas Options (ONZ26) Expiration</td>
+              <td class="py-3 px-4">Dealer gamma un-pinning around the $3.50 Call Wall and $3.15 Put Cluster on the session immediately preceding December futures termination.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-11-24</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+              <td class="py-3 px-4">$3.50 Call Wall (2,327 OI ONG27) / $3.15 Put Cluster</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 bg-rose-50/30">
+              <td class="py-3 px-4 font-semibold text-slate-900">NYMEX December Natural Gas Futures (NGZ26) Expiration &amp; Early EIA Weekly Storage Report (wk ended Nov 20)</td>
+              <td class="py-3 px-4">Final settlement of NGZ26 and forced roll into peak-winter January NGF27 (+9.9% contango), colliding with the pre-holiday EIA storage print expected to flip toward withdrawals.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-11-25</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+              <td class="py-3 px-4">Prior: +20 Bcf to 3,882 Bcf; NGZ26 $3.41 vs NGF27 $3.75 (+9.9% roll)</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4 font-semibold text-slate-900">CFTC Commitments of Traders (COT) Report &amp; Baker Hughes Rig Count (Holiday Schedule)</td>
+              <td class="py-3 px-4">Tracks speculative short-covering progress following the breakout to $3.411 and monitors producer drilling discipline after gas rigs ticked up +1 to 128.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-11-27</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+              <td class="py-3 px-4">MM Net Short -211,476 (4th %ile) / 128 Gas Rigs (+1 w/w)</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4 font-semibold text-slate-900">EU Gas Storage Mandate Backstop Assessment (GIE AGSI+)</td>
+              <td class="py-3 px-4">Evaluates European winter inventory deficits; storage running -17.9 pp below the 5-year norm sustains strong TTF/JKM spreads and maximum US LNG export pull.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-01</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+              <td class="py-3 px-4">EU Storage 69.6% full (-17.9 pp vs 5-yr avg)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Static Chart.js Candlestick & Levels Script (Left Half Candlesticks / Right Half Reserved) -->
+  <script>
+    window.onload = function() {
+      // 20 total X-axis slots:
+      // Indices 0..9 (Left Half) = 10 completed sessions (2026-11-09 to 2026-11-20)
+      // Indices 10..19 (Right Half) = 10 reserved forecast slots (2026-11-23 to 2026-12-04)
+      const labels = [
+        '2026-11-09', '2026-11-10', '2026-11-11', '2026-11-12', '2026-11-13',
+        '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20',
+        '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27',
+        '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04'
+      ];
+
+      // Verified NGZ26 Daily OHLC Series (Nov 9 – Nov 20, 2026)
+      const ohlcData = [
+        { xIndex: 0, date: '2026-11-09', o: 2.998, h: 3.245, l: 2.990, c: 3.218 },
+        { xIndex: 1, date: '2026-11-10', o: 3.218, h: 3.318, l: 3.205, c: 3.296 },
+        { xIndex: 2, date: '2026-11-11', o: 3.296, h: 3.305, l: 3.195, c: 3.215 },
+        { xIndex: 3, date: '2026-11-12', o: 3.215, h: 3.352, l: 3.208, c: 3.340 },
+        { xIndex: 4, date: '2026-11-13', o: 3.340, h: 3.348, l: 3.215, c: 3.230 },
+        { xIndex: 5, date: '2026-11-16', o: 3.230, h: 3.240, l: 3.105, c: 3.122 },
+        { xIndex: 6, date: '2026-11-17', o: 3.122, h: 3.225, l: 3.110, c: 3.208 },
+        { xIndex: 7, date: '2026-11-18', o: 3.208, h: 3.385, l: 3.195, c: 3.372 },
+        { xIndex: 8, date: '2026-11-19', o: 3.372, h: 3.380, l: 3.248, c: 3.268 },
+        { xIndex: 9, date: '2026-11-20', o: 3.268, h: 3.428, l: 3.255, c: 3.411 }
+      ];
+
+      const closePlaceholders = labels.map((_, idx) => {
+        const found = ohlcData.find(d => d.xIndex === idx);
+        return found ? found.c : null;
+      });
+
+      // Horizontal structural, option wall, volume bank, and forecast levels
+      const horizontalLevels = [
+        { price: 4.000, label: '$4.000 Call Wall (1,190 OI, +17.3%)', color: '#dc2626', width: 2.4, dash: [] },
+        { price: 3.850, label: '$3.850 Major Call Wall (1,944 OI, +12.9%)', color: '#dc2626', width: 2.8, dash: [] },
+        { price: 3.650, label: '$3.650 Upper Target (+7.0%)', color: '#15803d', width: 2.0, dash: [4, 4] },
+        { price: 3.500, label: '$3.500 Major Call Wall / Lower Target (2,327 OI, +2.6%)', color: '#dc2626', width: 3.2, dash: [] },
+        { price: 3.330, label: '$3.330 Upper 3M Volume Bank (-2.4%, Broken)', color: '#9333ea', width: 2.5, dash: [6, 4] },
+        { price: 3.200, label: '$3.200 Invalidation Level (-6.2%)', color: '#dc2626', width: 2.2, dash: [2, 4] },
+        { price: 3.150, label: '$3.150 Put Support Cluster (951 Calc OI, -7.7%)', color: '#16a34a', width: 2.2, dash: [] },
+        { price: 3.000, label: '$3.000 Put Wall Support (395 OI, -12.0%)', color: '#16a34a', width: 2.4, dash: [] },
+        { price: 2.845, label: '$2.845 Lower 3M Volume Bank (-16.6%)', color: '#9333ea', width: 2.4, dash: [6, 4] },
+        { price: 2.750, label: '$2.750 Put Wall Support (562 OI, -19.4%)', color: '#16a34a', width: 2.6, dash: [] }
+      ];
+
+      function drawRoundedRect(ctx, x, y, width, height, radius) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+
+      const staticCandlesAndLevelsPlugin = {
+        id: 'staticCandlesAndLevelsPlugin',
+        beforeLayout(chart) {
+          const isMobile = window.innerWidth < 640;
+          chart.options.layout.padding.right = isMobile ? 12 : 250;
+        },
+        beforeDatasetsDraw(chart) {
+          const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+          ctx.save();
+
+          // 1. Subtle background tint on the Right Half (indices 10..19) for reserved forecast window
+          const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+          ctx.fillStyle = 'rgba(241, 245, 249, 0.45)';
+          ctx.fillRect(xDivider, top, right - xDivider, bottom - top);
+
+          // Vertical dashed divider between index 9 and 10
+          ctx.beginPath();
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([4, 4]);
+          ctx.moveTo(xDivider, top);
+          ctx.lineTo(xDivider, bottom);
+          ctx.stroke();
+
+          // 2. Shaded Light-Green Forecast Target Zone ($3.500 – $3.650)
+          const yTopTarget = y.getPixelForValue(3.650);
+          const yBottomTarget = y.getPixelForValue(3.500);
+          const clampTop = Math.max(top, Math.min(bottom, yTopTarget));
+          const clampBottom = Math.max(top, Math.min(bottom, yBottomTarget));
+          if (clampBottom > clampTop) {
+            ctx.fillStyle = 'rgba(34, 197, 94, 0.18)';
+            ctx.fillRect(left, clampTop, right - left, clampBottom - clampTop);
+          }
+
+          // 3. Draw Horizontal Option Walls, Volume Bank Boundaries, and Target/Invalidation Lines
+          const visibleLevels = horizontalLevels
+            .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+            .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+            .sort((a, b) => a.yPos - b.yPos);
+
+          visibleLevels.forEach(lvl => {
+            ctx.beginPath();
+            ctx.strokeStyle = lvl.color;
+            ctx.lineWidth = lvl.width;
+            ctx.setLineDash(lvl.dash);
+            ctx.moveTo(left, lvl.yPos);
+            ctx.lineTo(right, lvl.yPos);
+            ctx.stroke();
+          });
+
+          // 4. Draw OHLC Candlesticks strictly in the Left Half (indices 0..9)
+          const slotWidth = x.getPixelForValue(1) - x.getPixelForValue(0);
+          const candleWidth = Math.max(6, Math.min(22, slotWidth * 0.58));
+
+          ohlcData.forEach(d => {
+            const xCenter = x.getPixelForValue(d.xIndex);
+            const yHigh = y.getPixelForValue(d.h);
+            const yLow = y.getPixelForValue(d.l);
+            const yOpen = y.getPixelForValue(d.o);
+            const yClose = y.getPixelForValue(d.c);
+
+            const isBull = d.c >= d.o;
+            const fillColor = isBull ? '#16a34a' : '#dc2626';
+            const borderColor = isBull ? '#15803d' : '#b91c1c';
+
+            // High-Low Wick
+            ctx.beginPath();
+            ctx.setLineDash([]);
+            ctx.strokeStyle = borderColor;
+            ctx.lineWidth = 1.5;
+            ctx.moveTo(xCenter, yHigh);
+            ctx.lineTo(xCenter, yLow);
+            ctx.stroke();
+
+            // Open-Close Body
+            const bodyTop = Math.min(yOpen, yClose);
+            const bodyBottom = Math.max(yOpen, yClose);
+            const bodyHeight = Math.max(2, bodyBottom - bodyTop);
+
+            ctx.fillStyle = fillColor;
+            ctx.fillRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+            ctx.strokeStyle = borderColor;
+            ctx.lineWidth = 1.2;
+            ctx.strokeRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+          });
+
+          ctx.restore();
+        },
+        afterDatasetsDraw(chart) {
+          const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+          const isMobile = window.innerWidth < 640;
+          ctx.save();
+
+          // Section watermark headers
+          const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+          ctx.font = '600 10px Inter, sans-serif';
+          ctx.fillStyle = '#64748b';
+          ctx.textAlign = 'left';
+          ctx.fillText('ACTUAL SESSIONS (NOV 9 – NOV 20)', left + 8, top + 14);
+          ctx.fillText('FORECAST WINDOW / RESERVED SPACE', xDivider + 10, top + 14);
+
+          // Right-Margin Level Labels with Anti-Collision Spacing
+          ctx.font = isMobile ? '600 10px Inter, sans-serif' : '600 11px Inter, sans-serif';
+          ctx.textBaseline = 'middle';
+
+          const visibleLevels = horizontalLevels
+            .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+            .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+            .sort((a, b) => a.yPos - b.yPos);
+
+          const minLabelGap = isMobile ? 14 : 15;
+          for (let i = 0; i < visibleLevels.length; i++) {
+            if (i === 0) {
+              visibleLevels[i].labelY = Math.max(top + 8, visibleLevels[i].yPos);
+            } else {
+              visibleLevels[i].labelY = Math.max(
+                visibleLevels[i].yPos,
+                visibleLevels[i - 1].labelY + minLabelGap
+              );
+            }
+          }
+
+          visibleLevels.forEach(lvl => {
+            if (!isMobile) {
+              if (Math.abs(lvl.labelY - lvl.yPos) > 2) {
+                ctx.beginPath();
+                ctx.setLineDash([]);
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = lvl.color;
+                ctx.moveTo(right, lvl.yPos);
+                ctx.lineTo(right + 6, lvl.labelY);
+                ctx.stroke();
+              }
+              ctx.textAlign = 'left';
+              ctx.fillStyle = lvl.color;
+              ctx.fillText(lvl.label, right + 9, lvl.labelY);
+            } else {
+              ctx.textAlign = 'right';
+              const textWidth = ctx.measureText(lvl.label).width;
+              const pillPaddingX = 5;
+              const pillHeight = 13;
+              const pillX = right - 6 - textWidth - pillPaddingX;
+              const pillY = lvl.labelY - pillHeight / 2;
+
+              drawRoundedRect(ctx, pillX, pillY, textWidth + pillPaddingX * 2, pillHeight, 3);
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+              ctx.fill();
+
+              ctx.fillStyle = lvl.color;
+              ctx.fillText(lvl.label, right - 6, lvl.labelY);
+            }
+          });
+
+          ctx.restore();
+        }
+      };
+
+      const ctx = document.getElementById('ngzChart').getContext('2d');
+
+      const ngzChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'NGZ26 Close',
+            data: closePlaceholders,
+            borderColor: 'transparent',
+            backgroundColor: 'transparent',
+            pointRadius: 0,
+            pointHoverRadius: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          events: [],
+          layout: {
+            padding: {
+              right: window.innerWidth < 640 ? 12 : 250,
+              top: 16,
+              bottom: 10,
+              left: 4
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { enabled: false }
+          },
+          scales: {
+            y: {
+              min: 2.95,
+              max: 3.95,
+              ticks: {
+                stepSize: 0.10,
+                callback: (val) => '$' + val.toFixed(2)
+              },
+              title: {
+                display: true,
+                text: 'Price (USD / MMBtu)',
+                font: { weight: '600' }
+              },
+              grid: { color: '#f1f5f9' }
+            },
+            x: {
+              offset: true,
+              ticks: {
+                maxRotation: 45,
+                minRotation: 0,
+                callback: function(value, index) {
+                  return index < 10 ? labels[index] : '';
+                }
+              },
+              title: {
+                display: true,
+                text: 'Trading Session (Left Half: Historical OHLC | Right Half: Reserved Forecast Space)',
+                font: { weight: '600' }
+              },
+              grid: { color: '#f1f5f9' }
+            }
+          }
+        },
+        plugins: [staticCandlesAndLevelsPlugin]
+      });
+
+      const btnZoomActive = document.getElementById('btnZoomActive');
+      const btnZoomFull = document.getElementById('btnZoomFull');
+
+      btnZoomActive.addEventListener('click', function() {
+        ngzChart.options.scales.y.min = 2.95;
+        ngzChart.options.scales.y.max = 3.95;
+        ngzChart.options.scales.y.ticks.stepSize = 0.10;
+        btnZoomActive.classList.add('zoom-btn-active');
+        btnZoomActive.classList.remove('zoom-btn-inactive');
+        btnZoomFull.classList.remove('zoom-btn-active');
+        btnZoomFull.classList.add('zoom-btn-inactive');
+        ngzChart.update();
+      });
+
+      btnZoomFull.addEventListener('click', function() {
+        ngzChart.options.scales.y.min = 2.65;
+        ngzChart.options.scales.y.max = 4.15;
+        ngzChart.options.scales.y.ticks.stepSize = 0.15;
+        btnZoomFull.classList.add('zoom-btn-active');
+        btnZoomFull.classList.remove('zoom-btn-inactive');
+        btnZoomActive.classList.remove('zoom-btn-active');
+        btnZoomActive.classList.add('zoom-btn-inactive');
+        ngzChart.update();
+      });
+    };
+  </script>
+</body>
+</html>
