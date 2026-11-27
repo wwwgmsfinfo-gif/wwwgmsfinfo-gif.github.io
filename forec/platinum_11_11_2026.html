@@ -102,7 +102,7 @@
         <!-- Quick-Zoom Toggle Buttons -->
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button id="btnZoomActive" type="button" class="zoom-btn-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
-            Active Trading Zone ($1,250 – $1,720)
+            Active Trading Zone ($1,175 – $1,720)
           </button>
           <button id="btnZoomFull" type="button" class="zoom-btn-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
             Full Levels Range ($1,200 – $1,970)
@@ -320,7 +320,10 @@
         { xIndex: 13, date: '2026-11-17', o: 1451.10, h: 1478.70, l: 1416.50, c: 1426.50, post: true },
         { xIndex: 14, date: '2026-11-18', o: 1423.70, h: 1431.70, l: 1354.90, c: 1361.00, post: true },
         { xIndex: 15, date: '2026-11-19', o: 1364.70, h: 1383.60, l: 1333.30, c: 1347.50, post: true },
-        { xIndex: 16, date: '2026-11-20', o: 1336.70, h: 1340.30, l: 1279.30, c: 1289.60, post: true }
+        { xIndex: 16, date: '2026-11-20', o: 1336.70, h: 1340.30, l: 1279.30, c: 1289.60, post: true },
+        { xIndex: 17, date: '2026-11-23', o: 1292.50, h: 1342.00, l: 1285.60, c: 1324.20, post: true },
+        { xIndex: 18, date: '2026-11-24', o: 1311.50, h: 1324.40, l: 1248.70, c: 1257.80, post: true },
+        { xIndex: 19, date: '2026-11-25', o: 1257.50, h: 1271.80, l: 1202.70, c: 1242.40, post: true }
       ];
 
       const closePlaceholders = labels.map((_, idx) => {
@@ -538,7 +541,7 @@
           },
           scales: {
             y: {
-              min: 1250,
+              min: 1175,
               max: 1720,
               ticks: {
                 stepSize: 25,
@@ -576,7 +579,7 @@
       const btnZoomFull = document.getElementById('btnZoomFull');
 
       btnZoomActive.addEventListener('click', function() {
-        plfChart.options.scales.y.min = 1250;
+        plfChart.options.scales.y.min = 1175;
         plfChart.options.scales.y.max = 1720;
         plfChart.options.scales.y.ticks.stepSize = 25;
         btnZoomActive.classList.add('zoom-btn-active');

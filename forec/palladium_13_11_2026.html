@@ -109,7 +109,7 @@
         <!-- Quick-Zoom Toggle Buttons -->
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button id="btnZoomActive" type="button" class="zoom-btn-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
-            Active Trading Zone ($825 – $1,220)
+            Active Trading Zone ($775 – $1,220)
           </button>
           <button id="btnZoomFull" type="button" class="zoom-btn-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
             Full Levels Range ($800 – $1,470)
@@ -330,7 +330,10 @@
         { xIndex: 12, date: '2026-11-17', o: 971.00, h: 993.00, l: 963.50, c: 976.30, post: true },
         { xIndex: 13, date: '2026-11-18', o: 974.00, h: 975.50, l: 940.00, c: 951.90, post: true },
         { xIndex: 14, date: '2026-11-19', o: 951.00, h: 964.50, l: 905.50, c: 918.40, post: true },
-        { xIndex: 15, date: '2026-11-20', o: 906.00, h: 913.50, l: 873.00, c: 893.10, post: true }
+        { xIndex: 15, date: '2026-11-20', o: 906.00, h: 913.50, l: 873.00, c: 893.10, post: true },
+        { xIndex: 16, date: '2026-11-23', o: 896.50, h: 911.50, l: 888.00, c: 896.40, post: true },
+        { xIndex: 17, date: '2026-11-24', o: 895.00, h: 906.00, l: 852.50, c: 860.70, post: true },
+        { xIndex: 18, date: '2026-11-25', o: 857.00, h: 867.50, l: 807.50, c: 832.80, post: true }
       ];
 
       // Live Nov 13 intraday price marker on slot 10
@@ -596,7 +599,7 @@
           },
           scales: {
             y: {
-              min: 825,
+              min: 775,
               max: 1220,
               ticks: {
                 stepSize: 25,
@@ -634,7 +637,7 @@
       const btnZoomFull = document.getElementById('btnZoomFull');
 
       btnZoomActive.addEventListener('click', function() {
-        pazChart.options.scales.y.min = 825;
+        pazChart.options.scales.y.min = 775;
         pazChart.options.scales.y.max = 1220;
         pazChart.options.scales.y.ticks.stepSize = 25;
         btnZoomActive.classList.add('zoom-btn-active');
