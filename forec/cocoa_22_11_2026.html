@@ -90,6 +90,7 @@
 
     <!-- Legend Box Above the Chart -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-slate-700">
+        <div class="flex items-center gap-2" data-post-legend><span class="inline-flex items-center gap-0.5 shrink-0"><span style="width:10px;height:14px;display:inline-block;background:#2563eb;border:1px solid #1d4ed8"></span><span style="width:10px;height:14px;display:inline-block;background:#f97316;border:1px solid #ea580c"></span></span><span><strong class="font-semibold">After forecast: actual daily candles (blue up / orange down)</strong></span></div>
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center gap-0.5 shrink-0">
           <span class="w-2.5 h-3.5 bg-[#16a34a] border border-[#15803d] inline-block"></span>
@@ -276,16 +277,19 @@
   ];
 
   const ohlcData = [
-    { xIndex: 0, o: 5269.00, h: 5343.00, l: 5091.00, c: 5143.00 },
-    { xIndex: 1, o: 5050.00, h: 5053.00, l: 4764.00, c: 4881.00 },
-    { xIndex: 2, o: 4819.00, h: 5084.00, l: 4807.00, c: 5046.00 },
-    { xIndex: 3, o: 5041.00, h: 5270.00, l: 5008.00, c: 5204.00 },
-    { xIndex: 4, o: 5219.00, h: 5330.00, l: 5169.00, c: 5260.00 },
-    { xIndex: 5, o: 5306.00, h: 5340.00, l: 5161.00, c: 5184.00 },
-    { xIndex: 6, o: 5199.00, h: 5262.00, l: 5125.00, c: 5177.00 },
-    { xIndex: 7, o: 5175.00, h: 5206.00, l: 4984.00, c: 5002.00 },
-    { xIndex: 8, o: 5055.00, h: 5273.00, l: 5039.00, c: 5201.00 },
-    { xIndex: 9, o: 5164.00, h: 5393.00, l: 5124.00, c: 5294.00 }
+    { xIndex: 0, date: '2026-11-09', o: 5269.00, h: 5343.00, l: 5091.00, c: 5143.00 },
+    { xIndex: 1, date: '2026-11-10', o: 5050.00, h: 5053.00, l: 4764.00, c: 4881.00 },
+    { xIndex: 2, date: '2026-11-11', o: 4819.00, h: 5084.00, l: 4807.00, c: 5046.00 },
+    { xIndex: 3, date: '2026-11-12', o: 5041.00, h: 5270.00, l: 5008.00, c: 5204.00 },
+    { xIndex: 4, date: '2026-11-13', o: 5219.00, h: 5330.00, l: 5169.00, c: 5260.00 },
+    { xIndex: 5, date: '2026-11-16', o: 5306.00, h: 5340.00, l: 5161.00, c: 5184.00 },
+    { xIndex: 6, date: '2026-11-17', o: 5199.00, h: 5262.00, l: 5125.00, c: 5177.00 },
+    { xIndex: 7, date: '2026-11-18', o: 5175.00, h: 5206.00, l: 4984.00, c: 5002.00 },
+    { xIndex: 8, date: '2026-11-19', o: 5055.00, h: 5273.00, l: 5039.00, c: 5201.00 },
+    { xIndex: 9, date: '2026-11-20', o: 5164.00, h: 5393.00, l: 5124.00, c: 5294.00 },
+    { xIndex: 10, date: '2026-11-23', o: 5318.00, h: 5356.00, l: 5174.00, c: 5299.00, post: true },
+    { xIndex: 11, date: '2026-11-24', o: 5302.00, h: 5481.00, l: 5269.00, c: 5413.00, post: true },
+    { xIndex: 12, date: '2026-11-25', o: 5409.00, h: 5449.00, l: 5256.00, c: 5434.00, post: true }
   ];
 
   const closePlaceholders = labels.map((_, idx) => {
@@ -390,8 +394,8 @@
         const yHigh = y.getPixelForValue(d.h), yLow = y.getPixelForValue(d.l);
         const yOpen = y.getPixelForValue(d.o), yClose = y.getPixelForValue(d.c);
         const isBull = d.c >= d.o;
-        const fillColor = isBull ? '#16a34a' : '#dc2626';
-        const borderColor = isBull ? '#15803d' : '#b91c1c';
+        const fillColor = d.post ? (isBull ? '#2563eb' : '#f97316') : (isBull ? '#16a34a' : '#dc2626');
+        const borderColor = d.post ? (isBull ? '#1d4ed8' : '#ea580c') : (isBull ? '#15803d' : '#b91c1c');
         ctx.beginPath();
         ctx.setLineDash([]);
         ctx.strokeStyle = borderColor;
@@ -493,7 +497,7 @@
         },
         x: {
           offset: true,
-          ticks: { maxRotation: 45, minRotation: 0, callback: function(value, index) { return index < 10 ? labels[index] : ''; } },
+          ticks: { maxRotation: 45, minRotation: 0, callback: function(value, index) { return index < 10 ? labels[index] : ((ohlcData.some(d => d.post && d.xIndex === index) && (index - 10) % 2 === 0) ? labels[index] : ''); } },
           title: { display: true, text: 'Trading Session (Left Half: Historical OHLC | Right Half: Reserved Forecast Space)', font: { weight: '600' } },
           grid: { color: '#f1f5f9' }
         }

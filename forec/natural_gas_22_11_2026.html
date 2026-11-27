@@ -155,6 +155,7 @@
       </div>
 
       <!-- Static Candlestick Chart Canvas -->
+      <div class="flex items-center gap-2" data-post-legend><span class="inline-flex items-center gap-0.5 shrink-0"><span style="width:10px;height:14px;display:inline-block;background:#2563eb;border:1px solid #1d4ed8"></span><span style="width:10px;height:14px;display:inline-block;background:#f97316;border:1px solid #ea580c"></span></span><span><strong class="font-semibold">After forecast: actual daily candles (blue up / orange down)</strong></span></div>
       <div class="chart-wrapper">
         <canvas id="ngzChart"></canvas>
       </div>
@@ -316,16 +317,19 @@
 
       // Verified NGZ26 Daily OHLC Series (Nov 9 – Nov 20, 2026)
       const ohlcData = [
-        { xIndex: 0, date: '2026-11-09', o: 2.998, h: 3.245, l: 2.990, c: 3.218 },
-        { xIndex: 1, date: '2026-11-10', o: 3.218, h: 3.318, l: 3.205, c: 3.296 },
-        { xIndex: 2, date: '2026-11-11', o: 3.296, h: 3.305, l: 3.195, c: 3.215 },
-        { xIndex: 3, date: '2026-11-12', o: 3.215, h: 3.352, l: 3.208, c: 3.340 },
-        { xIndex: 4, date: '2026-11-13', o: 3.340, h: 3.348, l: 3.215, c: 3.230 },
-        { xIndex: 5, date: '2026-11-16', o: 3.230, h: 3.240, l: 3.105, c: 3.122 },
-        { xIndex: 6, date: '2026-11-17', o: 3.122, h: 3.225, l: 3.110, c: 3.208 },
-        { xIndex: 7, date: '2026-11-18', o: 3.208, h: 3.385, l: 3.195, c: 3.372 },
-        { xIndex: 8, date: '2026-11-19', o: 3.372, h: 3.380, l: 3.248, c: 3.268 },
-        { xIndex: 9, date: '2026-11-20', o: 3.268, h: 3.428, l: 3.255, c: 3.411 }
+        { xIndex: 0, date: '2026-11-09', o: 3.00, h: 3.25, l: 2.99, c: 3.22 },
+        { xIndex: 1, date: '2026-11-10', o: 3.22, h: 3.32, l: 3.21, c: 3.30 },
+        { xIndex: 2, date: '2026-11-11', o: 3.30, h: 3.31, l: 3.19, c: 3.21 },
+        { xIndex: 3, date: '2026-11-12', o: 3.21, h: 3.35, l: 3.21, c: 3.34 },
+        { xIndex: 4, date: '2026-11-13', o: 3.34, h: 3.35, l: 3.21, c: 3.23 },
+        { xIndex: 5, date: '2026-11-16', o: 3.23, h: 3.24, l: 3.10, c: 3.12 },
+        { xIndex: 6, date: '2026-11-17', o: 3.12, h: 3.23, l: 3.11, c: 3.21 },
+        { xIndex: 7, date: '2026-11-18', o: 3.21, h: 3.38, l: 3.19, c: 3.37 },
+        { xIndex: 8, date: '2026-11-19', o: 3.37, h: 3.38, l: 3.25, c: 3.27 },
+        { xIndex: 9, date: '2026-11-20', o: 3.27, h: 3.43, l: 3.25, c: 3.41 },
+        { xIndex: 10, date: '2026-11-23', o: 3.28, h: 3.32, l: 3.10, c: 3.18, post: true },
+        { xIndex: 11, date: '2026-11-24', o: 3.20, h: 3.41, l: 3.16, c: 3.32, post: true },
+        { xIndex: 12, date: '2026-11-25', o: 3.33, h: 3.40, l: 3.22, c: 3.27, post: true }
       ];
 
       const closePlaceholders = labels.map((_, idx) => {
@@ -423,8 +427,8 @@
             const yClose = y.getPixelForValue(d.c);
 
             const isBull = d.c >= d.o;
-            const fillColor = isBull ? '#16a34a' : '#dc2626';
-            const borderColor = isBull ? '#15803d' : '#b91c1c';
+            const fillColor = d.post ? (isBull ? '#2563eb' : '#f97316') : (isBull ? '#16a34a' : '#dc2626');
+            const borderColor = d.post ? (isBull ? '#1d4ed8' : '#ea580c') : (isBull ? '#15803d' : '#b91c1c');
 
             // High-Low Wick
             ctx.beginPath();
@@ -571,7 +575,7 @@
                 maxRotation: 45,
                 minRotation: 0,
                 callback: function(value, index) {
-                  return index < 10 ? labels[index] : '';
+                  return index < 10 ? labels[index] : ((ohlcData.some(d => d.post && d.xIndex === index) && (index - 10) % 2 === 0) ? labels[index] : '');
                 }
               },
               title: {

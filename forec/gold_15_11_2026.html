@@ -118,7 +118,7 @@
             Active Trading Zone ($3,400 – $4,250)
           </button>
           <button id="btnZoomFull" type="button" class="zoom-btn-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
-            Full Levels Range ($3,500 – $4,800)
+            Full Levels Range ($3,200 – $4,800)
           </button>
         </div>
       </div>
@@ -324,7 +324,10 @@
         { xIndex: 11, date: '2026-11-17', o: 3859.50, h: 3894.00, l: 3839.20, c: 3864.20, post: true },
         { xIndex: 12, date: '2026-11-18', o: 3855.20, h: 3859.30, l: 3721.80, c: 3741.90, post: true },
         { xIndex: 13, date: '2026-11-19', o: 3730.30, h: 3759.50, l: 3620.60, c: 3685.50, post: true },
-        { xIndex: 14, date: '2026-11-20', o: 3633.80, h: 3638.10, l: 3502.90, c: 3515.40, post: true }
+        { xIndex: 14, date: '2026-11-20', o: 3633.80, h: 3638.10, l: 3502.90, c: 3515.40, post: true },
+        { xIndex: 15, date: '2026-11-23', o: 3570.50, h: 3691.00, l: 3552.30, c: 3651.40, post: true },
+        { xIndex: 16, date: '2026-11-24', o: 3636.40, h: 3676.70, l: 3545.40, c: 3561.90, post: true },
+        { xIndex: 17, date: '2026-11-25', o: 3559.30, h: 3588.90, l: 3425.20, c: 3535.80, post: true }
       ];
 
       const refPrice = 3892.50;
@@ -637,7 +640,7 @@
       });
 
       btnZoomFull.addEventListener('click', function() {
-        assetChart.options.scales.y.min = 3500;
+        assetChart.options.scales.y.min = 3200;
         assetChart.options.scales.y.max = 4800;
         assetChart.options.scales.y.ticks.stepSize = 200;
         btnZoomFull.classList.add('zoom-btn-active');
