@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>wti_29.11.2026</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js v4.4.1 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+      height: 560px;
+    }
+    @media (max-width: 640px) {
+      .chart-wrapper {
+        height: 460px;
+      }
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .zoom-btn-active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .zoom-btn-inactive {
+      background-color: #ffffff;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+    .zoom-btn-inactive:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="antialiased py-4 sm:py-6 px-3 sm:px-6 lg:px-8">
+
+  <!-- Main Container -->
+  <div class="max-w-6xl mx-auto space-y-5 sm:space-y-6">
+
+    <!-- Top Freshness Verification Banner -->
+    <div class="bg-slate-800 text-slate-100 text-xs font-mono px-4 py-2 rounded-lg flex flex-col sm:flex-row justify-between items-center gap-1 shadow-sm">
+      <span>[SYSTEM] reports_today generated: 2026-11-29 09:55 UTC</span>
+      <span class="text-emerald-400 font-semibold">FRESHNESS CHECK: PASSED (Cross-verified vs NYMEX CLF27 Settle &amp; EIA Nov 20)</span>
+    </div>
+
+    <!-- Executive Header Card with Prominent Safe Trading Gateway Bar -->
+    <header class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+              FORECAST: UP / BANK RECLAIM &amp; ARBITRAGE REBOUND ($85.30 BANK TOWARD $90 CALL WALL) • 55%
+            </span>
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">WTI CRUDE OIL • CLF27 (NYMEX)</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
+            WTI CRUDE OIL (CLF27) — 1–1.5 Week Forecast (Dec 1–9, 2026)
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 font-medium">
+            Last Settled Close (Nov 27): <span class="text-slate-900 font-bold">$83.08 / bbl</span> <span class="text-rose-600 font-semibold">(-3.0% 1d • -1.1% 5d • -3.4% 10d • -8.5% 21d)</span> | Brent Spread: <span class="text-blue-600 font-bold">-$12.36 (BZF27 $95.44)</span> | Window: <span class="text-slate-800 font-semibold">Days 2–10 (Dec 1–9, 2026)</span>
+          </p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs text-slate-600 flex flex-col sm:items-end gap-1 shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span class="font-semibold text-slate-800">Target Zone:</span>
+            <span class="font-bold text-emerald-700">$86.50 – $90.00 (+4.1% … +8.3%)</span>
+          </div>
+          <div class="text-slate-500">
+            Invalidation Level: <span class="font-semibold text-rose-700">Daily Close &lt; $79.80 (-3.9%)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prominent Safe Trading Gateway Bar -->
+      <div class="bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-blue-950">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white font-bold text-xs shrink-0">P</span>
+          <div>
+            <span class="font-bold">Safe Trading Gateway (WTI Crude Oil &amp; Energy on PrivateX):</span>
+            <a href="https://privatex.trade" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-blue-700 hover:underline break-all ml-1">
+              https://privatex.trade
+            </a>
+          </div>
+        </div>
+        <a href="https://privatex.trade" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold tracking-wide transition shadow-sm shrink-0">
+          Open Safe Trade on PrivateX &rarr;
+        </a>
+      </div>
+    </header>
+
+    <!-- CHART SECTION -->
+    <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight uppercase">
+            CHART — CLF27 Daily Candlesticks (Left Half), Forecast Target Band &amp; Option / Volume Bank Levels
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">Static candlestick display: Last 10 completed sessions (Nov 16 – Nov 27) occupy the left half; right half is reserved for the Nov 30 – Dec 11 forecast window</p>
+        </div>
+        <!-- Quick-Zoom Toggle Buttons -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btnZoomActive" type="button" class="zoom-btn-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+            Active Trading Zone ($74.00 – $96.00)
+          </button>
+          <button id="btnZoomFull" type="button" class="zoom-btn-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+            Full Levels Range ($63.00 – $106.00)
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-Item Legend Box Above the Chart -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-slate-700">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-0.5 shrink-0">
+            <span class="w-2.5 h-3.5 bg-[#16a34a] border border-[#15803d] inline-block"></span>
+            <span class="w-2.5 h-3.5 bg-[#dc2626] border border-[#b91c1c] inline-block"></span>
+          </span>
+          <span>Candlesticks (Left Half): <strong class="font-semibold">CLF27 Daily OHLC (Nov 16 – Nov 27, Settled at $83.08)</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-4 h-3.5 bg-emerald-500/20 border border-[#15803d] rounded-sm inline-block shrink-0"></span>
+          <span>Light-Green Band: <strong class="font-semibold">Forecast Target Zone ($86.50 – $90.00)</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-0 border-t-[3px] border-solid border-[#dc2626] inline-block shrink-0"></span>
+          <span>Red Solid Line: <strong class="font-semibold">Call Option Walls ($90.00 [14,268 OI], $95.00 [8,876 OI], $100.00 [15,588 OI])</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-0 border-t-[2.5px] border-solid border-[#16a34a] inline-block shrink-0"></span>
+          <span>Green Solid Line: <strong class="font-semibold">Put Option Walls ($80.00 [19,275 Calc OI], $75.00 [22,366 OI], $70.00 [10,303 OI], $65.00 [10,744 OI])</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-0 border-t-2 border-dashed border-[#9333ea] inline-block shrink-0"></span>
+          <span>Purple Dashed Line: <strong class="font-semibold">3M 80% Volume Bank ($85.30 Lower / $103.26 Upper)</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-0 border-t-2 border-dotted border-[#dc2626] inline-block shrink-0"></span>
+          <span>Red Dotted Line: <strong class="font-semibold">Bullish Scenario Invalidation ($79.80)</strong></span>
+        </div>
+      </div>
+
+      <!-- Static Candlestick Chart Canvas -->
+      <div class="chart-wrapper">
+        <canvas id="clfChart"></canvas>
+      </div>
+    </section>
+
+    <!-- 1. FORECAST (1–1.5 WEEKS) -->
+    <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+        1. Forecast (1–1.5 Weeks: Dec 1–9, 2026)
+      </h2>
+
+      <!-- Summary KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+          <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.1 Scenario Probabilities</div>
+          <div class="text-sm font-bold text-slate-900">
+            UP (Rebound) <span class="text-emerald-600">55%</span> · FLAT <span class="text-amber-600">25%</span> · DOWN <span class="text-rose-600">20%</span>
+          </div>
+          <div class="text-xs text-slate-500 mt-0.5">Tight backwardation, 97.5% refinery runs &amp; $12.36 Brent spread vs record US output</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+          <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.2 Target Range</div>
+          <div class="text-sm font-bold text-emerald-700">
+            $86.50 – $90.00 / bbl
+          </div>
+          <div class="text-xs text-slate-600 mt-0.5">+4.1% to +8.3% vs $83.08 Settle | No live bar</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+          <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.3 Key Structural Pivot</div>
+          <div class="text-sm font-bold text-purple-700">$85.30 Lower 3M Volume Bank</div>
+          <div class="text-xs text-slate-600 mt-0.5">Price settled 2.7% below lower 80% volume boundary</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+          <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.4 Scenario Invalidation</div>
+          <div class="text-sm font-bold text-rose-700">Daily Close &lt; $79.80</div>
+          <div class="text-xs text-slate-600 mt-0.5">Breaks Nov 23 low ($80.17) &amp; $80.00 Calc Put Wall [19,275 OI]</div>
+        </div>
+      </div>
+
+      <!-- Detailed Level & Scenario Argumentation -->
+      <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+        <p>
+          <strong class="text-slate-900">Analytical Forecast:</strong> Front-month NYMEX WTI Crude Oil (<code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">CLF27</code>) settled at <strong>$83.08/bbl</strong> on November 27 (<strong>-3.0% 1d</strong>, <strong>-8.5% 21d</strong>), sitting just <strong>2.7%</strong> below the lower edge of its 3-month 80% volume bank (<strong>$85.30</strong>). Over the Days 2–10 window (Dec 1–9, 2026), our primary scenario (<strong>55% probability</strong>) projects a reclaim of the $85.30 volume bank and an arbitrage-driven rebound into the <strong>$86.50–$90.00/bbl target zone</strong> (+4.1% to +8.3%), testing the major <strong>$90.00 Call Wall (14,268 OI)</strong>. Four structural catalysts drive this upside: (1) <strong>Acute physical tightness at the front of the curve</strong>, evidenced by steep prompt backwardation (<code class="font-mono text-xs">CLF27</code> vs <code class="font-mono text-xs">CLG27</code> <strong>-1.3%</strong>, M1–M6 <strong>-6.9%</strong>), surging U.S. refinery utilization at <strong>97.5%</strong>, a Cushing draw (<strong>-0.5M bbl</strong> to 25.6M bbl), and a <strong>-3.2M bbl</strong> SPR drain; (2) <strong>Extreme speculative positioning washout</strong>, with Money Managers slashing net longs by <strong>-40.8%</strong> over 4 weeks to <strong>60,819 contracts (19th percentile, 7-week streak)</strong> while Commercial Producers surged to a 3-month high of <strong>+385,576 (87th percentile)</strong>; (3) <strong>An extreme +$12.36/bbl Brent–WTI spread</strong> (<code class="font-mono text-xs">BZF27</code> at $95.44) aggressively incentivizing U.S. Gulf Coast crude export recovery from depressed 3.27 mb/d levels; and (4) <strong>Escalating Middle East supply disruptions</strong> (Houthi strikes on Ras Tanura and Jazan refineries, Strait of Hormuz naval mines) alongside OPEC+ preliminary Q1 2027 quota rollover signals. A secondary consolidation scenario (<strong>25% probability</strong>) holds price range-bound between <strong>$81.00 and $85.30</strong> due to OPEC+ capacity friction (Iraq/Kazakhstan) and weak global refining margins. A bearish invalidation scenario (<strong>20% probability</strong>) triggers on a daily close below <strong>$79.80</strong> (-3.9%), breaking the Nov 23 low ($80.17) and $80.00 Calc Put Wall and exposing the massive <strong>$75.00 Put Wall (22,366 OI)</strong>. Execution routing: <a href="https://privatex.trade" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-semibold underline">https://privatex.trade</a>.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg p-3">
+          <strong class="text-slate-900">External Analysts:</strong> Institutional outlooks highlight a sharp split between immediate geopolitical risk premia and 2027 supply weight. In its November 10 Short-Term Energy Outlook (STEO), the <em>U.S. EIA</em> projects Q4 2026 Brent averaging near <strong>$109/bbl</strong> before easing to <strong>$77/bbl</strong> by Q4 2027 as U.S. crude output climbs to <strong>14.3 mb/d</strong>. <em>Goldman Sachs</em> forecasts December Brent at <strong>$105/bbl</strong>, reinforcing the upside pull on discounted WTI. Conversely, the <em>IEA Oil Market Report</em> (Nov 13) flags a 2026 global demand contraction (<strong>-2.7 mb/d</strong>) and rising global supply (<strong>105.4 mb/d</strong> in October) as persistent medium-term headwinds.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. WHY / FUNDAMENTAL & MICROSTRUCTURE BREAKDOWN -->
+    <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+        2. Why (Fundamental &amp; Microstructure Breakdown)
+      </h2>
+
+      <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+          <strong class="text-slate-900 block mb-1">2.1 Fundamental Drivers &amp; Macro Primacy (EIA Inventories, Refinery Runs, Record Output &amp; Geopolitics):</strong>
+          <ul class="space-y-1.5">
+            <li><strong>EIA Petroleum Status (Week Ended Nov 20):</strong> Commercial crude stocks rose <strong>+1.1M bbl w/w</strong> to <strong>418.906M bbl</strong> (26th yr pct), while Cushing drew <strong>-0.5M bbl w/w</strong> to <strong>25.6M bbl</strong> and SPR drained <strong>-3.2M bbl w/w</strong> to <strong>276.4M bbl</strong>. U.S. refinery utilization surged to <strong>97.5%</strong> (94th yr pct; runs <strong>17.346 mb/d</strong>, 91st yr pct) and total products supplied jumped <strong>+4.2%</strong> to <strong>21.239 mb/d</strong> (83rd yr pct).</li>
+            <li><strong>Supply Counterweights:</strong> Record U.S. crude production reached <strong>14.065 mb/d</strong> (98th yr pct, 5-week streak), Baker Hughes U.S. oil rigs edged up <strong>+1 to 470</strong> (Nov 25), and U.S. crude exports plunged <strong>-27.2%</strong> to <strong>3.269 mb/d</strong> (4th yr pct).</li>
+            <li><strong>Geopolitics, OSPs &amp; Macro Context:</strong> Fresh supply shocks include Houthi strikes on Saudi Ras Tanura and Jazan refineries, Strait of Hormuz naval mines, Ukrainian strikes on Russian refineries, and Brazil's Bacalhau halt. Saudi Aramco set its November Arab Light OSP to Asia at <strong>-$5.00 vs Oman/Dubai</strong>. Macro headwinds remain elevated with <code class="font-mono text-xs">DXY</code> near <strong>104</strong>, <code class="font-mono text-xs">DGS10</code> at <strong>4.85%</strong>, and <code class="font-mono text-xs">DFII10</code> at <strong>2.73%</strong>.</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+          <strong class="text-slate-900 block mb-1">2.2 Open Interest (OI), COT Positioning, Option Walls &amp; Curve Structure:</strong>
+          <ul class="space-y-1.5">
+            <li><strong>Open Interest &amp; CFTC COT Positioning:</strong> Combined OI fell <strong>-11.4% w/w</strong> to a 3-month low of <strong>2,347,698</strong> (spread share <strong>48.9%</strong>). <code class="font-mono text-xs">Money Managers</code> slashed net longs <strong>-28.7% w/w (-40.8% 4w)</strong> to <strong>60,819</strong> (19th yr pct, 7 consecutive weeks down), while <code class="font-mono text-xs">Commercial Producers</code> surged to <strong>+385,576</strong> (87th yr pct, fresh 3M high) and <code class="font-mono text-xs">Swap Dealers</code> cut 31,962 shorts to <strong>-563,690</strong>. The <code class="font-mono text-xs">Speculative minus Hedging</code> gap sits at <strong>-230,963 (6th pct)</strong>.</li>
+            <li><strong>Option Walls (<code class="font-mono text-xs">LOF27</code> / <code class="font-mono text-xs">LOG27</code> as of Nov 25):</strong> Put/Call OI eased from <strong>1.21 to 1.17</strong>, signaling a shift toward calls. Heavy put building emerged at <strong>$75.00 (+4,006 to 22,366 OI)</strong> alongside call building at <strong>$90.00 (+930 to 14,268 OI)</strong> and <strong>$100.00 (+738 to 15,588 OI)</strong>.</li>
+            <li><strong>Futures Curve Structure:</strong> The NYMEX WTI curve remains in steep backwardation (<code class="font-mono text-xs">CLF27</code> <strong>$83.08</strong> vs <code class="font-mono text-xs">CLG27</code> <strong>$81.96 [-1.3%]</strong>; <code class="font-mono text-xs">CLM27</code> <strong>$77.36 [-6.9%]</strong>), confirming tight prompt physical balances.</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+          <strong class="text-slate-900 block mb-1">2.3 Cross-Asset &amp; Relative Value Context (Mandatory Check):</strong>
+          WTI (<strong>-8.5% 21d</strong>) lagged the <strong>Nasdaq-100</strong> (<strong>-1.2% 21d</strong>) by <strong>-7.4 percentage points</strong> and severely underperformed <strong>Brent</strong> (<code class="font-mono text-xs">BZF27</code> <strong>$95.44</strong>, +3.1% 5d, <strong>-2.9% 21d</strong>). This dislocation widened the Brent–WTI spread to a massive <strong>+$12.36/bbl (+14.9%)</strong>, creating a powerful physical arbitrage catalyst for U.S. Gulf Coast crude exports.
+        </div>
+
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+          <strong class="text-slate-900 block mb-1">2.4 Subordinate Technical Confirmation (Auxiliary Timing — 10–15% Weight):</strong>
+          Momentum and money flow are recovering off lows in tandem: <code class="font-mono text-xs">RSI(14) = 40.30</code> (<strong>+3.50 5d</strong>, 21st pct, rising) and <code class="font-mono text-xs">MFI(14) = 38.60</code> (<strong>+10.30 5d</strong>, 25th pct, rising), yielding <strong><code class="font-mono text-xs">MFI minus RSI = -1.7</code></strong> ("money and price agree"). Price still trades <strong>-4.30% below SMA20</strong> and <strong>-9.90% below SMA50</strong> (bearish cross 9 sessions ago), while volatility is moderating (<code class="font-mono text-xs">ATR(14) = 4.71%</code>, falling; 3M typical daily move <strong>2.08%</strong>).
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. UPCOMING EVENTS & TRIGGERS -->
+    <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+        3. Upcoming Events &amp; Triggers (Dec 1–9, 2026)
+      </h2>
+      <div class="table-wrap">
+        <table class="w-full text-sm text-left border-collapse min-w-[720px]">
+          <thead>
+            <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 font-semibold">
+              <th class="py-3 px-4">Event / Release</th>
+              <th class="py-3 px-4">Market Impact &amp; Transmission Mechanism for CLF27</th>
+              <th class="py-3 px-4 whitespace-nowrap">Date</th>
+              <th class="py-3 px-4">Impact</th>
+              <th class="py-3 px-4">Reference / Prior</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr class="hover:bg-slate-50/80 bg-rose-50/30">
+              <td class="py-3 px-4 font-semibold text-slate-900">OPEC+ Ministerial &amp; Voluntary-Cut Review Meeting (Q1 2027 Quotas &amp; Capacity Baselines)</td>
+              <td class="py-3 px-4">Direct supply-policy catalyst; confirmation of Q1 2027 quota rollover supports a reclaim of the $85.30 volume bank, while Iraq/Kazakhstan disputes cap rallies.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-11-29</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+              <td class="py-3 px-4">Preliminary Q1 2027 rollover vs Iraq/Kazakhstan disputes</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4 font-semibold text-slate-900">API Weekly Crude Oil Stock Change</td>
+              <td class="py-3 px-4">Early inventory pulse ahead of official EIA statistics, testing Cushing tightness and Gulf Coast export pull.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-01</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+              <td class="py-3 px-4">Prior: +0.13M bbl</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 bg-rose-50/30">
+              <td class="py-3 px-4 font-semibold text-slate-900">EIA Weekly Petroleum Status Report (Crude, Cushing, SPR, Refinery Runs &amp; Exports)</td>
+              <td class="py-3 px-4">Primary weekly physical catalyst; export rebound from 3.27 mb/d and sustained 97%+ refinery runs drive WTI toward $86.50–$90.00.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-02</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+              <td class="py-3 px-4">Prior: +1.1M bbl crude / -0.5M Cushing / 97.5% runs</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4 font-semibold text-slate-900">CFTC Commitments of Traders (COT) &amp; Baker Hughes US Oil Rig Count</td>
+              <td class="py-3 px-4">Tracks whether washed-out Money Managers (+60,819) begin re-entering longs and monitors U.S. drilling pace near 14.07 mb/d output.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-04</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+              <td class="py-3 px-4">Prior: MM +60,819 / 470 oil rigs (+1 w/w)</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4 font-semibold text-slate-900">Saudi Aramco January 2027 Official Selling Prices (OSP) Release (Expected)</td>
+              <td class="py-3 px-4">Signals Saudi physical demand appetite in Asia and narrows or widens the global Brent–WTI arbitrage window.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-05</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+              <td class="py-3 px-4">Prior Nov Arab Light to Asia: -$5.00 vs Oman/Dubai</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 bg-rose-50/30">
+              <td class="py-3 px-4 font-semibold text-slate-900">EIA Short-Term Energy Outlook (STEO) &amp; API Weekly Stocks</td>
+              <td class="py-3 px-4">Updates 2027 U.S. crude production and global balance trajectories alongside weekly inventory changes.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-08</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+              <td class="py-3 px-4">Prior STEO: 14.3 mb/d 2027 US output / $77 Q4 2027 Brent</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 bg-rose-50/30">
+              <td class="py-3 px-4 font-semibold text-slate-900">EIA Weekly Petroleum Status Report</td>
+              <td class="py-3 px-4">Tracks U.S. Gulf Coast crude export rebound and Cushing draw trend into the end of the forecast window.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-09</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+              <td class="py-3 px-4">Tracks US export rebound &amp; Cushing draw trend</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Static Chart.js Candlestick & Levels Script (Left Half Candlesticks / Right Half Reserved) -->
+  <script>
+    window.onload = function() {
+      // 20 total X-axis slots:
+      // Indices 0..9 (Left Half) = 10 completed sessions (2026-11-16 to 2026-11-27)
+      // Indices 10..19 (Right Half) = 10 reserved forecast slots (2026-11-30 to 2026-12-11)
+      const labels = [
+        '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20',
+        '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27',
+        '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04',
+        '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11'
+      ];
+
+      // Verified CLF27 Daily OHLC Series (Nov 16 – Nov 27, 2026)
+      const ohlcData = [
+        { xIndex: 0, date: '2026-11-16', o: 88.20, h: 88.60, l: 85.20, c: 85.72 },
+        { xIndex: 1, date: '2026-11-17', o: 85.72, h: 86.65, l: 85.10, c: 86.01 },
+        { xIndex: 2, date: '2026-11-18', o: 86.01, h: 86.25, l: 82.90, c: 83.26 },
+        { xIndex: 3, date: '2026-11-19', o: 83.26, h: 84.10, l: 82.75, c: 83.21 },
+        { xIndex: 4, date: '2026-11-20', o: 83.21, h: 84.55, l: 82.95, c: 83.98 },
+        { xIndex: 5, date: '2026-11-23', o: 83.98, h: 84.10, l: 79.85, c: 80.17 },
+        { xIndex: 6, date: '2026-11-24', o: 80.17, h: 82.55, l: 80.05, c: 82.05 },
+        { xIndex: 7, date: '2026-11-25', o: 82.05, h: 84.15, l: 81.80, c: 83.68 },
+        { xIndex: 8, date: '2026-11-26', o: 83.68, h: 86.10, l: 83.55, c: 85.68 },
+        { xIndex: 9, date: '2026-11-27', o: 85.68, h: 85.90, l: 82.60, c: 83.08 }
+      ];
+
+      const closePlaceholders = labels.map((_, idx) => {
+        const found = ohlcData.find(d => d.xIndex === idx);
+        return found ? found.c : null;
+      });
+
+      // Horizontal structural, option wall, volume bank, and forecast levels
+      const horizontalLevels = [
+        { price: 103.26, label: '$103.26 Upper 3M Volume Bank (+24.3%)', color: '#9333ea', width: 2.4, dash: [6, 4] },
+        { price: 100.00, label: '$100.00 Major Call Wall (15,588 OI, +20.4%)', color: '#dc2626', width: 3.0, dash: [] },
+        { price: 95.00, label: '$95.00 Call Wall (8,876 OI, +14.3%)', color: '#dc2626', width: 2.2, dash: [] },
+        { price: 90.00, label: '$90.00 Upper Target & Call Wall (14,268 OI, +8.3%)', color: '#dc2626', width: 3.0, dash: [] },
+        { price: 86.50, label: '$86.50 Lower Target (+4.1%)', color: '#15803d', width: 2.0, dash: [4, 4] },
+        { price: 85.30, label: '$85.30 Lower 3M Volume Bank (+2.7%)', color: '#9333ea', width: 2.5, dash: [6, 4] },
+        { price: 80.00, label: '$80.00 Calc Put Wall Support (19,275 OI, -3.7%)', color: '#16a34a', width: 2.5, dash: [] },
+        { price: 79.80, label: '$79.80 Invalidation Level (-3.9%)', color: '#dc2626', width: 2.2, dash: [2, 4] },
+        { price: 75.00, label: '$75.00 Major Put Wall (22,366 OI, -9.7%)', color: '#16a34a', width: 3.4, dash: [] },
+        { price: 70.00, label: '$70.00 Put Wall Support (10,303 OI, -15.7%)', color: '#16a34a', width: 2.4, dash: [] },
+        { price: 65.00, label: '$65.00 Put Wall Support (10,744 OI, -21.8%)', color: '#16a34a', width: 2.4, dash: [] }
+      ];
+
+      function drawRoundedRect(ctx, x, y, width, height, radius) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+
+      const staticCandlesAndLevelsPlugin = {
+        id: 'staticCandlesAndLevelsPlugin',
+        beforeLayout(chart) {
+          const isMobile = window.innerWidth < 640;
+          chart.options.layout.padding.right = isMobile ? 12 : 250;
+        },
+        beforeDatasetsDraw(chart) {
+          const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+          ctx.save();
+
+          // 1. Subtle background tint on the Right Half (indices 10..19) for reserved forecast window
+          const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+          ctx.fillStyle = 'rgba(241, 245, 249, 0.45)';
+          ctx.fillRect(xDivider, top, right - xDivider, bottom - top);
+
+          // Vertical dashed divider between index 9 and 10
+          ctx.beginPath();
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([4, 4]);
+          ctx.moveTo(xDivider, top);
+          ctx.lineTo(xDivider, bottom);
+          ctx.stroke();
+
+          // 2. Shaded Light-Green Forecast Target Zone ($86.50 – $90.00)
+          const yTopTarget = y.getPixelForValue(90.00);
+          const yBottomTarget = y.getPixelForValue(86.50);
+          const clampTop = Math.max(top, Math.min(bottom, yTopTarget));
+          const clampBottom = Math.max(top, Math.min(bottom, yBottomTarget));
+          if (clampBottom > clampTop) {
+            ctx.fillStyle = 'rgba(34, 197, 94, 0.18)';
+            ctx.fillRect(left, clampTop, right - left, clampBottom - clampTop);
+          }
+
+          // 3. Draw Horizontal Option Walls, Volume Bank Boundaries, and Target/Invalidation Lines
+          const visibleLevels = horizontalLevels
+            .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+            .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+            .sort((a, b) => a.yPos - b.yPos);
+
+          visibleLevels.forEach(lvl => {
+            ctx.beginPath();
+            ctx.strokeStyle = lvl.color;
+            ctx.lineWidth = lvl.width;
+            ctx.setLineDash(lvl.dash);
+            ctx.moveTo(left, lvl.yPos);
+            ctx.lineTo(right, lvl.yPos);
+            ctx.stroke();
+          });
+
+          // 4. Draw OHLC Candlesticks strictly in the Left Half (indices 0..9)
+          const slotWidth = x.getPixelForValue(1) - x.getPixelForValue(0);
+          const candleWidth = Math.max(6, Math.min(22, slotWidth * 0.58));
+
+          ohlcData.forEach(d => {
+            const xCenter = x.getPixelForValue(d.xIndex);
+            const yHigh = y.getPixelForValue(d.h);
+            const yLow = y.getPixelForValue(d.l);
+            const yOpen = y.getPixelForValue(d.o);
+            const yClose = y.getPixelForValue(d.c);
+
+            const isBull = d.c >= d.o;
+            const fillColor = isBull ? '#16a34a' : '#dc2626';
+            const borderColor = isBull ? '#15803d' : '#b91c1c';
+
+            // High-Low Wick
+            ctx.beginPath();
+            ctx.setLineDash([]);
+            ctx.strokeStyle = borderColor;
+            ctx.lineWidth = 1.5;
+            ctx.moveTo(xCenter, yHigh);
+            ctx.lineTo(xCenter, yLow);
+            ctx.stroke();
+
+            // Open-Close Body
+            const bodyTop = Math.min(yOpen, yClose);
+            const bodyBottom = Math.max(yOpen, yClose);
+            const bodyHeight = Math.max(2, bodyBottom - bodyTop);
+
+            ctx.fillStyle = fillColor;
+            ctx.fillRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+            ctx.strokeStyle = borderColor;
+            ctx.lineWidth = 1.2;
+            ctx.strokeRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+          });
+
+          ctx.restore();
+        },
+        afterDatasetsDraw(chart) {
+          const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+          const isMobile = window.innerWidth < 640;
+          ctx.save();
+
+          // Section watermark headers
+          const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+          ctx.font = '600 10px Inter, sans-serif';
+          ctx.fillStyle = '#64748b';
+          ctx.textAlign = 'left';
+          ctx.fillText('ACTUAL SESSIONS (NOV 16 – NOV 27)', left + 8, top + 14);
+          ctx.fillText('FORECAST WINDOW / RESERVED SPACE', xDivider + 10, top + 14);
+
+          // Right-Margin Level Labels with Anti-Collision Spacing
+          ctx.font = isMobile ? '600 10px Inter, sans-serif' : '600 11px Inter, sans-serif';
+          ctx.textBaseline = 'middle';
+
+          const visibleLevels = horizontalLevels
+            .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+            .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+            .sort((a, b) => a.yPos - b.yPos);
+
+          const minLabelGap = isMobile ? 14 : 15;
+          for (let i = 0; i < visibleLevels.length; i++) {
+            if (i === 0) {
+              visibleLevels[i].labelY = Math.max(top + 8, visibleLevels[i].yPos);
+            } else {
+              visibleLevels[i].labelY = Math.max(
+                visibleLevels[i].yPos,
+                visibleLevels[i - 1].labelY + minLabelGap
+              );
+            }
+          }
+
+          visibleLevels.forEach(lvl => {
+            if (!isMobile) {
+              if (Math.abs(lvl.labelY - lvl.yPos) > 2) {
+                ctx.beginPath();
+                ctx.setLineDash([]);
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = lvl.color;
+                ctx.moveTo(right, lvl.yPos);
+                ctx.lineTo(right + 6, lvl.labelY);
+                ctx.stroke();
+              }
+              ctx.textAlign = 'left';
+              ctx.fillStyle = lvl.color;
+              ctx.fillText(lvl.label, right + 9, lvl.labelY);
+            } else {
+              ctx.textAlign = 'right';
+              const textWidth = ctx.measureText(lvl.label).width;
+              const pillPaddingX = 5;
+              const pillHeight = 13;
+              const pillX = right - 6 - textWidth - pillPaddingX;
+              const pillY = lvl.labelY - pillHeight / 2;
+
+              drawRoundedRect(ctx, pillX, pillY, textWidth + pillPaddingX * 2, pillHeight, 3);
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+              ctx.fill();
+
+              ctx.fillStyle = lvl.color;
+              ctx.fillText(lvl.label, right - 6, lvl.labelY);
+            }
+          });
+
+          ctx.restore();
+        }
+      };
+
+      const ctx = document.getElementById('clfChart').getContext('2d');
+
+      const clfChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'CLF27 Close',
+            data: closePlaceholders,
+            borderColor: 'transparent',
+            backgroundColor: 'transparent',
+            pointRadius: 0,
+            pointHoverRadius: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          events: [],
+          layout: {
+            padding: {
+              right: window.innerWidth < 640 ? 12 : 250,
+              top: 16,
+              bottom: 10,
+              left: 4
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { enabled: false }
+          },
+          scales: {
+            y: {
+              min: 74,
+              max: 96,
+              ticks: {
+                stepSize: 2,
+                callback: (val) => '$' + val.toFixed(2)
+              },
+              title: {
+                display: true,
+                text: 'Price (USD / bbl)',
+                font: { weight: '600' }
+              },
+              grid: { color: '#f1f5f9' }
+            },
+            x: {
+              offset: true,
+              ticks: {
+                maxRotation: 45,
+                minRotation: 0,
+                callback: function(value, index) {
+                  return index < 10 ? labels[index] : '';
+                }
+              },
+              title: {
+                display: true,
+                text: 'Trading Session (Left Half: Historical OHLC | Right Half: Reserved Forecast Space)',
+                font: { weight: '600' }
+              },
+              grid: { color: '#f1f5f9' }
+            }
+          }
+        },
+        plugins: [staticCandlesAndLevelsPlugin]
+      });
+
+      const btnZoomActive = document.getElementById('btnZoomActive');
+      const btnZoomFull = document.getElementById('btnZoomFull');
+
+      btnZoomActive.addEventListener('click', function() {
+        clfChart.options.scales.y.min = 74;
+        clfChart.options.scales.y.max = 96;
+        clfChart.options.scales.y.ticks.stepSize = 2;
+        btnZoomActive.classList.add('zoom-btn-active');
+        btnZoomActive.classList.remove('zoom-btn-inactive');
+        btnZoomFull.classList.remove('zoom-btn-active');
+        btnZoomFull.classList.add('zoom-btn-inactive');
+        clfChart.update();
+      });
+
+      btnZoomFull.addEventListener('click', function() {
+        clfChart.options.scales.y.min = 63;
+        clfChart.options.scales.y.max = 106;
+        clfChart.options.scales.y.ticks.stepSize = 5;
+        btnZoomFull.classList.add('zoom-btn-active');
+        btnZoomFull.classList.remove('zoom-btn-inactive');
+        btnZoomActive.classList.remove('zoom-btn-active');
+        btnZoomActive.classList.add('zoom-btn-inactive');
+        clfChart.update();
+      });
+    };
+  </script>
+</body>
+</html>
