@@ -1,0 +1,540 @@
+<meta charset="utf-8">
+<title>Palladium (PAZ26) Forecast</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+  .wrap-gutter { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+  .chart-wrapper { position: relative; width: 100%; height: 560px; }
+  @media (max-width: 640px) { .chart-wrapper { height: 460px; } }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .zoom-btn-active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; }
+  .zoom-btn-inactive { background-color: #ffffff; color: #475569; border-color: #cbd5e1; }
+  .zoom-btn-inactive:hover { background-color: #f1f5f9; color: #0f172a; }
+  a.src { color: #2563eb; text-decoration: underline; text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+</style>
+
+<div class="antialiased py-4 sm:py-6 wrap-gutter">
+<div class="max-w-6xl mx-auto space-y-5 sm:space-y-6">
+
+  <!-- Header Banner -->
+  <header class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            FORECAST: SHORT SQUEEZE FROM A 52-WEEK LOW • UP 40% / FLAT 25% / DOWN 35%
+          </span>
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">PALLADIUM FUTURES • PAZ26 (NYMEX)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
+          PALLADIUM (PAZ26) — 1–2 Week Forecast (Nov 30 – Dec 11, 2026)
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 font-medium">
+          Last Settle (Nov 27): <span class="text-slate-900 font-bold">878.80 USD / oz</span> <span class="text-emerald-600 font-semibold">(+5.5% vs Nov 25 settle of 832.80 • 52-week low $807.50 on Nov 25)</span> | Live: <span class="text-slate-500 font-semibold">market closed for the weekend</span> | Window: <span class="text-slate-800 font-semibold">5 sessions to Dec 4, extended to Dec 11</span>
+        </p>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs text-slate-600 flex flex-col sm:items-end gap-1 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="font-semibold text-slate-800">Target Zone (up):</span>
+          <span class="font-bold text-emerald-700">935 – 960 USD (+6.4% … +9.2%)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span class="font-semibold text-slate-800">Downside Branch:</span>
+          <span class="font-bold text-rose-700">810 – 835 USD (-5.0% … -7.8%)</span>
+        </div>
+        <div class="text-slate-500">
+          Invalidation Level: <span class="font-semibold text-rose-700">Daily Close &gt; 980 or &lt; 790 USD</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Safe trading banner -->
+  <a href="https://privatex.trade" target="_blank" rel="noopener" class="block bg-slate-900 hover:bg-slate-800 text-white rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 shadow-sm transition">
+    <span class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+      <span><strong>Trade safely with PrivatEx.</strong> Your keys, your funds, no middlemen.</span>
+    </span>
+    <span class="font-semibold text-emerald-300 whitespace-nowrap">privatex.trade →</span>
+  </a>
+
+  <!-- CHART SECTION -->
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight uppercase">
+          CHART — PAZ26 Daily Candlesticks (Left Half), Forecast Target Band &amp; Option / Volume Bank Levels
+        </h2>
+        <p class="text-xs text-slate-500 mt-0.5">Last 10 sessions occupy the left half of the canvas; right half is reserved for the forecast window. OHLC: <a class="src" href="https://www.barchart.com/futures/quotes/PAZ26/price-history/historical" target="_blank" rel="noopener">Barchart</a>. Nov 26 (Thanksgiving) had no exchange settlement and is not shown. Option walls are strikes of March and June options (PAOH27/PAOM27) as of Nov 25; only out-of-the-money strikes count as walls.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="btnZoomActive" type="button" class="zoom-btn-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          Active Trading Zone ($780 – $1,040)
+        </button>
+        <button id="btnZoomFull" type="button" class="zoom-btn-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          Full Levels Range ($760 – $1,260)
+        </button>
+      </div>
+    </div>
+
+    <!-- Legend Box Above the Chart -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-slate-700">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-0.5 shrink-0">
+          <span class="w-2.5 h-3.5 bg-[#16a34a] border border-[#15803d] inline-block"></span>
+          <span class="w-2.5 h-3.5 bg-[#dc2626] border border-[#b91c1c] inline-block"></span>
+        </span>
+        <span>Candlesticks (Left Half): <strong class="font-semibold">PAZ26 Daily OHLC (to $878.80)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-4 h-3.5 bg-emerald-500/20 border border-[#15803d] rounded-sm inline-block shrink-0"></span>
+        <span>Light-Green Band: <strong class="font-semibold">Upside Target Zone ($935 – $960)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-[3px] border-solid border-[#dc2626] inline-block shrink-0"></span>
+        <span>Red Solid Line: <strong class="font-semibold">Call Option Walls (965 / 1,000 / 1,100)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-[2.5px] border-solid border-[#16a34a] inline-block shrink-0"></span>
+        <span>Green Solid Line: <strong class="font-semibold">Put Option Wall (800 / 135 OI)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-2 border-dashed border-[#9333ea] inline-block shrink-0"></span>
+        <span>Purple Dashed Line: <strong class="font-semibold">3M Volume Bank ($832.80 / $1,231.96)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-2 border-dotted border-[#dc2626] inline-block shrink-0"></span>
+        <span>Red Dotted Line: <strong class="font-semibold">Invalidation Levels ($980 / $790)</strong></span>
+      </div>
+    </div>
+
+    <div class="chart-wrapper">
+      <canvas id="plChart" role="img" aria-label="PAZ26 daily candlesticks with option walls, volume bank, target zones and invalidation levels"></canvas>
+    </div>
+  </section>
+
+  <!-- 1. FORECAST -->
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+      1. Forecast (1–2 Weeks: Nov 30 – Dec 11, 2026)
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.1 Scenario Probabilities</div>
+        <div class="text-sm font-bold text-slate-900">
+          UP <span class="text-emerald-600">40%</span> · FLAT <span class="text-slate-600">25%</span> · DOWN <span class="text-rose-600">35%</span>
+        </div>
+        <div class="text-xs text-slate-500 mt-0.5">Flat band: $847 – $910 (±3.60%)</div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.2 Target Range</div>
+        <div class="text-sm font-bold text-emerald-700">Up: 935 – 960 · Down: 810 – 835</div>
+        <div class="text-xs text-slate-600 mt-0.5">+6.4% to +9.2% / -5.0% to -7.8% vs Nov 27 settle ($878.80)</div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.3 Key Structural Pivot</div>
+        <div class="text-sm font-bold text-slate-800">914 USD (Nov 20 high)</div>
+        <div class="text-xs text-slate-600 mt-0.5">Sellers capped Nov 20–27 at 905–914; a daily close above 914 opens the target zone</div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.4 Scenario Invalidation</div>
+        <div class="text-sm font-bold text-rose-700">Daily Close &gt; 980 or &lt; 790</div>
+        <div class="text-xs text-slate-600 mt-0.5">Also: official sanctions relief on Russian metal, or a supply outage at Nornickel</div>
+      </div>
+    </div>
+
+    <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+      <p>
+        <strong class="text-slate-900">Analytical Forecast:</strong> Funds went into the holiday with one of their largest short bets of the year: money managers net short <strong>-14,816</strong> contracts (4th annual percentile) against total open interest of 30,630. On Nov 25 price hit <strong>$807.50</strong>, a 52-week low (<a class="src" href="https://www.barchart.com/futures/quotes/PAZ26/price-history/historical" target="_blank" rel="noopener">Barchart</a>) and the lowest since 2017 (<a class="src" href="https://tradingeconomics.com/commodity/palladium" target="_blank" rel="noopener">Trading Economics</a>). By Friday it settled at <strong>$878.80</strong>, +8.8% off the low and +5.5% from Wednesday: sellers are running out of force. <strong>Up (40%):</strong> risk appetite holds, November payrolls on <strong>Dec 4</strong> come in no hotter than expected, and shorts cover; a close above the $914 Nov 20 high opens <strong>$935–$960</strong> by Dec 3–9, just under the 965 call wall. <strong>Down (35%):</strong> strong payrolls lift the odds of a second Fed hike in January, the dollar extends its rally, and the surplus story takes over again; price retests the Nov 25 low at <strong>$810–$835</strong> by Dec 4–10, with the 800 puts as support. <strong>Flat (25%):</strong> price waits for the Fed in a $847–$910 range until Dec 9.
+      </p>
+      <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg p-3">
+        <strong class="text-slate-900">External Analysts:</strong> three views found. FXEmpire is conditionally bullish: the reclaimed August 2024 low at 813.50 is the base for another attempt at the 906–918 gap, and reclaiming the weekly wedge opens <strong>$1,000</strong> (<a class="src" href="https://www.fxempire.com/forecasts/article/gold-and-palladium-the-comeback-meets-its-first-test-1647910" target="_blank" rel="noopener">FXEmpire, Nov 27</a>). Trading Economics' model sees <strong>$863.59</strong> by quarter-end, inside the flat band (<a class="src" href="https://tradingeconomics.com/commodity/palladium" target="_blank" rel="noopener">Trading Economics, Nov 27</a>). OCBC favours platinum over palladium over the medium term, with no target (<a class="src" href="https://blog.pricegroup.com/2026/11/23/gold-fears-take-a-holiday-manic-metals-report-11-23-2026/" target="_blank" rel="noopener">Price Futures Group, Nov 23</a>). The views offset each other, so they do not shift the probabilities.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. WHY -->
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+      2. Why (Fundamental &amp; Microstructure Breakdown)
+    </h2>
+
+    <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.1 Fundamental Drivers &amp; Macro Primacy:</strong>
+        <strong>The Fed and the dollar are the main headwind.</strong> CME FedWatch prices a December 9 hike at <strong>98.1%</strong> and a second hike in January at <strong>59.7%</strong> (<a class="src" href="https://finance.biggo.com/news/6f4a0f25-837b-44e8-8797-f0863cf16d2b" target="_blank" rel="noopener">BigGo / CME FedWatch, Nov 25</a>). The dollar index rose above 103, its highest since April 2025 (<a class="src" href="https://tradingeconomics.com/united-states/currency/news/600923" target="_blank" rel="noopener">Trading Economics, Nov 13</a>), and ended last week little changed. December is priced; payrolls decide January. <strong>Supply and demand point to surplus:</strong> Johnson Matthey expects palladium demand to fall about 9% in 2026, the first surplus since 2012, and Nornickel itself forecasts a 300,000 oz surplus (<a class="src" href="https://startupfortune.com/palladium-sinks-to-a-13-month-low-while-every-other-metal-hits-records/" target="_blank" rel="noopener">Startup Fortune, Nov 3</a>). Rate hikes weigh on car sales, which drive catalyst demand (<a class="src" href="https://tradingeconomics.com/commodity/palladium" target="_blank" rel="noopener">Trading Economics, Nov 27</a>); China's October vehicle sales fell 9.2% y/y (<a class="src" href="https://www.fxempire.com/forecasts/article/platinum-price-forecast-dollar-threatens-rebound-after-13-drop-1646492" target="_blank" rel="noopener">FXEmpire, Nov 23</a>).
+        <br><br>
+        <strong>Who wants what, and what it means for the window:</strong>
+        <ul class="mt-1">
+          <li class="mb-1">• <strong>The Fed:</strong> hikes to fight inflation; a strong dollar is the main brake on any rally. This is the downside branch.</li>
+          <li class="mb-1">• <strong>Russia and Nornickel:</strong> Nornickel supplies about 40% of world palladium (<a class="src" href="https://startupfortune.com/palladium-sinks-to-a-13-month-low-while-every-other-metal-hits-records/" target="_blank" rel="noopener">Startup Fortune</a>). It is selling volume into a falling market: third-quarter output rose 25% to 736,000 oz and full-year output is guided to the top of 2.415–2.465 Moz (<a class="src" href="https://vblgoldfix.substack.com/p/nornickel-furnace-overhaul-may-cut" target="_blank" rel="noopener">GoldFix, Nov 6</a>). Moscow wants sanctions relief from the peace process: on Nov 20 German Chancellor Merz said some sanctions could be lifted gradually in exchange for peace concessions (<a class="src" href="https://www.kyivpost.com/post/90694" target="_blank" rel="noopener">Kyiv Post, Nov 20</a>). The last round was held in Abu Dhabi on Nov 10–11, and the next, with Europeans at the table, has no date yet (<a class="src" href="https://www.anews.com.tr/world/2026/11/25/zelenskyy-says-ukraine-waiting-for-us-to-set-date-for-new-round-of-peace-talks-with-russia" target="_blank" rel="noopener">A News, Nov 25</a>). Relief would reopen London to Russian refiners, barred since April 2022 (<a class="src" href="https://gmk.center/ua/news/londonskyj-rynok-platyny-ta-paladiiu-zablokuvav-rosijski-zavody/amp/" target="_blank" rel="noopener">GMK Center</a>): a bearish headline risk, stronger for palladium than for platinum.</li>
+          <li class="mb-1">• <strong>Ukraine, the hidden upside risk:</strong> Nornickel moved all its palladium concentrate production to Monchegorsk on the Kola Peninsula in July, about 1,750 km from Ukraine, while Ukrainian drones have already reached gas plants about 3,300 km away; one month of lost output would erase two-thirds of the 2026 surplus (<a class="src" href="https://zerohedge.com/commodities/ukraines-drones-reach-russias-arctic-gas-capital-nornickels-palladium-next" target="_blank" rel="noopener">ZeroHedge, Oct 2026</a>). A low-probability tail, and the one event that would turn the surplus story overnight. Further out, a 270-day furnace overhaul at Nornickel's Nadezhda plant from 2027 may cut palladium output in 2027–2028 (<a class="src" href="https://vblgoldfix.substack.com/p/nornickel-furnace-overhaul-may-cut" target="_blank" rel="noopener">GoldFix, Nov 6</a>).</li>
+          <li class="mb-1">• <strong>The US and Sibanye-Stillwater:</strong> on May 29 the US International Trade Commission found no injury from Russian palladium, so no duties were imposed (<a class="src" href="https://www.usitc.gov/press_room/news_release/2026/er0529_68662.htm" target="_blank" rel="noopener">USITC</a>). Sibanye-Stillwater, the only US producer, appealed to the Court of International Trade on July 16 (<a class="src" href="https://www.miningweekly.com/article/sibanye-stillwater-appeals-us-decision-over-russian-palladium-import-dumping-2026-07-21" target="_blank" rel="noopener">Mining Weekly, Jul 21</a>). A ruling for Sibanye would revive duties and lift NYMEX; no ruling date was found, so the chance in this window is low.</li>
+          <li>• <strong>China:</strong> the Guangzhou exchange opened its palladium futures to foreign traders (<a class="src" href="https://www.engineeringnews.co.za/article/big-boost-for-platinum-palladium-as-china-exchange-internationalises-trading-2026-09-25" target="_blank" rel="noopener">Engineering News, Sep 25</a>), but physical demand is weak: September imports of unwrought palladium fell 54.3% y/y to about 2.9 t and spot buyers place only small orders (<a class="src" href="https://news.metal.com/newscontent/YTTENOF2AOSDZNJLYC6UXFBDBBVRHCYTQ2B3EDI-platinum-and-palladium-moved-sideways-within-the-week-and-closed-slightly-higher-while-spot-market-consumption-remained-weak-smm-platinum-and-palladium-weekly-review" target="_blank" rel="noopener">SMM, Nov 12</a>). The latest one-month lease rate found is about 1%, looser than platinum (<a class="src" href="https://news.metal.com/newscontent/104185414-us-fed-holds-steady-as-platinum-and-palladium-continue-to-hit-bottom-spot-market-trading-pulls-back-smm-platinum-and-palladium-weekly-review" target="_blank" rel="noopener">SMM, Oct 29</a>): no physical squeeze.</li>
+        </ul>
+      </div>
+
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.2 OI, COT, Option Walls &amp; Curve:</strong>
+        <ul>
+          <li class="mb-1.5">• <strong>A Crowded Short:</strong> as of Nov 17, money managers were net short <strong>-14,816</strong> (4th annual percentile) and total open interest had grown 27.9% in four weeks. Daily exchange open interest rose from 29,146 on Nov 16 to 30,671 on Nov 24 as price fell from 973.90 to 860.70: new shorts. Producers are net long 2,043 (92nd percentile), meaning they refuse to hedge at these prices, and swap dealers are net long 9,278 (98th percentile). These shorts are the fuel for the upside branch; the delayed COT report on Nov 30 will show the peak.</li>
+          <li class="mb-1.5">• <strong>Option Walls (PAOH27/PAOM27, as of Nov 25):</strong> the put/call ratio fell to <strong>1.05</strong> from 1.83 as positioning shifts to calls, with a new block of 295 calls at 1,100. Above price: calls at <strong>965 (100)</strong>, 1,000 (190) and 1,100 (295). Below price: puts at <strong>800 (135)</strong>. Total option open interest is about 1,400 contracts, so these walls are weak.</li>
+          <li>• <strong>Exchange Stocks &amp; Curve:</strong> on Nov 27, the first intent day for December delivery (<a class="src" href="https://www.cmegroup.com/markets/metals/files/the-precious-metals-delivery-process.pdf" target="_blank" rel="noopener">CME</a>), 13,568 oz moved from registered to eligible: registered fell to a one-year low of 178,443 oz while the total stayed at 248,920 oz (<a class="src" href="https://metalcharts.org/comex/palladium" target="_blank" rel="noopener">MetalCharts / CME, Nov 27</a>). Less metal is available for delivery, a mild plus. The curve is in contango, +1.4% from December to March: no physical tightness.</li>
+        </ul>
+      </div>
+
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.3 Cross-Asset &amp; Relative Value:</strong>
+        Risk appetite is returning: the Nasdaq-100 gained <strong>6.5%</strong> in five days, the VIX fell 25% to 26.8, gold rose 3.5% and platinum 1.8%. Palladium is the laggard at -1.6% over the same five settlements and -13.6% over 21 days against -1.2% for the Nasdaq-100. It trades at 0.67 of the platinum price. Laggards catch up fastest once shorts cover, but a laggard also shows where the weakest fundamentals sit.
+      </div>
+
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.4 Subordinate Technical Confirmation:</strong>
+        <code class="font-mono text-xs">RSI(14) = 34.8</code>, up 6.3 points in five sessions, with a bullish divergence on Nov 25: price made a lower low, the oscillator did not. Price undercut the August 2024 low at 813.50 (<a class="src" href="https://www.fxempire.com/forecasts/article/gold-and-palladium-the-comeback-meets-its-first-test-1647910" target="_blank" rel="noopener">FXEmpire, Nov 27</a>) only intraday on Nov 25 and closed back above it, then met sellers on Friday at $905, where the Nov 20–24 highs cluster at 905–914 (<a class="src" href="https://www.barchart.com/futures/quotes/PAZ26/price-history/historical" target="_blank" rel="noopener">Barchart</a>). The trend is still down: the 20-day average has been below the 50-day for 44 sessions, and price is 8.1% below the 20-day and 17.8% below the 50-day. ATR(14) is <strong>5.28%</strong> (95th percentile), about $46 a day, so either zone is two to three sessions away.
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. UPCOMING EVENTS -->
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+      3. Upcoming Events &amp; Triggers (Nov 30 – Dec 11, 2026)
+    </h2>
+    <div class="table-wrap">
+      <table class="w-full text-sm text-left border-collapse min-w-[720px]">
+        <thead>
+          <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 font-semibold">
+            <th class="py-3 px-4">Event / Release</th>
+            <th class="py-3 px-4">Market Impact &amp; Transmission Mechanism for PAZ26</th>
+            <th class="py-3 px-4 whitespace-nowrap">Date</th>
+            <th class="py-3 px-4">Impact</th>
+            <th class="py-3 px-4">Reference / Prior</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 text-slate-700">
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">CFTC Commitments of Traders (delayed, data as of Nov 24)</td>
+            <td class="py-3 px-4">Shows how big the short became at the bottom: the size of the squeeze fuel.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-11-30</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+            <td class="py-3 px-4">MM net -14,816 (<a class="src" href="https://cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm" target="_blank" rel="noopener">CFTC</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">December Palladium Delivery Notices</td>
+            <td class="py-3 px-4">Who takes metal at $880 shows real physical demand.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">from 2026-11-30</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">Registered 178,443 oz (<a class="src" href="https://metalcharts.org/comex/palladium" target="_blank" rel="noopener">MetalCharts</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">US ISM Manufacturing PMI; JOLTS</td>
+            <td class="py-3 px-4">Industrial demand and the rate outlook.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-01</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">10:00 ET (<a class="src" href="https://www.bls.gov/schedule/2026/12_sched_list.htm" target="_blank" rel="noopener">BLS</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80 bg-amber-50/30">
+            <td class="py-3 px-4 font-semibold text-slate-900">US Employment Situation (November)</td>
+            <td class="py-3 px-4">The fork: strong payrolls lift January hike odds and open the downside branch; a soft or in-line print lets the squeeze run.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-04</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+            <td class="py-3 px-4">8:30 ET (<a class="src" href="https://www.bls.gov/schedule/2026/12_sched_list.htm" target="_blank" rel="noopener">BLS</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">FOMC Decision and Press Conference</td>
+            <td class="py-3 px-4">The hike is priced; the signal for January moves the dollar.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-09</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+            <td class="py-3 px-4">+25 bp at 98.1%; now 3.75–4.00% (<a class="src" href="https://www.federalreserve.gov/newsevents/2026-December.htm" target="_blank" rel="noopener">Fed</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">South Africa Mining Production (October)</td>
+            <td class="py-3 px-4">Supply from the main producer outside Russia.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-10</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">September PGMs -9.9% y/y (<a class="src" href="https://tradingeconomics.com/south-africa/mining-production" target="_blank" rel="noopener">Trading Economics</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80 bg-amber-50/30">
+            <td class="py-3 px-4 font-semibold text-slate-900">US CPI (November)</td>
+            <td class="py-3 px-4">Sets the January hike odds right after the Fed.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-10</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+            <td class="py-3 px-4">8:30 ET (<a class="src" href="https://www.bls.gov/schedule/2026/12_sched_list.htm" target="_blank" rel="noopener">BLS</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">Ukraine Peace Talks and Russia Sanctions</td>
+            <td class="py-3 px-4">Any relief on Russian metals would bring supply back west.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">Date not set</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">Next round to include Europe (<a class="src" href="https://www.anews.com.tr/world/2026/11/25/zelenskyy-says-ukraine-waiting-for-us-to-set-date-for-new-round-of-peace-talks-with-russia" target="_blank" rel="noopener">A News, Nov 25</a>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script>
+(function() {
+  const labels = [
+    '2026-11-13', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19',
+    '2026-11-20', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-27',
+    '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04',
+    '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11'
+  ];
+
+  const ohlcData = [
+    { xIndex: 0, o: 993.00, h: 1019.00, l: 993.00, c: 1007.60 },
+    { xIndex: 1, o: 997.50, h: 1007.00, l: 962.50, c: 973.90 },
+    { xIndex: 2, o: 971.00, h: 993.00, l: 963.50, c: 976.30 },
+    { xIndex: 3, o: 974.00, h: 975.50, l: 940.00, c: 951.90 },
+    { xIndex: 4, o: 951.00, h: 964.50, l: 905.50, c: 918.40 },
+    { xIndex: 5, o: 906.00, h: 913.50, l: 873.00, c: 893.10 },
+    { xIndex: 6, o: 896.50, h: 911.50, l: 888.00, c: 896.40 },
+    { xIndex: 7, o: 895.00, h: 906.00, l: 852.50, c: 860.70 },
+    { xIndex: 8, o: 857.00, h: 867.50, l: 807.50, c: 832.80 },
+    { xIndex: 9, o: 849.00, h: 905.00, l: 846.00, c: 878.80 }
+  ];
+
+  const closePlaceholders = labels.map((_, idx) => {
+    const found = ohlcData.find(d => d.xIndex === idx);
+    return found ? found.c : null;
+  });
+
+  const TARGET_HI = 960.00, TARGET_LO = 935.00;
+  const horizontalLevels = [
+    { price: 1231.96, label: '1,231.96 Volume Bank (Upper)', color: '#9333ea', width: 2.2, dash: [6, 4] },
+    { price: 1100.00, label: '1,100 Call Wall (295)', color: '#dc2626', width: 3.6, dash: [] },
+    { price: 1000.00, label: '1,000 Call Wall (190)', color: '#dc2626', width: 3.0, dash: [] },
+    { price: 980.00, label: '980 Invalidation (close above)', color: '#dc2626', width: 2.2, dash: [2, 4] },
+    { price: 965.00, label: '965 Call Wall (100)', color: '#dc2626', width: 2.4, dash: [] },
+    { price: 960.00, label: '960 Upper Target (+9.2%)', color: '#15803d', width: 2.0, dash: [4, 4] },
+    { price: 935.00, label: '935 Lower Target (+6.4%)', color: '#15803d', width: 2.0, dash: [4, 4] },
+    { price: 835.00, label: '835 Downside Branch (-5.0%)', color: '#be123c', width: 2.0, dash: [4, 4] },
+    { price: 832.80, label: '832.80 Volume Bank (Lower)', color: '#9333ea', width: 2.4, dash: [6, 4] },
+    { price: 810.00, label: '810 Downside Branch (-7.8%)', color: '#be123c', width: 2.0, dash: [4, 4] },
+    { price: 800.00, label: '800 Put Wall (135)', color: '#16a34a', width: 3.0, dash: [] },
+    { price: 790.00, label: '790 Invalidation (close below)', color: '#dc2626', width: 2.2, dash: [2, 4] }
+  ];
+
+  function drawRoundedRect(ctx, x, y, width, height, radius) {
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.lineTo(x + width - radius, y);
+    ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+    ctx.lineTo(x + width, y + height - radius);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+    ctx.lineTo(x + radius, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+    ctx.lineTo(x, y + radius);
+    ctx.quadraticCurveTo(x, y, x + radius, y);
+    ctx.closePath();
+  }
+
+  const staticCandlesAndLevelsPlugin = {
+    id: 'staticCandlesAndLevelsPlugin',
+    beforeLayout(chart) {
+      chart.options.layout.padding.right = window.innerWidth < 640 ? 12 : 240;
+    },
+    beforeDatasetsDraw(chart) {
+      const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+      ctx.save();
+
+      const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.45)';
+      ctx.fillRect(xDivider, top, right - xDivider, bottom - top);
+      ctx.beginPath();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      ctx.moveTo(xDivider, top);
+      ctx.lineTo(xDivider, bottom);
+      ctx.stroke();
+
+      const yTopTarget = y.getPixelForValue(TARGET_HI);
+      const yBottomTarget = y.getPixelForValue(TARGET_LO);
+      const clampTop = Math.max(top, Math.min(bottom, yTopTarget));
+      const clampBottom = Math.max(top, Math.min(bottom, yBottomTarget));
+      if (clampBottom > clampTop) {
+        ctx.fillStyle = 'rgba(34, 197, 94, 0.18)';
+        ctx.fillRect(left, clampTop, right - left, clampBottom - clampTop);
+      }
+
+      horizontalLevels
+        .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+        .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+        .forEach(lvl => {
+          ctx.beginPath();
+          ctx.strokeStyle = lvl.color;
+          ctx.lineWidth = lvl.width;
+          ctx.setLineDash(lvl.dash);
+          ctx.moveTo(left, lvl.yPos);
+          ctx.lineTo(right, lvl.yPos);
+          ctx.stroke();
+        });
+
+      const slotWidth = x.getPixelForValue(1) - x.getPixelForValue(0);
+      const candleWidth = Math.max(6, Math.min(22, slotWidth * 0.58));
+      const closesOnly = ohlcData.filter(d => d.o == null);
+      if (closesOnly.length) {
+        ctx.beginPath();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2;
+        closesOnly.forEach((d, i) => {
+          const px = x.getPixelForValue(d.xIndex), py = y.getPixelForValue(d.c);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        closesOnly.forEach(d => {
+          ctx.beginPath();
+          ctx.fillStyle = '#0f172a';
+          ctx.arc(x.getPixelForValue(d.xIndex), y.getPixelForValue(d.c), 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      ohlcData.filter(d => d.o != null).forEach(d => {
+        const xCenter = x.getPixelForValue(d.xIndex);
+        const yHigh = y.getPixelForValue(d.h), yLow = y.getPixelForValue(d.l);
+        const yOpen = y.getPixelForValue(d.o), yClose = y.getPixelForValue(d.c);
+        const isBull = d.c >= d.o;
+        const fillColor = isBull ? '#16a34a' : '#dc2626';
+        const borderColor = isBull ? '#15803d' : '#b91c1c';
+        ctx.beginPath();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1.5;
+        ctx.moveTo(xCenter, yHigh);
+        ctx.lineTo(xCenter, yLow);
+        ctx.stroke();
+        const bodyTop = Math.min(yOpen, yClose);
+        const bodyHeight = Math.max(2, Math.max(yOpen, yClose) - bodyTop);
+        ctx.fillStyle = fillColor;
+        ctx.fillRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+      });
+      ctx.restore();
+    },
+    afterDatasetsDraw(chart) {
+      const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+      const isMobile = window.innerWidth < 640;
+      ctx.save();
+
+      const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+      ctx.font = '600 10px Inter, sans-serif';
+      ctx.fillStyle = '#64748b';
+      ctx.textAlign = 'left';
+      ctx.fillText(isMobile ? 'ACTUAL' : 'ACTUAL SESSIONS (NOV 13 – NOV 27)', left + 8, top + 14);
+      ctx.fillText(isMobile ? 'FORECAST' : 'FORECAST WINDOW / RESERVED SPACE', xDivider + 10, top + 14);
+
+      ctx.font = isMobile ? '600 10px Inter, sans-serif' : '600 11px Inter, sans-serif';
+      ctx.textBaseline = 'middle';
+      const visibleLevels = horizontalLevels
+        .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+        .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+        .sort((a, b) => a.yPos - b.yPos);
+
+      const minLabelGap = 14;
+      for (let i = 0; i < visibleLevels.length; i++) {
+        visibleLevels[i].labelY = i === 0
+          ? Math.max(top + 8, visibleLevels[i].yPos)
+          : Math.max(visibleLevels[i].yPos, visibleLevels[i - 1].labelY + minLabelGap);
+      }
+
+      visibleLevels.forEach(lvl => {
+        if (!isMobile) {
+          if (Math.abs(lvl.labelY - lvl.yPos) > 2) {
+            ctx.beginPath();
+            ctx.setLineDash([]);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = lvl.color;
+            ctx.moveTo(right, lvl.yPos);
+            ctx.lineTo(right + 6, lvl.labelY);
+            ctx.stroke();
+          }
+          ctx.textAlign = 'left';
+          ctx.fillStyle = lvl.color;
+          ctx.fillText(lvl.label, right + 9, lvl.labelY);
+        } else {
+          ctx.textAlign = 'right';
+          const textWidth = ctx.measureText(lvl.label).width;
+          const pillPaddingX = 5, pillHeight = 13;
+          drawRoundedRect(ctx, right - 6 - textWidth - pillPaddingX, lvl.labelY - pillHeight / 2, textWidth + pillPaddingX * 2, pillHeight, 3);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+          ctx.fill();
+          ctx.fillStyle = lvl.color;
+          ctx.fillText(lvl.label, right - 6, lvl.labelY);
+        }
+      });
+      ctx.restore();
+    }
+  };
+
+  const plChart = new Chart(document.getElementById('plChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'PAZ26 Close',
+        data: closePlaceholders,
+        borderColor: 'transparent',
+        backgroundColor: 'transparent',
+        pointRadius: 0,
+        pointHoverRadius: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      events: [],
+      layout: { padding: { right: window.innerWidth < 640 ? 12 : 240, top: 16, bottom: 10, left: 4 } },
+      plugins: { legend: { display: false }, tooltip: { enabled: false } },
+      scales: {
+        y: {
+          min: 780, max: 1040,
+          ticks: { stepSize: 20, callback: (val) => '$' + val.toLocaleString('en-US') },
+          title: { display: true, text: 'Price (USD / troy ounce)', font: { weight: '600' } },
+          grid: { color: '#f1f5f9' }
+        },
+        x: {
+          offset: true,
+          ticks: { maxRotation: 45, minRotation: 0, callback: function(value, index) { return index < 10 ? labels[index] : ''; } },
+          title: { display: true, text: 'Trading Session (Left Half: Historical OHLC | Right Half: Reserved Forecast Space)', font: { weight: '600' } },
+          grid: { color: '#f1f5f9' }
+        }
+      }
+    },
+    plugins: [staticCandlesAndLevelsPlugin]
+  });
+
+  const btnZoomActive = document.getElementById('btnZoomActive');
+  const btnZoomFull = document.getElementById('btnZoomFull');
+  function setZoom(min, max, step, on, off) {
+    plChart.options.scales.y.min = min;
+    plChart.options.scales.y.max = max;
+    plChart.options.scales.y.ticks.stepSize = step;
+    on.classList.add('zoom-btn-active'); on.classList.remove('zoom-btn-inactive');
+    off.classList.remove('zoom-btn-active'); off.classList.add('zoom-btn-inactive');
+    plChart.update();
+  }
+  btnZoomActive.addEventListener('click', () => setZoom(780, 1040, 20, btnZoomActive, btnZoomFull));
+  btnZoomFull.addEventListener('click', () => setZoom(760, 1260, 50, btnZoomFull, btnZoomActive));
+})();
+</script>

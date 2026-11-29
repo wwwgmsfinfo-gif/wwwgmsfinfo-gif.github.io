@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>nasdaq_29.11.2026</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js v4.4.1 -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <!-- Google Fonts: Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .chart-wrapper {
+      position: relative;
+      width: 100%;
+      height: 560px;
+    }
+    @media (max-width: 640px) {
+      .chart-wrapper {
+        height: 460px;
+      }
+    }
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .zoom-btn-active {
+      background-color: #0f172a;
+      color: #ffffff;
+      border-color: #0f172a;
+    }
+    .zoom-btn-inactive {
+      background-color: #ffffff;
+      color: #475569;
+      border-color: #cbd5e1;
+    }
+    .zoom-btn-inactive:hover {
+      background-color: #f1f5f9;
+      color: #0f172a;
+    }
+  </style>
+</head>
+<body class="antialiased py-4 sm:py-6 px-3 sm:px-6 lg:px-8">
+
+  <!-- Main Container -->
+  <div class="max-w-6xl mx-auto space-y-5 sm:space-y-6">
+
+    <!-- Top Freshness Verification Banner -->
+    <div class="bg-slate-800 text-slate-100 text-xs font-mono px-4 py-2 rounded-lg flex flex-col sm:flex-row justify-between items-center gap-1 shadow-sm">
+      <span>[SYSTEM] reports_today generated: 2026-11-29 09:55 UTC</span>
+      <span class="text-emerald-400 font-semibold">FRESHNESS CHECK: PASSED (Reporting for Window: Dec 1–9, 2026 | CME FedWatch &amp; NQ Cross-Verified)</span>
+    </div>
+
+    <!-- Executive Header Card with Prominent Safe Trading Gateway Bar -->
+    <header class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div>
+          <div class="flex flex-wrap items-center gap-2 mb-2">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+              FORECAST: DOWN / REJECTION AT 27,034 VOLUME BANK (PULLBACK TOWARD 26,000 PUT WALL) • 50%
+            </span>
+            <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">NASDAQ-100 E-MINI • NQZ26 (CME)</span>
+          </div>
+          <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
+            NASDAQ-100 (NQZ26) — 1–1.5 Week Forecast (Dec 1–9, 2026)
+          </h1>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1.5 font-medium">
+            Last Settled Close (Nov 27): <span class="text-slate-900 font-bold">26,765.00 pts</span> <span class="text-emerald-600 font-semibold">(+0.3% 1d • +6.5% 5d</span> <span class="text-rose-600 font-semibold">• -1.1% 10d • -1.2% 21d • -13.4% 63d)</span> | Cash NDX Reference: <span class="text-blue-600 font-bold">26,677.05 pts</span> <span class="text-rose-600 font-semibold">(-0.3% vs Settle)</span> | Window: <span class="text-slate-800 font-semibold">Days 2–10 (Dec 1–9, 2026)</span>
+          </p>
+        </div>
+        <div class="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs text-slate-600 flex flex-col sm:items-end gap-1 shrink-0">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            <span class="font-semibold text-slate-800">Target Zone:</span>
+            <span class="font-bold text-rose-700">25,800 – 26,400 pts (-3.6% … -1.4%)</span>
+          </div>
+          <div class="text-slate-500">
+            Invalidation Level: <span class="font-semibold text-emerald-700">Daily Close &gt; 27,350.00 (+2.2%)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prominent Safe Trading Gateway Bar -->
+      <div class="bg-blue-50 border border-blue-200 rounded-lg px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 text-xs sm:text-sm text-blue-950">
+          <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-blue-600 text-white font-bold text-xs shrink-0">P</span>
+          <div>
+            <span class="font-bold">Safe Trading Gateway (Nasdaq-100 / QQQB on PrivateX):</span>
+            <a href="https://privatex.trade/trade?pair=QQQB-USDT" target="_blank" rel="noopener noreferrer" class="font-mono font-semibold text-blue-700 hover:underline break-all ml-1">
+              https://privatex.trade/trade?pair=QQQB-USDT
+            </a>
+          </div>
+        </div>
+        <a href="https://privatex.trade/trade?pair=QQQB-USDT" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold tracking-wide transition shadow-sm shrink-0">
+          Open Safe Trade on PrivateX &rarr;
+        </a>
+      </div>
+    </header>
+
+    <!-- CHART SECTION -->
+    <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight uppercase">
+            CHART — NQZ26 Daily Candlesticks (Left Half), Forecast Target Band &amp; Option / Volume Bank Levels
+          </h2>
+          <p class="text-xs text-slate-500 mt-0.5">Static candlestick display: Last 10 completed sessions (Nov 16 – Nov 27) occupy the left half; right half is reserved for the Nov 30 – Dec 11 forecast window</p>
+        </div>
+        <!-- Quick-Zoom Toggle Buttons -->
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btnZoomActive" type="button" class="zoom-btn-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+            Active Trading Zone (24,800 – 28,600)
+          </button>
+          <button id="btnZoomFull" type="button" class="zoom-btn-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+            Full Levels Range (22,800 – 31,800)
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-Item Legend Box Above the Chart -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-slate-700">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-0.5 shrink-0">
+            <span class="w-2.5 h-3.5 bg-[#16a34a] border border-[#15803d] inline-block"></span>
+            <span class="w-2.5 h-3.5 bg-[#dc2626] border border-[#b91c1c] inline-block"></span>
+          </span>
+          <span>Candlesticks (Left Half): <strong class="font-semibold">NQZ26 Daily OHLC (Nov 16 – Nov 27, Settled 26,765)</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-4 h-3.5 bg-rose-600/15 border border-[#b91c1c] rounded-sm inline-block shrink-0"></span>
+          <span>Light-Red Band: <strong class="font-semibold">Forecast Target Zone (25,800 – 26,400)</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-0 border-t-[3px] border-solid border-[#dc2626] inline-block shrink-0"></span>
+          <span>Red Solid Line: <strong class="font-semibold">Call Option Walls (28,000 [1,928 OI], 30,000 [2,187 OI], 31,000 [2,150 OI])</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-0 border-t-[2.5px] border-solid border-[#16a34a] inline-block shrink-0"></span>
+          <span>Green Solid Line: <strong class="font-semibold">Put Option Walls (27,000 [1,960 OI], 26,000 [1,959 OI], 25,000 [2,090 Calc OI])</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-0 border-t-2 border-dashed border-[#9333ea] inline-block shrink-0"></span>
+          <span>Purple Dashed Line: <strong class="font-semibold">3M 80% Volume Bank (27,034 Lower / 31,483 Upper)</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-6 h-0 border-t-2 border-dotted border-[#10b981] inline-block shrink-0"></span>
+          <span>Green Dotted Line: <strong class="font-semibold">Bearish Scenario Invalidation (27,350)</strong></span>
+        </div>
+      </div>
+
+      <!-- Static Candlestick Chart Canvas -->
+      <div class="chart-wrapper">
+        <canvas id="nqzChart"></canvas>
+      </div>
+    </section>
+
+    <!-- 1. FORECAST (1–1.5 WEEKS) -->
+    <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+        1. Forecast (1–1.5 Weeks: Dec 1–9, 2026)
+      </h2>
+
+      <!-- Summary KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+          <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.1 Scenario Probabilities</div>
+          <div class="text-sm font-bold text-slate-900">
+            DOWN <span class="text-rose-600">50%</span> · FLAT <span class="text-amber-600">30%</span> · UP <span class="text-emerald-600">20%</span>
+          </div>
+          <div class="text-xs text-slate-500 mt-0.5">FOMC Hike &amp; 27,034 Bank Rejection vs AI Dip-Buying</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+          <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.2 Target Range</div>
+          <div class="text-sm font-bold text-rose-700">
+            25,800 – 26,400 pts
+          </div>
+          <div class="text-xs text-slate-600 mt-0.5">-3.6% to -1.4% vs 26,765 Settle</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+          <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.3 Key Structural Pivot</div>
+          <div class="text-sm font-bold text-purple-700">27,000 – 27,034 Cluster</div>
+          <div class="text-xs text-slate-600 mt-0.5">Lower 3M Vol Bank converges within 0.1% of 27,000 Wall</div>
+        </div>
+        <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+          <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.4 Scenario Invalidation</div>
+          <div class="text-sm font-bold text-emerald-700">Daily Close &gt; 27,350</div>
+          <div class="text-xs text-slate-600 mt-0.5">Clears 27,034 Vol Bank &amp; 20-SMA, squeezing shorts to 28,000</div>
+        </div>
+      </div>
+
+      <!-- Detailed Level & Scenario Argumentation -->
+      <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+        <p>
+          <strong class="text-slate-900">Analytical Forecast:</strong> Front-month E-mini Nasdaq-100 (<code class="font-mono text-xs bg-slate-100 px-1 py-0.5 rounded">NQZ26</code>) settled at <strong>26,765.00 pts</strong> on November 27 (<strong>+0.3% 1d</strong>, <strong>+6.5% 5d</strong>, <strong>-1.1% 10d</strong>, <strong>-1.2% 21d</strong>, <strong>-13.4% 63d</strong>; Cash NDX reference <strong>26,677.05 pts</strong>), staging a sharp 5-day relief rally off the November 20 capitulation low of <strong>25,126.50</strong>. However, the final two sessions of the rebound (Nov 26–27) occurred on holiday-thinned volume (<strong>19%</strong> and <strong>71%</strong> of usual), and price is now running directly into the <strong>27,000–27,034 resistance cluster</strong> where the Lower 3-Month 80% Volume Bank (<strong>27,033.53</strong>) converges within 0.1% of the <strong>27,000 option wall (1,960 OI)</strong>. Over the Days 2–10 window (Dec 1–9, 2026), our primary scenario (<strong>50% probability</strong>) projects rejection at 27,000–27,034 and a pullback into the <strong>25,800–26,400 target zone</strong> (-3.6% to -1.4%, testing the <strong>26,000 Put Wall [1,959 OI]</strong>) ahead of the December 9 FOMC rate decision, where markets price <strong>95.7%–99.4% odds</strong> of a 25 bps hike to <strong>4.00%–4.25%</strong> following hot October Core PCE (<strong>3.3% YoY</strong>). Upcoming November Nonfarm Payrolls (Dec 4) alongside elevated U.S. 10-year yields (<strong>4.85%</strong>), 10-year real yields (<strong>2.73%</strong>), and a 19–22 month high in <code class="font-mono text-xs">DXY</code> (~<strong>104</strong>) cap equity multiples. A secondary consolidation scenario (<strong>30% probability</strong>) holds price flat between <strong>26,450 and 27,100</strong> as Asset Manager dip-buying (<strong>+82,900 net long</strong>, 85th pct) offsets aggressive Leveraged Fund shorting (<strong>-10,928</strong>, -21,001 1w). A bullish invalidation scenario (<strong>20% probability</strong>) requires a daily close above <strong>27,350.00</strong> (+2.2%), clearing both the 27,034 volume bank and the 20-day SMA (~<strong>27,280</strong>) to trigger a short squeeze toward the <strong>28,000</strong> wall. Execution routing: <a href="https://privatex.trade/trade?pair=QQQB-USDT" target="_blank" rel="noopener noreferrer" class="text-blue-700 font-semibold underline">https://privatex.trade/trade?pair=QQQB-USDT</a>.
+        </p>
+        <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg p-3">
+          <strong class="text-slate-900">External Analysts:</strong> Institutional views highlight a tug-of-war between hawkish Fed pricing and resilient AI hardware fundamentals. <em>CME FedWatch</em> and <em>TradingView / Invezz</em> (Nov 27) note markets price <strong>95.7%–99.4% odds</strong> of a December 9 Fed hike under Chair Kevin Warsh after Core PCE hit <strong>3.3%</strong>, creating acute valuation pressure after the Nasdaq-100 briefly brushed bear-market territory on November 25. Conversely, <em>TrendForce</em> (Nov 26) notes U.S. chip giants (Nvidia, AMD, Broadcom, Dell) are largely spared from proposed Section 301 tariffs, while <em>Motley Fool / Kalkine</em> highlight Nvidia's raised FY28 guidance and Dell's AI server beat—though <em>S&amp;P Global</em> placing Nvidia on negative CreditWatch (Nov 28) tempers near-term multiple expansion.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. WHY / FUNDAMENTAL & MICROSTRUCTURE BREAKDOWN -->
+    <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+        2. Why (Fundamental &amp; Microstructure Breakdown)
+      </h2>
+
+      <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+          <strong class="text-slate-900 block mb-1">2.1 Fundamental Drivers &amp; Macro Primacy (Fed Hike Pricing, Yields &amp; AI News Divergence):</strong>
+          <ul class="space-y-1.5">
+            <li><strong>Fed Policy &amp; Rates Pressure:</strong> Markets price <strong>95.7%–99.4% odds</strong> of a +25 bps hike on December 9 following hot October Core PCE (<strong>3.3% YoY</strong>), with the Federal Reserve entering its pre-FOMC blackout period (Nov 28 – Dec 10). Nominal 10-year Treasury yields (<code class="font-mono text-xs">DGS10</code>) hold at <strong>4.85%</strong>, 10-year real yields (<code class="font-mono text-xs">DFII10</code>) sit at <strong>2.73%</strong>, and the 2s10s curve (<code class="font-mono text-xs">T10Y2Y</code>) stands at <strong>0.25%</strong>.</li>
+            <li><strong>FX, Volatility &amp; News Flow Divergence:</strong> The U.S. Dollar sits near 19–22 month highs (<code class="font-mono text-xs">DTWEXBGS 123.60</code>, <code class="font-mono text-xs">DXY ~104</code>), while <code class="font-mono text-xs">VIX</code> compressed to <strong>26.80</strong> (-25.3% 5d, but still <strong>+71.0% 63d</strong>). Fresh news flow skews bearish (<strong>5 bullish vs 7 bearish items</strong>, diverging from the +1.9% 3-day price move): Nvidia's raised FY28 guidance and Meta/AMD/Microsoft AI capex are offset by S&amp;P Global's negative CreditWatch on Nvidia and new U.S. chip financing rules.</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+          <strong class="text-slate-900 block mb-1">2.2 Open Interest (OI), COT Positioning, Option Walls &amp; Curve Structure:</strong>
+          <ul class="space-y-1.5">
+            <li><strong>Open Interest &amp; Sharp COT Split:</strong> Total futures OI rose to <strong>322,610</strong> by November 25 (COT OI <strong>296,423</strong>, spread share <strong>7.7%</strong>). Positioning reveals an intense institutional battle: <code class="font-mono text-xs">Asset Managers</code> hit a 3-month high at <strong>+82,900</strong> (+13.3% 1w, 85th pct) and <code class="font-mono text-xs">Non-reportables</code> reached <strong>+26,562</strong> (96th pct), while <code class="font-mono text-xs">Leveraged Funds</code> flipped deeply net short to <strong>-10,928</strong> (-21,001 1w) and <code class="font-mono text-xs">Other Large</code> hit the 0th percentile at <strong>-8,856</strong> (-17,778 1w). <code class="font-mono text-xs">Dealers</code> cut net shorts by 22,851 to <strong>-89,678</strong>.</li>
+            <li><strong>Option Walls &amp; QQQ Microstructure:</strong> <code class="font-mono text-xs">NQZ26</code> options Put/Call OI dropped from <strong>1.34 to 1.00</strong> (within 15% of spot: <strong>18,689 calls above</strong> vs <strong>14,058 puts below</strong>, P/C <strong>0.75</strong>). Key walls stack at <strong>27,000 (1,960 OI)</strong>, <strong>28,000 (1,928C / 2,681P)</strong>, <strong>30,000 (2,187 OI)</strong>, and <strong>31,000 (2,150 OI)</strong> above, with <strong>26,000 (1,959 OI)</strong> and <strong>25,000 (2,090 Calc OI)</strong> below. In ETF options, <code class="font-mono text-xs">QQQ</code> holds <strong>15.04M total OI</strong> (P/C <strong>1.09</strong>, Call Wall <strong>$700</strong>, Put Wall <strong>$600</strong>, Max Pain <strong>$680</strong>).</li>
+            <li><strong>Futures Curve Structure:</strong> The CME Nasdaq-100 curve trades in normal interest-rate contango (<code class="font-mono text-xs">NQZ26</code> <strong>26,765.00</strong> vs <code class="font-mono text-xs">NQH27</code> <strong>27,052.75, +1.1%</strong>), reflecting standard financing carry ahead of the December roll.</li>
+          </ul>
+        </div>
+
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+          <strong class="text-slate-900 block mb-1">2.3 Cross-Asset &amp; Relative Value Context (Mandatory Check):</strong>
+          The Nasdaq-100 (<strong>-1.2% 21d</strong>, <strong>-13.4% 63d</strong>) has stabilized relative to hard-hit precious metals (<strong>Gold -10.7% 21d</strong>, <strong>Silver -16.9% 21d</strong>, <strong>Platinum -14.6% 21d</strong>) and <strong>WTI Crude (-8.5% 21d)</strong> as <code class="font-mono text-xs">VIX</code> compressed <strong>-25.3%</strong> over 5 days. However, the deep 63-day drawdown (-13.4%) confirms the broader risk-off regime remains intact until <code class="font-mono text-xs">DXY</code> and real yields roll over.
+        </div>
+
+        <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+          <strong class="text-slate-900 block mb-1">2.4 Subordinate Technical Confirmation (Auxiliary Timing — 10–15% Weight):</strong>
+          Momentum has recovered from oversold extremes without generating bullish flow divergence: <code class="font-mono text-xs">RSI(14) = 43.30</code> (+16.90 5d, rising) and <code class="font-mono text-xs">MFI(14) = 41.30</code> (+2.70 5d, rising), leaving <strong><code class="font-mono text-xs">MFI minus RSI = -2.0</code></strong> ("price and money agree"). Price remains structurally bearish—trading <strong>-1.90% below SMA20</strong> (~27,280) and <strong>-8.10% below SMA50</strong> (~29,120), 18 sessions after the bearish SMA20/SMA50 cross—while volatility stays elevated (<code class="font-mono text-xs">ATR(14) = 3.71%</code>, <strong>96th percentile</strong>).
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. UPCOMING EVENTS & TRIGGERS -->
+    <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+      <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+        3. Upcoming Events &amp; Triggers (Dec 1–9, 2026)
+      </h2>
+      <div class="table-wrap">
+        <table class="w-full text-sm text-left border-collapse min-w-[720px]">
+          <thead>
+            <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 font-semibold">
+              <th class="py-3 px-4">Event / Release</th>
+              <th class="py-3 px-4">Market Impact &amp; Transmission Mechanism for NQZ26</th>
+              <th class="py-3 px-4 whitespace-nowrap">Date</th>
+              <th class="py-3 px-4">Impact</th>
+              <th class="py-3 px-4">Reference / Prior</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-slate-700">
+            <tr class="hover:bg-slate-50/80 bg-rose-50/30">
+              <td class="py-3 px-4 font-semibold text-slate-900">Federal Reserve Pre-FOMC Blackout Period</td>
+              <td class="py-3 px-4">No Fed speeches; market trades strictly off incoming labor and inflation prints ahead of the Dec 9 decision.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">Daily</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+              <td class="py-3 px-4">Nov 28 – Dec 10 blackout window</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4 font-semibold text-slate-900">US JOLTS Job Openings (October 2026)</td>
+              <td class="py-3 px-4">Gauges labor market tightness ahead of Friday Nonfarm Payrolls and the Dec 9 FOMC meeting.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-01</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+              <td class="py-3 px-4">Prior UNRATE: 4.1%</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 bg-rose-50/30">
+              <td class="py-3 px-4 font-semibold text-slate-900">US Employment Situation / Nonfarm Payrolls (November 2026)</td>
+              <td class="py-3 px-4">Primary macro catalyst before FOMC; hot payrolls lock in a 25–50 bps hike and pressure tech multiples.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-04</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+              <td class="py-3 px-4">Prior: UNRATE 4.1%</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80">
+              <td class="py-3 px-4 font-semibold text-slate-900">CFTC Commitments of Traders (COT) Report</td>
+              <td class="py-3 px-4">Tracks whether Leveraged Funds (-10,928) covered shorts during the Nov 23–27 rebound.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-04</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+              <td class="py-3 px-4">Asset Mgrs +82,900 / Lev Funds -10,928</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 bg-rose-50/30">
+              <td class="py-3 px-4 font-semibold text-slate-900">FOMC Rate Decision &amp; Summary of Economic Projections (SEP)</td>
+              <td class="py-3 px-4">Market prices 95.7%–99.4% odds of a +25 bps hike to 4.00%–4.25%; 2027 dot plot dictates Nasdaq-100 valuation floor.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-09</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+              <td class="py-3 px-4">Prior: 3.75%–4.00% (DFF 3.88%)</td>
+            </tr>
+            <tr class="hover:bg-slate-50/80 bg-rose-50/30">
+              <td class="py-3 px-4 font-semibold text-slate-900">US Consumer Price Index (CPI) (November 2026)</td>
+              <td class="py-3 px-4">Immediate post-FOMC inflation test following hot 3.3% YoY Core PCE.</td>
+              <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-10</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+              <td class="py-3 px-4">Prior: CPIAUCSL 337.48 (+0.4% m/m)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Static Chart.js Candlestick & Levels Script (Left Half Candlesticks / Right Half Reserved) -->
+  <script>
+    window.onload = function() {
+      // 20 total X-axis slots:
+      // Indices 0..9 (Left Half) = 10 completed sessions (2026-11-16 to 2026-11-27)
+      // Indices 10..19 (Right Half) = 10 reserved forecast slots (2026-11-30 to 2026-12-11)
+      const labels = [
+        '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19', '2026-11-20',
+        '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27',
+        '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04',
+        '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11'
+      ];
+
+      // Verified NQZ26 Daily OHLC Series (Nov 16 – Nov 27, 2026)
+      const ohlcData = [
+        { xIndex: 0, date: '2026-11-16', o: 27950, h: 28020, l: 27210, c: 27284 },
+        { xIndex: 1, date: '2026-11-17', o: 27284, h: 27360, l: 26980, c: 27076 },
+        { xIndex: 2, date: '2026-11-18', o: 27076, h: 27290, l: 26990, c: 27187 },
+        { xIndex: 3, date: '2026-11-19', o: 27187, h: 27240, l: 26510, c: 26600 },
+        { xIndex: 4, date: '2026-11-20', o: 26600, h: 26640, l: 25050, c: 25126 },
+        { xIndex: 5, date: '2026-11-23', o: 25126, h: 26890, l: 25110, c: 26808 },
+        { xIndex: 6, date: '2026-11-24', o: 26808, h: 26850, l: 26180, c: 26276 },
+        { xIndex: 7, date: '2026-11-25', o: 26276, h: 26390, l: 25980, c: 26100 },
+        { xIndex: 8, date: '2026-11-26', o: 26100, h: 26740, l: 26080, c: 26698 },
+        { xIndex: 9, date: '2026-11-27', o: 26698, h: 26840, l: 26610, c: 26765 }
+      ];
+
+      // Cash NDX Reference Price Marker (26,677.05 pts)
+      const refPrice = 26677.05;
+
+      const closePlaceholders = labels.map((_, idx) => {
+        const found = ohlcData.find(d => d.xIndex === idx);
+        return found ? found.c : null;
+      });
+
+      // Horizontal structural, option wall, volume bank, and forecast levels
+      const horizontalLevels = [
+        { price: 31483.25, label: '31,483 Upper 3M Vol Bank (+17.6%)', color: '#9333ea', width: 2.2, dash: [6, 4] },
+        { price: 31000.00, label: '31,000 Call Wall (2,150 OI, +15.8%)', color: '#dc2626', width: 2.4, dash: [] },
+        { price: 30000.00, label: '30,000 Call Wall (2,187 OI, +12.1%)', color: '#dc2626', width: 2.6, dash: [] },
+        { price: 28000.00, label: '28,000 Call/Put Wall (1,928C / 2,681P, +4.6%)', color: '#dc2626', width: 3.0, dash: [] },
+        { price: 27350.00, label: '27,350 Invalidation Level (+2.2%)', color: '#10b981', width: 2.2, dash: [2, 4] },
+        { price: 27033.53, label: '27,034 Lower 3M Vol Bank (+1.0%)', color: '#9333ea', width: 2.6, dash: [6, 4] },
+        { price: 27000.00, label: '27,000 Option Wall Pivot (1,960 OI, +0.9%)', color: '#16a34a', width: 2.6, dash: [] },
+        { price: 26400.00, label: '26,400 Upper Target (-1.4%)', color: '#b91c1c', width: 2.0, dash: [4, 4] },
+        { price: 26000.00, label: '26,000 Put Wall Support (1,959 OI, -2.9%)', color: '#16a34a', width: 2.8, dash: [] },
+        { price: 25800.00, label: '25,800 Lower Target (-3.6%)', color: '#b91c1c', width: 2.0, dash: [4, 4] },
+        { price: 25000.00, label: '25,000 Calc Put Wall (2,090 OI, -6.4%)', color: '#16a34a', width: 2.2, dash: [] }
+      ];
+
+      function drawRoundedRect(ctx, x, y, width, height, radius) {
+        ctx.beginPath();
+        ctx.moveTo(x + radius, y);
+        ctx.lineTo(x + width - radius, y);
+        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+        ctx.lineTo(x + width, y + height - radius);
+        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+        ctx.lineTo(x + radius, y + height);
+        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+        ctx.lineTo(x, y + radius);
+        ctx.quadraticCurveTo(x, y, x + radius, y);
+        ctx.closePath();
+      }
+
+      const staticCandlesAndLevelsPlugin = {
+        id: 'staticCandlesAndLevelsPlugin',
+        beforeLayout(chart) {
+          const isMobile = window.innerWidth < 640;
+          chart.options.layout.padding.right = isMobile ? 12 : 265;
+        },
+        beforeDatasetsDraw(chart) {
+          const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+          ctx.save();
+
+          // 1. Subtle background tint on the Right Half (indices 10..19) for reserved forecast window
+          const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+          ctx.fillStyle = 'rgba(241, 245, 249, 0.45)';
+          ctx.fillRect(xDivider, top, right - xDivider, bottom - top);
+
+          // Vertical dashed divider between index 9 and 10
+          ctx.beginPath();
+          ctx.strokeStyle = '#cbd5e1';
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([4, 4]);
+          ctx.moveTo(xDivider, top);
+          ctx.lineTo(xDivider, bottom);
+          ctx.stroke();
+
+          // 2. Shaded Light-Red Forecast Target Zone (25,800 – 26,400)
+          const yTopTarget = y.getPixelForValue(26400);
+          const yBottomTarget = y.getPixelForValue(25800);
+          const clampTop = Math.max(top, Math.min(bottom, yTopTarget));
+          const clampBottom = Math.max(top, Math.min(bottom, yBottomTarget));
+          if (clampBottom > clampTop) {
+            ctx.fillStyle = 'rgba(225, 29, 72, 0.14)';
+            ctx.fillRect(left, clampTop, right - left, clampBottom - clampTop);
+          }
+
+          // 3. Draw Horizontal Option Walls, Volume Bank Boundaries, and Target/Invalidation Lines
+          const visibleLevels = horizontalLevels
+            .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+            .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+            .sort((a, b) => a.yPos - b.yPos);
+
+          visibleLevels.forEach(lvl => {
+            ctx.beginPath();
+            ctx.strokeStyle = lvl.color;
+            ctx.lineWidth = lvl.width;
+            ctx.setLineDash(lvl.dash);
+            ctx.moveTo(left, lvl.yPos);
+            ctx.lineTo(right, lvl.yPos);
+            ctx.stroke();
+          });
+
+          // 4. Draw OHLC Candlesticks strictly in the Left Half (indices 0..9)
+          const slotWidth = x.getPixelForValue(1) - x.getPixelForValue(0);
+          const candleWidth = Math.max(6, Math.min(22, slotWidth * 0.58));
+
+          ohlcData.forEach(d => {
+            const xCenter = x.getPixelForValue(d.xIndex);
+            const yHigh = y.getPixelForValue(d.h);
+            const yLow = y.getPixelForValue(d.l);
+            const yOpen = y.getPixelForValue(d.o);
+            const yClose = y.getPixelForValue(d.c);
+
+            const isBull = d.c >= d.o;
+            const fillColor = isBull ? '#16a34a' : '#dc2626';
+            const borderColor = isBull ? '#15803d' : '#b91c1c';
+
+            // High-Low Wick
+            ctx.beginPath();
+            ctx.setLineDash([]);
+            ctx.strokeStyle = borderColor;
+            ctx.lineWidth = 1.5;
+            ctx.moveTo(xCenter, yHigh);
+            ctx.lineTo(xCenter, yLow);
+            ctx.stroke();
+
+            // Open-Close Body
+            const bodyTop = Math.min(yOpen, yClose);
+            const bodyBottom = Math.max(yOpen, yClose);
+            const bodyHeight = Math.max(2, bodyBottom - bodyTop);
+
+            ctx.fillStyle = fillColor;
+            ctx.fillRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+            ctx.strokeStyle = borderColor;
+            ctx.lineWidth = 1.2;
+            ctx.strokeRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+          });
+
+          // 5. Draw Cash NDX Reference Marker (26,677.05) at Index 10
+          const yRef = y.getPixelForValue(refPrice);
+          const xRef = x.getPixelForValue(10);
+          if (yRef >= top && yRef <= bottom) {
+            ctx.beginPath();
+            ctx.setLineDash([2, 2]);
+            ctx.strokeStyle = '#2563eb';
+            ctx.lineWidth = 1.5;
+            ctx.moveTo(xDivider, yRef);
+            ctx.lineTo(xRef + 24, yRef);
+            ctx.stroke();
+
+            ctx.setLineDash([]);
+            ctx.beginPath();
+            ctx.arc(xRef, yRef, 4.5, 0, Math.PI * 2);
+            ctx.fillStyle = '#2563eb';
+            ctx.fill();
+            ctx.lineWidth = 1.5;
+            ctx.strokeStyle = '#ffffff';
+            ctx.stroke();
+
+            const badgeText = 'Ref: 26,677';
+            ctx.font = '600 10px Inter, sans-serif';
+            const textW = ctx.measureText(badgeText).width;
+            const boxX = xRef + 8;
+            const boxY = yRef - 9;
+            drawRoundedRect(ctx, boxX, boxY, textW + 10, 18, 4);
+            ctx.fillStyle = 'rgba(37, 99, 235, 0.92)';
+            ctx.fill();
+            ctx.fillStyle = '#ffffff';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(badgeText, boxX + 5, yRef);
+          }
+
+          ctx.restore();
+        },
+        afterDatasetsDraw(chart) {
+          const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+          const isMobile = window.innerWidth < 640;
+          ctx.save();
+
+          // Section watermark headers
+          const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+          ctx.font = '600 10px Inter, sans-serif';
+          ctx.fillStyle = '#64748b';
+          ctx.textAlign = 'left';
+          ctx.fillText('ACTUAL SESSIONS (NOV 16 – NOV 27)', left + 8, top + 14);
+          ctx.fillText('FORECAST WINDOW / RESERVED SPACE', xDivider + 10, top + 14);
+
+          // Right-Margin Level Labels with Anti-Collision Spacing
+          ctx.font = isMobile ? '600 10px Inter, sans-serif' : '600 11px Inter, sans-serif';
+          ctx.textBaseline = 'middle';
+
+          const visibleLevels = horizontalLevels
+            .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+            .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+            .sort((a, b) => a.yPos - b.yPos);
+
+          const minLabelGap = isMobile ? 14 : 15;
+          for (let i = 0; i < visibleLevels.length; i++) {
+            if (i === 0) {
+              visibleLevels[i].labelY = Math.max(top + 8, visibleLevels[i].yPos);
+            } else {
+              visibleLevels[i].labelY = Math.max(
+                visibleLevels[i].yPos,
+                visibleLevels[i - 1].labelY + minLabelGap
+              );
+            }
+          }
+
+          visibleLevels.forEach(lvl => {
+            if (!isMobile) {
+              if (Math.abs(lvl.labelY - lvl.yPos) > 2) {
+                ctx.beginPath();
+                ctx.setLineDash([]);
+                ctx.lineWidth = 1;
+                ctx.strokeStyle = lvl.color;
+                ctx.moveTo(right, lvl.yPos);
+                ctx.lineTo(right + 6, lvl.labelY);
+                ctx.stroke();
+              }
+              ctx.textAlign = 'left';
+              ctx.fillStyle = lvl.color;
+              ctx.fillText(lvl.label, right + 9, lvl.labelY);
+            } else {
+              ctx.textAlign = 'right';
+              const textWidth = ctx.measureText(lvl.label).width;
+              const pillPaddingX = 5;
+              const pillHeight = 13;
+              const pillX = right - 6 - textWidth - pillPaddingX;
+              const pillY = lvl.labelY - pillHeight / 2;
+
+              drawRoundedRect(ctx, pillX, pillY, textWidth + pillPaddingX * 2, pillHeight, 3);
+              ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+              ctx.fill();
+
+              ctx.fillStyle = lvl.color;
+              ctx.fillText(lvl.label, right - 6, lvl.labelY);
+            }
+          });
+
+          ctx.restore();
+        }
+      };
+
+      const ctx = document.getElementById('nqzChart').getContext('2d');
+
+      const nqzChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: 'NQZ26 Close',
+            data: closePlaceholders,
+            borderColor: 'transparent',
+            backgroundColor: 'transparent',
+            pointRadius: 0,
+            pointHoverRadius: 0
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: false,
+          events: [],
+          layout: {
+            padding: {
+              right: window.innerWidth < 640 ? 12 : 265,
+              top: 16,
+              bottom: 10,
+              left: 4
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: { enabled: false }
+          },
+          scales: {
+            y: {
+              min: 24800,
+              max: 28600,
+              ticks: {
+                stepSize: 400,
+                callback: (val) => val.toLocaleString()
+              },
+              title: {
+                display: true,
+                text: 'Price (Index Points)',
+                font: { weight: '600' }
+              },
+              grid: { color: '#f1f5f9' }
+            },
+            x: {
+              offset: true,
+              ticks: {
+                maxRotation: 45,
+                minRotation: 0,
+                callback: function(value, index) {
+                  return index < 10 ? labels[index] : '';
+                }
+              },
+              title: {
+                display: true,
+                text: 'Trading Session (Left Half: Historical OHLC | Right Half: Reserved Forecast Space)',
+                font: { weight: '600' }
+              },
+              grid: { color: '#f1f5f9' }
+            }
+          }
+        },
+        plugins: [staticCandlesAndLevelsPlugin]
+      });
+
+      const btnZoomActive = document.getElementById('btnZoomActive');
+      const btnZoomFull = document.getElementById('btnZoomFull');
+
+      btnZoomActive.addEventListener('click', function() {
+        nqzChart.options.scales.y.min = 24800;
+        nqzChart.options.scales.y.max = 28600;
+        nqzChart.options.scales.y.ticks.stepSize = 400;
+        btnZoomActive.classList.add('zoom-btn-active');
+        btnZoomActive.classList.remove('zoom-btn-inactive');
+        btnZoomFull.classList.remove('zoom-btn-active');
+        btnZoomFull.classList.add('zoom-btn-inactive');
+        nqzChart.update();
+      });
+
+      btnZoomFull.addEventListener('click', function() {
+        nqzChart.options.scales.y.min = 22800;
+        nqzChart.options.scales.y.max = 31800;
+        nqzChart.options.scales.y.ticks.stepSize = 1000;
+        btnZoomFull.classList.add('zoom-btn-active');
+        btnZoomFull.classList.remove('zoom-btn-inactive');
+        btnZoomActive.classList.remove('zoom-btn-active');
+        btnZoomActive.classList.add('zoom-btn-inactive');
+        nqzChart.update();
+      });
+    };
+  </script>
+</body>
+</html>
