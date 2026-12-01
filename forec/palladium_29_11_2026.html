@@ -90,6 +90,7 @@
 
     <!-- Legend Box Above the Chart -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-slate-700">
+        <div class="flex items-center gap-2" data-post-legend><span class="inline-flex items-center gap-0.5 shrink-0"><span style="width:10px;height:14px;display:inline-block;background:#2563eb;border:1px solid #1d4ed8"></span><span style="width:10px;height:14px;display:inline-block;background:#f97316;border:1px solid #ea580c"></span></span><span><strong class="font-semibold">After forecast: actual daily candles (blue up / orange down)</strong></span></div>
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center gap-0.5 shrink-0">
           <span class="w-2.5 h-3.5 bg-[#16a34a] border border-[#15803d] inline-block"></span>
@@ -298,16 +299,17 @@
   ];
 
   const ohlcData = [
-    { xIndex: 0, o: 993.00, h: 1019.00, l: 993.00, c: 1007.60 },
-    { xIndex: 1, o: 997.50, h: 1007.00, l: 962.50, c: 973.90 },
-    { xIndex: 2, o: 971.00, h: 993.00, l: 963.50, c: 976.30 },
-    { xIndex: 3, o: 974.00, h: 975.50, l: 940.00, c: 951.90 },
-    { xIndex: 4, o: 951.00, h: 964.50, l: 905.50, c: 918.40 },
-    { xIndex: 5, o: 906.00, h: 913.50, l: 873.00, c: 893.10 },
-    { xIndex: 6, o: 896.50, h: 911.50, l: 888.00, c: 896.40 },
-    { xIndex: 7, o: 895.00, h: 906.00, l: 852.50, c: 860.70 },
-    { xIndex: 8, o: 857.00, h: 867.50, l: 807.50, c: 832.80 },
-    { xIndex: 9, o: 849.00, h: 905.00, l: 846.00, c: 878.80 }
+    { xIndex: 0, date: '2026-11-13', o: 993.00, h: 1019.00, l: 993.00, c: 1007.60 },
+    { xIndex: 1, date: '2026-11-16', o: 997.50, h: 1007.00, l: 962.50, c: 973.90 },
+    { xIndex: 2, date: '2026-11-17', o: 971.00, h: 993.00, l: 963.50, c: 976.30 },
+    { xIndex: 3, date: '2026-11-18', o: 974.00, h: 975.50, l: 940.00, c: 951.90 },
+    { xIndex: 4, date: '2026-11-19', o: 951.00, h: 964.50, l: 905.50, c: 918.40 },
+    { xIndex: 5, date: '2026-11-20', o: 906.00, h: 913.50, l: 873.00, c: 893.10 },
+    { xIndex: 6, date: '2026-11-23', o: 896.50, h: 911.50, l: 888.00, c: 896.40 },
+    { xIndex: 7, date: '2026-11-24', o: 895.00, h: 906.00, l: 852.50, c: 860.70 },
+    { xIndex: 8, date: '2026-11-25', o: 857.00, h: 867.50, l: 807.50, c: 832.80 },
+    { xIndex: 9, date: '2026-11-27', o: 849.00, h: 905.00, l: 846.00, c: 878.80 },
+    { xIndex: 10, date: '2026-11-30', o: 888.00, h: 888.00, l: 871.00, c: 875.80, post: true }
   ];
 
   const closePlaceholders = labels.map((_, idx) => {
@@ -412,8 +414,8 @@
         const yHigh = y.getPixelForValue(d.h), yLow = y.getPixelForValue(d.l);
         const yOpen = y.getPixelForValue(d.o), yClose = y.getPixelForValue(d.c);
         const isBull = d.c >= d.o;
-        const fillColor = isBull ? '#16a34a' : '#dc2626';
-        const borderColor = isBull ? '#15803d' : '#b91c1c';
+        const fillColor = d.post ? (isBull ? '#2563eb' : '#f97316') : (isBull ? '#16a34a' : '#dc2626');
+        const borderColor = d.post ? (isBull ? '#1d4ed8' : '#ea580c') : (isBull ? '#15803d' : '#b91c1c');
         ctx.beginPath();
         ctx.setLineDash([]);
         ctx.strokeStyle = borderColor;
@@ -515,7 +517,7 @@
         },
         x: {
           offset: true,
-          ticks: { maxRotation: 45, minRotation: 0, callback: function(value, index) { return index < 10 ? labels[index] : ''; } },
+          ticks: { maxRotation: 45, minRotation: 0, callback: function(value, index) { return index < 10 ? labels[index] : ((ohlcData.some(d => d.post && d.xIndex === index) && (index - 10) % 2 === 0) ? labels[index] : ''); } },
           title: { display: true, text: 'Trading Session (Left Half: Historical OHLC | Right Half: Reserved Forecast Space)', font: { weight: '600' } },
           grid: { color: '#f1f5f9' }
         }

@@ -155,6 +155,7 @@
       </div>
 
       <!-- Static Candlestick Chart Canvas -->
+      <div class="flex items-center gap-2" data-post-legend><span class="inline-flex items-center gap-0.5 shrink-0"><span style="width:10px;height:14px;display:inline-block;background:#2563eb;border:1px solid #1d4ed8"></span><span style="width:10px;height:14px;display:inline-block;background:#f97316;border:1px solid #ea580c"></span></span><span><strong class="font-semibold">After forecast: actual daily candles (blue up / orange down)</strong></span></div>
       <div class="chart-wrapper">
         <canvas id="nqzChart"></canvas>
       </div>
@@ -322,16 +323,17 @@
 
       // Verified NQZ26 Daily OHLC Series (Nov 16 – Nov 27, 2026)
       const ohlcData = [
-        { xIndex: 0, date: '2026-11-16', o: 27950, h: 28020, l: 27210, c: 27284 },
-        { xIndex: 1, date: '2026-11-17', o: 27284, h: 27360, l: 26980, c: 27076 },
-        { xIndex: 2, date: '2026-11-18', o: 27076, h: 27290, l: 26990, c: 27187 },
-        { xIndex: 3, date: '2026-11-19', o: 27187, h: 27240, l: 26510, c: 26600 },
-        { xIndex: 4, date: '2026-11-20', o: 26600, h: 26640, l: 25050, c: 25126 },
-        { xIndex: 5, date: '2026-11-23', o: 25126, h: 26890, l: 25110, c: 26808 },
-        { xIndex: 6, date: '2026-11-24', o: 26808, h: 26850, l: 26180, c: 26276 },
-        { xIndex: 7, date: '2026-11-25', o: 26276, h: 26390, l: 25980, c: 26100 },
-        { xIndex: 8, date: '2026-11-26', o: 26100, h: 26740, l: 26080, c: 26698 },
-        { xIndex: 9, date: '2026-11-27', o: 26698, h: 26840, l: 26610, c: 26765 }
+        { xIndex: 0, date: '2026-11-16', o: 27950.00, h: 28020.00, l: 27210.00, c: 27284.00 },
+        { xIndex: 1, date: '2026-11-17', o: 27284.00, h: 27360.00, l: 26980.00, c: 27076.00 },
+        { xIndex: 2, date: '2026-11-18', o: 27076.00, h: 27290.00, l: 26990.00, c: 27187.00 },
+        { xIndex: 3, date: '2026-11-19', o: 27187.00, h: 27240.00, l: 26510.00, c: 26600.00 },
+        { xIndex: 4, date: '2026-11-20', o: 26600.00, h: 26640.00, l: 25050.00, c: 25126.00 },
+        { xIndex: 5, date: '2026-11-23', o: 25126.00, h: 26890.00, l: 25110.00, c: 26808.00 },
+        { xIndex: 6, date: '2026-11-24', o: 26808.00, h: 26850.00, l: 26180.00, c: 26276.00 },
+        { xIndex: 7, date: '2026-11-25', o: 26276.00, h: 26390.00, l: 25980.00, c: 26100.00 },
+        { xIndex: 8, date: '2026-11-26', o: 26100.00, h: 26740.00, l: 26080.00, c: 26698.00 },
+        { xIndex: 9, date: '2026-11-27', o: 26698.00, h: 26840.00, l: 26610.00, c: 26765.00 },
+        { xIndex: 10, date: '2026-11-30', o: 26824.75, h: 27239.50, l: 26768.25, c: 27100.50, post: true }
       ];
 
       // Cash NDX Reference Price Marker (26,677.05 pts)
@@ -433,8 +435,8 @@
             const yClose = y.getPixelForValue(d.c);
 
             const isBull = d.c >= d.o;
-            const fillColor = isBull ? '#16a34a' : '#dc2626';
-            const borderColor = isBull ? '#15803d' : '#b91c1c';
+            const fillColor = d.post ? (isBull ? '#2563eb' : '#f97316') : (isBull ? '#16a34a' : '#dc2626');
+            const borderColor = d.post ? (isBull ? '#1d4ed8' : '#ea580c') : (isBull ? '#15803d' : '#b91c1c');
 
             // High-Low Wick
             ctx.beginPath();
@@ -616,7 +618,7 @@
                 maxRotation: 45,
                 minRotation: 0,
                 callback: function(value, index) {
-                  return index < 10 ? labels[index] : '';
+                  return index < 10 ? labels[index] : ((ohlcData.some(d => d.post && d.xIndex === index) && (index - 10) % 2 === 0) ? labels[index] : '');
                 }
               },
               title: {

@@ -155,6 +155,7 @@
       </div>
 
       <!-- Static Candlestick Chart Canvas -->
+      <div class="flex items-center gap-2" data-post-legend><span class="inline-flex items-center gap-0.5 shrink-0"><span style="width:10px;height:14px;display:inline-block;background:#2563eb;border:1px solid #1d4ed8"></span><span style="width:10px;height:14px;display:inline-block;background:#f97316;border:1px solid #ea580c"></span></span><span><strong class="font-semibold">After forecast: actual daily candles (blue up / orange down)</strong></span></div>
       <div class="chart-wrapper">
         <canvas id="cchChart"></canvas>
       </div>
@@ -322,24 +323,41 @@
       // Indices 0..9 (Left Half) = 10 completed sessions (2026-11-13 to 2026-11-27)
       // Indices 10..19 (Right Half) = 10 reserved forecast slots (2026-12-01 to 2026-12-14)
       const labels = [
-        '2026-11-13', '2026-11-16', '2026-11-17', '2026-11-18', '2026-11-19',
-        '2026-11-20', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-27',
-        '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07',
-        '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14'
+        '2026-11-13',
+        '2026-11-16',
+        '2026-11-17',
+        '2026-11-18',
+        '2026-11-19',
+        '2026-11-20',
+        '2026-11-23',
+        '2026-11-24',
+        '2026-11-25',
+        '2026-11-27',
+        '2026-11-30',
+        '2026-12-02',
+        '2026-12-03',
+        '2026-12-04',
+        '2026-12-07',
+        '2026-12-08',
+        '2026-12-09',
+        '2026-12-10',
+        '2026-12-11',
+        '2026-12-14'
       ];
 
       // Verified CCH27 Daily OHLC Series (Nov 13 – Nov 27, 2026)
       const ohlcData = [
-        { xIndex: 0, date: '2026-11-13', o: 5204, h: 5290, l: 5180, c: 5260 },
-        { xIndex: 1, date: '2026-11-16', o: 5260, h: 5285, l: 5150, c: 5184 },
-        { xIndex: 2, date: '2026-11-17', o: 5184, h: 5230, l: 5140, c: 5177 },
-        { xIndex: 3, date: '2026-11-18', o: 5177, h: 5190, l: 4975, c: 5002 },
-        { xIndex: 4, date: '2026-11-19', o: 5002, h: 5235, l: 4990, c: 5201 },
-        { xIndex: 5, date: '2026-11-20', o: 5201, h: 5310, l: 5175, c: 5270 },
-        { xIndex: 6, date: '2026-11-23', o: 5270, h: 5340, l: 5230, c: 5299 },
-        { xIndex: 7, date: '2026-11-24', o: 5299, h: 5445, l: 5280, c: 5413 },
-        { xIndex: 8, date: '2026-11-25', o: 5413, h: 5475, l: 5380, c: 5434 },
-        { xIndex: 9, date: '2026-11-27', o: 5434, h: 5510, l: 5410, c: 5480 }
+        { xIndex: 0, date: '2026-11-13', o: 5204.00, h: 5290.00, l: 5180.00, c: 5260.00 },
+        { xIndex: 1, date: '2026-11-16', o: 5260.00, h: 5285.00, l: 5150.00, c: 5184.00 },
+        { xIndex: 2, date: '2026-11-17', o: 5184.00, h: 5230.00, l: 5140.00, c: 5177.00 },
+        { xIndex: 3, date: '2026-11-18', o: 5177.00, h: 5190.00, l: 4975.00, c: 5002.00 },
+        { xIndex: 4, date: '2026-11-19', o: 5002.00, h: 5235.00, l: 4990.00, c: 5201.00 },
+        { xIndex: 5, date: '2026-11-20', o: 5201.00, h: 5310.00, l: 5175.00, c: 5270.00 },
+        { xIndex: 6, date: '2026-11-23', o: 5270.00, h: 5340.00, l: 5230.00, c: 5299.00 },
+        { xIndex: 7, date: '2026-11-24', o: 5299.00, h: 5445.00, l: 5280.00, c: 5413.00 },
+        { xIndex: 8, date: '2026-11-25', o: 5413.00, h: 5475.00, l: 5380.00, c: 5434.00 },
+        { xIndex: 9, date: '2026-11-27', o: 5434.00, h: 5510.00, l: 5410.00, c: 5480.00 },
+        { xIndex: 10, date: '2026-11-30', o: 5486.00, h: 5486.00, l: 5163.00, c: 5193.00, post: true }
       ];
 
       // Electronic Reference Price Marker ($5,499/MT)
@@ -441,8 +459,8 @@
             const yClose = y.getPixelForValue(d.c);
 
             const isBull = d.c >= d.o;
-            const fillColor = isBull ? '#16a34a' : '#dc2626';
-            const borderColor = isBull ? '#15803d' : '#b91c1c';
+            const fillColor = d.post ? (isBull ? '#2563eb' : '#f97316') : (isBull ? '#16a34a' : '#dc2626');
+            const borderColor = d.post ? (isBull ? '#1d4ed8' : '#ea580c') : (isBull ? '#15803d' : '#b91c1c');
 
             // High-Low Wick
             ctx.beginPath();
@@ -624,7 +642,7 @@
                 maxRotation: 45,
                 minRotation: 0,
                 callback: function(value, index) {
-                  return index < 10 ? labels[index] : '';
+                  return index < 10 ? labels[index] : ((ohlcData.some(d => d.post && d.xIndex === index) && (index - 10) % 2 === 0) ? labels[index] : '');
                 }
               },
               title: {
