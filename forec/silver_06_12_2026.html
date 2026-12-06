@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silver (SIH27) Forecast</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+  .wrap-gutter { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+  .chart-wrapper { position: relative; width: 100%; height: 560px; }
+  @media (max-width: 640px) { .chart-wrapper { height: 460px; } }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .zoom-btn-active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; }
+  .zoom-btn-inactive { background-color: #ffffff; color: #475569; border-color: #cbd5e1; }
+  .zoom-btn-inactive:hover { background-color: #f1f5f9; color: #0f172a; }
+  a.src { color: #2563eb; text-decoration: underline; text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+</style>
+
+<div class="antialiased py-4 sm:py-6 wrap-gutter">
+<div class="max-w-6xl mx-auto space-y-5 sm:space-y-6">
+
+    <!-- Header Banner -->
+  <header class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+            FORECAST: SHORT COVERING INTO THE FED, BULLISH LEAN • UP 40% / FLAT 25% / DOWN 35%
+          </span>
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">SILVER FUTURES • SIH27 (COMEX)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
+          SILVER (SIH27) — 1–2 Week Forecast (Dec 7 – Dec 18, 2026)
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 font-medium">
+          Last Settle (Dec 4): <span class="text-slate-900 font-bold">46.123 USD / oz</span> <span class="text-emerald-600 font-semibold">(-0.56% on the day • recovered from an intraday low of 43.200)</span> | Live: <span class="text-slate-500 font-semibold">market closed for the weekend</span> | Window: <span class="text-slate-800 font-semibold">5 sessions to Dec 11, extended to Dec 18</span>
+        </p>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs text-slate-600 flex flex-col sm:items-end gap-1 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="font-semibold text-slate-800">Target Zone (up):</span>
+          <span class="font-bold text-emerald-700">$48.50 – $50.00 (+5.2% … +8.4%)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span class="font-semibold text-slate-800">Downside Branch:</span>
+          <span class="font-bold text-rose-700">$42.50 – $43.50 (-5.7% … -7.9%)</span>
+        </div>
+        <div class="text-slate-500">
+          Invalidation Level: <span class="font-semibold text-rose-700">Daily Close &gt; $51.50 or &lt; $41.00</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Safe trading banner -->
+  <a href="https://privatex.trade" target="_blank" rel="noopener" class="block bg-slate-900 hover:bg-slate-800 text-white rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 shadow-sm transition">
+    <span class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+      <span><strong>Trade safely on PrivatEx.</strong> Your keys, your funds, no middlemen.</span>
+    </span>
+    <span class="font-semibold text-emerald-300 whitespace-nowrap">Open PrivatEx →</span>
+  </a>
+
+  <!-- CHART SECTION -->
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight uppercase">
+          CHART — SIH27 Daily Candlesticks (Left Half), Forecast Target Band &amp; Option / Volume Bank Levels
+        </h2>
+        <p class="text-xs text-slate-500 mt-0.5">Last 10 sessions occupy the left half of the canvas; right half is reserved for the forecast window. OHLC: <a class="src" href="https://www.barchart.com/futures/quotes/SIH27/price-history/historical" target="_blank" rel="noopener">Barchart</a>. Nov 26 (Thanksgiving) is not shown. Option walls: March options on silver futures (SOH27) as of Dec 2; only out-of-the-money strikes count as walls.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="btnZoomActive" type="button" class="zoom-btn-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          Active Trading Zone ($38 – $52)
+        </button>
+        <button id="btnZoomFull" type="button" class="zoom-btn-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          Full Levels Range ($34 – $64)
+        </button>
+      </div>
+    </div>
+
+    <!-- Legend Box Above the Chart -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-slate-700">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-0.5 shrink-0">
+          <span class="w-2.5 h-3.5 bg-[#16a34a] border border-[#15803d] inline-block"></span>
+          <span class="w-2.5 h-3.5 bg-[#dc2626] border border-[#b91c1c] inline-block"></span>
+        </span>
+        <span>Candlesticks (Left Half): <strong class="font-semibold">SIH27 Daily OHLC (to $46.123)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-4 h-3.5 bg-emerald-500/20 border border-[#15803d] rounded-sm inline-block shrink-0"></span>
+        <span>Light-Green Band: <strong class="font-semibold">Upside Target Zone ($48.50 – $50.00)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-[3px] border-solid border-[#dc2626] inline-block shrink-0"></span>
+        <span>Red Solid Line: <strong class="font-semibold">Call Option Walls ($50 / $55)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-[2.5px] border-solid border-[#16a34a] inline-block shrink-0"></span>
+        <span>Green Solid Line: <strong class="font-semibold">Put Option Walls ($45 / $40 / $35)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-2 border-dashed border-[#9333ea] inline-block shrink-0"></span>
+        <span>Purple Dashed Line: <strong class="font-semibold">3M Volume Bank ($40.50 / $63.37)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-2 border-dotted border-[#dc2626] inline-block shrink-0"></span>
+        <span>Red Dotted Line: <strong class="font-semibold">Invalidation Levels ($51.50 / $41.00)</strong></span>
+      </div>
+    </div>
+
+    <div class="chart-wrapper">
+      <canvas id="plChart" role="img" aria-label="SIH27 daily candlesticks with option walls, volume bank, target zones and invalidation levels"></canvas>
+    </div>
+  </section>
+
+  <!-- 1. FORECAST -->
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+      1. Forecast (1–2 Weeks: Dec 7 – Dec 18, 2026)
+    </h2>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.1 Scenario Probabilities</div>
+        <div class="text-sm font-bold text-slate-900">
+          UP <span class="text-emerald-600">40%</span> · FLAT <span class="text-slate-600">25%</span> · DOWN <span class="text-rose-600">35%</span>
+        </div>
+        <div class="text-xs text-slate-500 mt-0.5">Flat band: $44.53 – $47.71 (±3.44%)</div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.2 Target Range</div>
+        <div class="text-sm font-bold text-emerald-700">Up: $48.50 – $50.00 · Down: $42.50 – $43.50</div>
+        <div class="text-xs text-slate-600 mt-0.5">+5.2% to +8.4% / -5.7% to -7.9% vs Dec 4 settle ($46.123)</div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.3 Key Structural Pivot</div>
+        <div class="text-sm font-bold text-slate-800">$47.005 / $44.32</div>
+        <div class="text-xs text-slate-600 mt-0.5">A daily close above the Dec 3 high opens the target zone; a close below the Dec 3 low opens the downside branch</div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.4 Scenario Invalidation</div>
+        <div class="text-sm font-bold text-rose-700">Daily Close &gt; $51.50 or &lt; $41.00</div>
+        <div class="text-xs text-slate-600 mt-0.5">Also: the Fed signals more 2027 hikes on Dec 9 and November CPI comes in hot on Dec 10</div>
+      </div>
+    </div>
+
+    <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+      <p>
+        <strong class="text-slate-900">Analytical Forecast:</strong> Funds are caught short near the bottom. Money managers held a net short of <strong>-2,670</strong> contracts on Dec 1, the 2nd percentile of the year, and were still adding shorts. On Friday the March contract fell to <strong>$43.200</strong> in early trade, then settled at <strong>$46.123</strong>, in the top 14% of the day's range (<a class="src" href="https://www.barchart.com/futures/quotes/SIH27/price-history/historical" target="_blank" rel="noopener">Barchart</a>), after November payrolls unexpectedly fell and sent the dollar and Treasury yields lower (<a class="src" href="https://www.mitrade.com/insights/news/live-news/article-2-2296985-20261205" target="_blank" rel="noopener">FXStreet via Mitrade, Dec 5</a>). <strong>Up (40%):</strong> shorts keep covering into the Fed; a close above the Dec 3 high of $47.005 opens <strong>$48.50–$50.00</strong> by Dec 8–14, where the Nov 16–17 highs and the $50 call wall sit. <strong>Down (35%):</strong> the Fed's projections on <strong>Dec 9</strong> point to more hikes in 2027 or November CPI on <strong>Dec 10</strong> comes in hot; a close below $44.32 sends price back to <strong>$42.50–$43.50</strong>, the area of the Nov 30 – Dec 2 lows and Friday's $43.200 low, by Dec 10–15. <strong>Flat (25%):</strong> price holds $44.53–$47.71 while the two events cancel out.
+      </p>
+      <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg p-3">
+        <strong class="text-slate-900">External Analysts:</strong> three views found, leaning bearish on the trend. FXStreet's weekly is bearish: a daily close above the 20-day average at <strong>$45.61</strong> is needed for a corrective advance toward <strong>$50</strong>, then $55; supports are $40.00 and $38.20 (<a class="src" href="https://fxstreet.com/analysis/silver-weekly-forecast-xag-usd-survived-the-week-but-could-it-survive-the-fed-202612041610" target="_blank" rel="noopener">FXStreet, Dec 4</a>). A second FXStreet note calls the picture cautiously improving but still bearish; a decisive break above $45.95 brings $52.20 into focus (<a class="src" href="https://www.mitrade.com/insights/news/live-news/article-2-2296985-20261205" target="_blank" rel="noopener">Mitrade, Dec 5</a>). UBS calls the pullback a buying opportunity, with no target (<a class="src" href="https://news.metal.com/en/newscontent/XSFLNIMH76WZHBFJHBSBARBY2YUIPXIMBCCNFMA-silver-price-jumps-16-ubs-sees-new-opportunities" target="_blank" rel="noopener">SMM, Dec 1</a>). Friday's close is already above both technical hurdles; the bearish trend view takes 3 points from the upside.
+      </p>
+    </div>
+  </section>
+
+  <!-- 2. WHY -->
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+      2. Why (Fundamental &amp; Microstructure Breakdown)
+    </h2>
+
+    <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.1 Fundamental Drivers &amp; Macro Primacy:</strong>
+        <strong>Rates set the direction, positioning sets the speed.</strong> Silver lost roughly two-thirds of its value from its January record of about $121–122 to the November low (<a class="src" href="https://www.roic.ai/news/silver-surges-nearly-5-to-4682-as-weak-jobs-data-and-short-covering-fuel-rally-12-03-2026" target="_blank" rel="noopener">ROIC, Dec 3</a>), as the Fed turned to hikes. November payrolls fell 6,000 against a forecast of +90,000 and the 10-year yield eased to about 5.02% (<a class="src" href="https://dailyfinancial.in/nasdaq-100-drops-2-6-as-chip-stocks-plunge-up-to-8-how-an-openai-report-nvidias-late-filing-and-weak-jobs-data-collided/" target="_blank" rel="noopener">Daily Financial, Dec 5</a>). A quarter-point hike on Dec 9 is priced at nearly 97% (<a class="src" href="https://abcnews.com/Business/weak-jobs-report-interest-rates-experts-weigh/story?id=138665075" target="_blank" rel="noopener">ABC News / CME FedWatch, Dec 4</a>), while January hike odds slipped to 65% from 70% (<a class="src" href="https://theweekendspread.substack.com/p/the-close-friday-december-4-2026" target="_blank" rel="noopener">The Weekend Spread, Dec 4</a>).
+        <br><br>
+        <strong>Who wants what, and what it means for the window:</strong>
+        <ul class="mt-1">
+          <li class="mb-1">• <strong>The Fed:</strong> the December hike is priced; the projections for 2027 are not. FXStreet notes speculation of at least two more hikes in the first half of 2027 (<a class="src" href="https://fxstreet.com/analysis/silver-weekly-forecast-xag-usd-survived-the-week-but-could-it-survive-the-fed-202612041610" target="_blank" rel="noopener">FXStreet</a>). Fewer hikes than that lifts silver; more sinks it.</li>
+          <li class="mb-1">• <strong>Funds:</strong> net short at a yearly extreme, so a rise forces them to buy. The Dec 3 jump was driven by weak jobs data and short covering (<a class="src" href="https://www.roic.ai/news/silver-surges-nearly-5-to-4682-as-weak-jobs-data-and-short-covering-fuel-rally-12-03-2026" target="_blank" rel="noopener">ROIC</a>).</li>
+          <li class="mb-1">• <strong>Producers and swap dealers:</strong> their net shorts are the smallest of the year (96th and 98th percentile); hedgers are not selling into the bounce.</li>
+          <li class="mb-1">• <strong>Physical market:</strong> total COMEX stocks fell for nine straight readings to 313.3 Moz, down 17.1 Moz since Nov 20. The 5.46 Moz drop in registered metal on Dec 4 was mostly a transfer, since eligible stocks rose 4.59 Moz the same day. The Silver Institute and Metals Focus forecast a 46.3 Moz shortfall for 2026 but a surplus in 2027 (<a class="src" href="https://www.kitco.com/opinion/2026-11-05/why-silver-price-case-now-rests-investors" target="_blank" rel="noopener">Kitco, Nov 5</a>).</li>
+          <li>• <strong>Trade policy:</strong> the January 2026 Section 232 decision on critical minerals, silver included, chose negotiations over tariffs (<a class="src" href="https://www.strtrade.com/trade-news-resources/str-trade-report/january/no-section-232-tariffs-on-critical-minerals-as-president-seeks-agreements" target="_blank" rel="noopener">Sandler, Travis &amp; Rosenberg</a>). No new tariff decision on silver was found in the last seven days; silver lease rates: no data.</li>
+        </ul>
+      </div>
+
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.2 OI, COT, Option Walls &amp; Curve:</strong>
+        <ul>
+          <li class="mb-1.5">• <strong>Shorts Growing Into the Low:</strong> as of Dec 1, money managers extended their net short by 2,687 contracts to -2,670. Total open interest is 128,886 (-12.1% on the week). On Dec 4 open interest in the March contract fell by 1,695 to 84,415 while price recovered 2.9 dollars from the low (<a class="src" href="https://www.barchart.com/futures/quotes/SIH27/price-history/historical" target="_blank" rel="noopener">Barchart</a>): positions were closed, not opened.</li>
+          <li class="mb-1.5">• <strong>Option Walls (as of Dec 2):</strong> put/call ratio 1.45, up from 1.43; traders added puts at $36.50 and $34.00, far below price. Below price: a put cluster at <strong>$45 (1,232)</strong>, then <strong>$40 (528)</strong> and $35 (786). Above price: calls at <strong>$50 (568)</strong> and $55 (1,093). The $50 wall caps the upside zone.</li>
+          <li>• <strong>Curve:</strong> December $45.68, March $46.12 (+1.0%), normal carry. December expires on Dec 29, after the window.</li>
+        </ul>
+      </div>
+
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.3 Cross-Asset &amp; Relative Value:</strong>
+        Silver outran gold: +5.8% over five sessions against +3.2% for gold, and the gold/silver ratio fell to about 79.7 on Dec 3 from about 82.4 a day earlier (<a class="src" href="https://www.usagold.com/daily-precious-metals-market-report-december-3-2026/" target="_blank" rel="noopener">USAGOLD, Dec 3</a>). On Friday silver lost only 0.56% while the Nasdaq-100 fell 2.6% on the AI sell-off, so the tech slump did not spill into metals. The dollar sat near a 20-month high going into payrolls (<a class="src" href="https://www.usagold.com/daily-precious-metals-market-report-december-4-2026/" target="_blank" rel="noopener">USAGOLD, Dec 4</a>), which is the main headwind if the Fed sounds hawkish.
+      </div>
+
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.4 Subordinate Technical Confirmation:</strong>
+        <code class="font-mono text-xs">RSI(14) = 45.3</code>, up 9.2 points in five sessions. Price is back at the 20-day average (+0.2%) but still 12.5% below the 50-day, which has stayed above the 20-day for 46 sessions: the trend is down, the bounce is a counter-move. ATR(14) is <strong>5.65%</strong>, about $2.60 a day (82nd percentile), so either zone is one to two sessions away once the trigger breaks. Friday printed a hammer: a dip to $43.200 was bought back to a $46.123 close, just $0.48 below the $46.605 high. Buyers defended $42.415–$43.200 on Dec 1, Dec 2 and Dec 4; above, the Nov 16–18 sell-off left highs at $48.105–$49.50, which frame the target zone (<a class="src" href="https://www.barchart.com/futures/quotes/SIH27/price-history/historical" target="_blank" rel="noopener">Barchart</a>).
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. UPCOMING EVENTS -->
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+      3. Upcoming Events &amp; Triggers (Dec 7 – Dec 18, 2026)
+    </h2>
+    <div class="table-wrap">
+      <table class="w-full text-sm text-left border-collapse min-w-[720px]">
+        <thead>
+          <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 font-semibold">
+            <th class="py-3 px-4">Event / Release</th>
+            <th class="py-3 px-4">Market Impact &amp; Transmission Mechanism for SIH27</th>
+            <th class="py-3 px-4 whitespace-nowrap">Date</th>
+            <th class="py-3 px-4">Impact</th>
+            <th class="py-3 px-4">Reference / Prior</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 text-slate-700">
+          <tr class="hover:bg-slate-50/80 bg-amber-50/30">
+            <td class="py-3 px-4 font-semibold text-slate-900">FOMC Decision, Projections and Press Conference</td>
+            <td class="py-3 px-4">The hike is priced; the 2027 path moves the dollar.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-09</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+            <td class="py-3 px-4">14:00 ET; +25 bp at ~97% (<a class="src" href="https://abcnews.com/Business/weak-jobs-report-interest-rates-experts-weigh/story?id=138665075" target="_blank" rel="noopener">ABC / FedWatch</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80 bg-amber-50/30">
+            <td class="py-3 px-4 font-semibold text-slate-900">US CPI (November)</td>
+            <td class="py-3 px-4">A hot print lifts hike bets and the dollar.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-10</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+            <td class="py-3 px-4">8:30 ET per <a class="src" href="https://www.bls.gov/schedule/news_release/cpi.htm" target="_blank" rel="noopener">BLS</a>; consensus not found</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">CFTC Commitments of Traders</td>
+            <td class="py-3 px-4">Shows whether funds covered shorts.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-11, 2026-12-18</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">MM net -2,670 (<a class="src" href="https://cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm" target="_blank" rel="noopener">CFTC</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">US PPI (November)</td>
+            <td class="py-3 px-4">Second inflation check after the Fed.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-15</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">8:30 ET per <a class="src" href="https://www.bls.gov/schedule/2026/12_sched_list.htm" target="_blank" rel="noopener">BLS</a></td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">Mine Output: Mexico (INEGI), Peru (MINEM)</td>
+            <td class="py-3 px-4">Supply from two major producers.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">Not found in window</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">Peru Sep silver -11.8% y/y (<a class="src" href="https://www.rumbominero.com/peru/noticias/mineria/antamina-produccion-de-plata-en-peru-con-el-147-del-total/" target="_blank" rel="noopener">Rumbo Minero</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">SIZ26 Expiry / SIH27 First Notice</td>
+            <td class="py-3 px-4">Both fall outside the window.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-29 / 2027</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">SIZ26 expiry per <a class="src" href="https://www.barchart.com/futures/quotes/SIZ26/overview" target="_blank" rel="noopener">Barchart</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script>
+(function() {
+  const labels = [
+    '2026-11-20', '2026-11-23', '2026-11-24', '2026-11-25', '2026-11-27', '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04',
+    '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11',
+    '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18'
+  ];
+
+  const ohlcData = [
+    { xIndex: 0, o: 43.550, h: 43.680, l: 41.095, c: 41.559 },
+    { xIndex: 1, o: 42.020, h: 44.670, l: 41.905, c: 43.709 },
+    { xIndex: 2, o: 43.580, h: 44.355, l: 40.960, c: 41.252 },
+    { xIndex: 3, o: 41.160, h: 41.770, l: 38.420, c: 40.538 },
+    { xIndex: 4, o: 41.705, h: 44.860, l: 41.075, c: 43.702 },
+    { xIndex: 5, o: 44.070, h: 45.230, l: 42.960, c: 43.421 },
+    { xIndex: 6, o: 43.180, h: 44.680, l: 42.770, c: 43.273 },
+    { xIndex: 7, o: 43.345, h: 45.175, l: 42.415, c: 44.725 },
+    { xIndex: 8, o: 44.725, h: 47.005, l: 44.320, c: 46.383 },
+    { xIndex: 9, o: 46.165, h: 46.605, l: 43.200, c: 46.123 }
+  ];
+
+  const closePlaceholders = labels.map((_, idx) => {
+    const found = ohlcData.find(d => d.xIndex === idx);
+    return found ? found.c : null;
+  });
+
+  const TARGET_HI = 50.00, TARGET_LO = 48.50;
+  const horizontalLevels = [
+    { price: 63.37, label: '$63.37 Volume Bank (Upper)', color: '#9333ea', width: 2.2, dash: [6, 4] },
+    { price: 55.00, label: '$55 Call Wall (1,093)', color: '#dc2626', width: 3.4, dash: [] },
+    { price: 51.50, label: '$51.50 Invalidation (close above)', color: '#dc2626', width: 2.2, dash: [2, 4] },
+    { price: 50.00, label: '$50 Call Wall (568)', color: '#dc2626', width: 2.4, dash: [] },
+    { price: 50.00, label: '$50.00 Upper Target (+8.4%)', color: '#15803d', width: 2.0, dash: [4, 4] },
+    { price: 48.50, label: '$48.50 Lower Target (+5.2%)', color: '#15803d', width: 2.0, dash: [4, 4] },
+    { price: 45.00, label: '$45 Put Wall, calc (1,232)', color: '#16a34a', width: 3.4, dash: [] },
+    { price: 43.50, label: '$43.50 Downside Branch (-5.7%)', color: '#be123c', width: 2.0, dash: [4, 4] },
+    { price: 42.50, label: '$42.50 Downside Branch (-7.9%)', color: '#be123c', width: 2.0, dash: [4, 4] },
+    { price: 41.00, label: '$41.00 Invalidation (close below)', color: '#dc2626', width: 2.2, dash: [2, 4] },
+    { price: 40.50, label: '$40.50 Volume Bank (Lower)', color: '#9333ea', width: 2.4, dash: [6, 4] },
+    { price: 40.00, label: '$40 Put Wall (528)', color: '#16a34a', width: 2.4, dash: [] },
+    { price: 35.00, label: '$35 Put Wall (786)', color: '#16a34a', width: 2.8, dash: [] }
+  ];
+
+  function drawRoundedRect(ctx, x, y, width, height, radius) {
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.lineTo(x + width - radius, y);
+    ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+    ctx.lineTo(x + width, y + height - radius);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+    ctx.lineTo(x + radius, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+    ctx.lineTo(x, y + radius);
+    ctx.quadraticCurveTo(x, y, x + radius, y);
+    ctx.closePath();
+  }
+
+  const staticCandlesAndLevelsPlugin = {
+    id: 'staticCandlesAndLevelsPlugin',
+    beforeLayout(chart) {
+      chart.options.layout.padding.right = window.innerWidth < 640 ? 12 : 240;
+    },
+    beforeDatasetsDraw(chart) {
+      const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+      ctx.save();
+
+      const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.45)';
+      ctx.fillRect(xDivider, top, right - xDivider, bottom - top);
+      ctx.beginPath();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      ctx.moveTo(xDivider, top);
+      ctx.lineTo(xDivider, bottom);
+      ctx.stroke();
+
+      const yTopTarget = y.getPixelForValue(TARGET_HI);
+      const yBottomTarget = y.getPixelForValue(TARGET_LO);
+      const clampTop = Math.max(top, Math.min(bottom, yTopTarget));
+      const clampBottom = Math.max(top, Math.min(bottom, yBottomTarget));
+      if (clampBottom > clampTop) {
+        ctx.fillStyle = 'rgba(34, 197, 94, 0.18)';
+        ctx.fillRect(left, clampTop, right - left, clampBottom - clampTop);
+      }
+
+      horizontalLevels
+        .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+        .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+        .forEach(lvl => {
+          ctx.beginPath();
+          ctx.strokeStyle = lvl.color;
+          ctx.lineWidth = lvl.width;
+          ctx.setLineDash(lvl.dash);
+          ctx.moveTo(left, lvl.yPos);
+          ctx.lineTo(right, lvl.yPos);
+          ctx.stroke();
+        });
+
+      const slotWidth = x.getPixelForValue(1) - x.getPixelForValue(0);
+      const candleWidth = Math.max(6, Math.min(22, slotWidth * 0.58));
+      const closesOnly = ohlcData.filter(d => d.o == null);
+      if (closesOnly.length) {
+        ctx.beginPath();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2;
+        closesOnly.forEach((d, i) => {
+          const px = x.getPixelForValue(d.xIndex), py = y.getPixelForValue(d.c);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        closesOnly.forEach(d => {
+          ctx.beginPath();
+          ctx.fillStyle = '#0f172a';
+          ctx.arc(x.getPixelForValue(d.xIndex), y.getPixelForValue(d.c), 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      ohlcData.filter(d => d.o != null).forEach(d => {
+        const xCenter = x.getPixelForValue(d.xIndex);
+        const yHigh = y.getPixelForValue(d.h), yLow = y.getPixelForValue(d.l);
+        const yOpen = y.getPixelForValue(d.o), yClose = y.getPixelForValue(d.c);
+        const isBull = d.c >= d.o;
+        const fillColor = isBull ? '#16a34a' : '#dc2626';
+        const borderColor = isBull ? '#15803d' : '#b91c1c';
+        ctx.beginPath();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1.5;
+        ctx.moveTo(xCenter, yHigh);
+        ctx.lineTo(xCenter, yLow);
+        ctx.stroke();
+        const bodyTop = Math.min(yOpen, yClose);
+        const bodyHeight = Math.max(2, Math.max(yOpen, yClose) - bodyTop);
+        ctx.fillStyle = fillColor;
+        ctx.fillRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+      });
+      ctx.restore();
+    },
+    afterDatasetsDraw(chart) {
+      const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+      const isMobile = window.innerWidth < 640;
+      ctx.save();
+
+      const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+      ctx.font = '600 10px Inter, sans-serif';
+      ctx.fillStyle = '#64748b';
+      ctx.textAlign = 'left';
+      ctx.fillText(isMobile ? 'ACTUAL' : 'ACTUAL SESSIONS (NOV 20 – DEC 4)', left + 8, top + 14);
+      ctx.fillText(isMobile ? 'FORECAST' : 'FORECAST WINDOW / RESERVED SPACE', xDivider + 10, top + 14);
+
+      ctx.font = isMobile ? '600 10px Inter, sans-serif' : '600 11px Inter, sans-serif';
+      ctx.textBaseline = 'middle';
+      const visibleLevels = horizontalLevels
+        .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+        .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+        .sort((a, b) => a.yPos - b.yPos);
+
+      const minLabelGap = 14;
+      for (let i = 0; i < visibleLevels.length; i++) {
+        visibleLevels[i].labelY = i === 0
+          ? Math.max(top + 8, visibleLevels[i].yPos)
+          : Math.max(visibleLevels[i].yPos, visibleLevels[i - 1].labelY + minLabelGap);
+      }
+
+      visibleLevels.forEach(lvl => {
+        if (!isMobile) {
+          if (Math.abs(lvl.labelY - lvl.yPos) > 2) {
+            ctx.beginPath();
+            ctx.setLineDash([]);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = lvl.color;
+            ctx.moveTo(right, lvl.yPos);
+            ctx.lineTo(right + 6, lvl.labelY);
+            ctx.stroke();
+          }
+          ctx.textAlign = 'left';
+          ctx.fillStyle = lvl.color;
+          ctx.fillText(lvl.label, right + 9, lvl.labelY);
+        } else {
+          ctx.textAlign = 'right';
+          const textWidth = ctx.measureText(lvl.label).width;
+          const pillPaddingX = 5, pillHeight = 13;
+          drawRoundedRect(ctx, right - 6 - textWidth - pillPaddingX, lvl.labelY - pillHeight / 2, textWidth + pillPaddingX * 2, pillHeight, 3);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+          ctx.fill();
+          ctx.fillStyle = lvl.color;
+          ctx.fillText(lvl.label, right - 6, lvl.labelY);
+        }
+      });
+      ctx.restore();
+    }
+  };
+
+  const plChart = new Chart(document.getElementById('plChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'SIH27 Close',
+        data: closePlaceholders,
+        borderColor: 'transparent',
+        backgroundColor: 'transparent',
+        pointRadius: 0,
+        pointHoverRadius: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      events: [],
+      layout: { padding: { right: window.innerWidth < 640 ? 12 : 240, top: 16, bottom: 10, left: 4 } },
+      plugins: { legend: { display: false }, tooltip: { enabled: false } },
+      scales: {
+        y: {
+          min: 38, max: 52,
+          ticks: { stepSize: 1, callback: (val) => '$' + val.toLocaleString('en-US') },
+          title: { display: true, text: 'Price (USD / troy ounce)', font: { weight: '600' } },
+          grid: { color: '#f1f5f9' }
+        },
+        x: {
+          offset: true,
+          ticks: { maxRotation: 45, minRotation: 0, callback: function(value, index) { return index < 10 ? labels[index] : ''; } },
+          title: { display: true, text: 'Trading Session (Left Half: Historical OHLC | Right Half: Reserved Forecast Space)', font: { weight: '600' } },
+          grid: { color: '#f1f5f9' }
+        }
+      }
+    },
+    plugins: [staticCandlesAndLevelsPlugin]
+  });
+
+  const btnZoomActive = document.getElementById('btnZoomActive');
+  const btnZoomFull = document.getElementById('btnZoomFull');
+  function setZoom(min, max, step, on, off) {
+    plChart.options.scales.y.min = min;
+    plChart.options.scales.y.max = max;
+    plChart.options.scales.y.ticks.stepSize = step;
+    on.classList.add('zoom-btn-active'); on.classList.remove('zoom-btn-inactive');
+    off.classList.remove('zoom-btn-active'); off.classList.add('zoom-btn-inactive');
+    plChart.update();
+  }
+  btnZoomActive.addEventListener('click', () => setZoom(38, 52, 1, btnZoomActive, btnZoomFull));
+  btnZoomFull.addEventListener('click', () => setZoom(34, 64, 2, btnZoomFull, btnZoomActive));
+})();
+</script>
