@@ -92,6 +92,7 @@
 
     <!-- Legend Box Above the Chart -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-slate-700">
+        <div class="flex items-center gap-2" data-post-legend><span class="inline-flex items-center gap-0.5 shrink-0"><span style="width:10px;height:14px;display:inline-block;background:#2563eb;border:1px solid #1d4ed8"></span><span style="width:10px;height:14px;display:inline-block;background:#f97316;border:1px solid #ea580c"></span></span><span><strong class="font-semibold">After forecast: actual daily candles (blue up / orange down)</strong></span></div>
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center gap-0.5 shrink-0">
           <span class="w-2.5 h-3.5 bg-[#16a34a] border border-[#15803d] inline-block"></span>
@@ -299,16 +300,21 @@
   ];
 
   const ohlcData = [
-    { xIndex: 0, o: 26600.00, h: 26603.50, l: 24976.50, c: 25126.50 },
-    { xIndex: 1, o: 25561.50, h: 27137.00, l: 25426.75, c: 26808.00 },
-    { xIndex: 2, o: 26888.00, h: 27036.00, l: 25998.00, c: 26275.75 },
-    { xIndex: 3, o: 26279.50, h: 26350.75, l: 25027.50, c: 26100.25 },
-    { xIndex: 4, o: 26068.50, h: 26868.75, l: 25997.50, c: 26765.00 },
-    { xIndex: 5, o: 26824.75, h: 27239.50, l: 26768.25, c: 27100.50 },
-    { xIndex: 6, o: 27081.50, h: 27613.25, l: 27036.75, c: 27563.25 },
-    { xIndex: 7, o: 27481.00, h: 27553.00, l: 27233.75, c: 27415.00 },
-    { xIndex: 8, o: 27373.50, h: 27792.75, l: 27012.00, c: 27656.50 },
-    { xIndex: 9, o: 27676.50, h: 27737.00, l: 26818.75, c: 26937.75 }
+    { xIndex: 0, date: '2026-11-20', o: 26600.00, h: 26603.50, l: 24976.50, c: 25126.50 },
+    { xIndex: 1, date: '2026-11-23', o: 25561.50, h: 27137.00, l: 25426.75, c: 26808.00 },
+    { xIndex: 2, date: '2026-11-24', o: 26888.00, h: 27036.00, l: 25998.00, c: 26275.75 },
+    { xIndex: 3, date: '2026-11-25', o: 26279.50, h: 26350.75, l: 25027.50, c: 26100.25 },
+    { xIndex: 4, date: '2026-11-27', o: 26068.50, h: 26868.75, l: 25997.50, c: 26765.00 },
+    { xIndex: 5, date: '2026-11-30', o: 26824.75, h: 27239.50, l: 26768.25, c: 27100.50 },
+    { xIndex: 6, date: '2026-12-01', o: 27081.50, h: 27613.25, l: 27036.75, c: 27563.25 },
+    { xIndex: 7, date: '2026-12-02', o: 27481.00, h: 27553.00, l: 27233.75, c: 27415.00 },
+    { xIndex: 8, date: '2026-12-03', o: 27373.50, h: 27792.75, l: 27012.00, c: 27656.50 },
+    { xIndex: 9, date: '2026-12-04', o: 27676.50, h: 27737.00, l: 26818.75, c: 26937.75 },
+    { xIndex: 10, date: '2026-12-07', o: 26923.75, h: 27120.00, l: 26373.50, c: 26490.75, post: true },
+    { xIndex: 11, date: '2026-12-08', o: 26525.00, h: 26821.50, l: 26411.75, c: 26713.00, post: true },
+    { xIndex: 12, date: '2026-12-09', o: 26692.75, h: 27049.50, l: 26310.00, c: 26884.25, post: true },
+    { xIndex: 13, date: '2026-12-10', o: 27014.50, h: 27058.00, l: 25881.50, c: 26015.00, post: true },
+    { xIndex: 14, date: '2026-12-11', o: 25942.00, h: 26520.75, l: 25638.25, c: 26322.50, post: true }
   ];
 
   const closePlaceholders = labels.map((_, idx) => {
@@ -416,8 +422,8 @@
         const yHigh = y.getPixelForValue(d.h), yLow = y.getPixelForValue(d.l);
         const yOpen = y.getPixelForValue(d.o), yClose = y.getPixelForValue(d.c);
         const isBull = d.c >= d.o;
-        const fillColor = isBull ? '#16a34a' : '#dc2626';
-        const borderColor = isBull ? '#15803d' : '#b91c1c';
+        const fillColor = d.post ? (isBull ? '#2563eb' : '#f97316') : (isBull ? '#16a34a' : '#dc2626');
+        const borderColor = d.post ? (isBull ? '#1d4ed8' : '#ea580c') : (isBull ? '#15803d' : '#b91c1c');
         ctx.beginPath();
         ctx.setLineDash([]);
         ctx.strokeStyle = borderColor;
@@ -519,7 +525,7 @@
         },
         x: {
           offset: true,
-          ticks: { maxRotation: 45, minRotation: 0, callback: function(value, index) { return index < 10 ? labels[index] : ''; } },
+          ticks: { maxRotation: 45, minRotation: 0, callback: function(value, index) { return index < 10 ? labels[index] : ((ohlcData.some(d => d.post && d.xIndex === index) && (index - 10) % 2 === 0) ? labels[index] : ''); } },
           title: { display: true, text: 'Trading Session (Left Half: Historical OHLC | Right Half: Reserved Forecast Space)', font: { weight: '600' } },
           grid: { color: '#f1f5f9' }
         }

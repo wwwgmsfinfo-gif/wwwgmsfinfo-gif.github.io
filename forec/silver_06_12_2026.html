@@ -92,6 +92,7 @@
 
     <!-- Legend Box Above the Chart -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-slate-700">
+        <div class="flex items-center gap-2" data-post-legend><span class="inline-flex items-center gap-0.5 shrink-0"><span style="width:10px;height:14px;display:inline-block;background:#2563eb;border:1px solid #1d4ed8"></span><span style="width:10px;height:14px;display:inline-block;background:#f97316;border:1px solid #ea580c"></span></span><span><strong class="font-semibold">After forecast: actual daily candles (blue up / orange down)</strong></span></div>
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center gap-0.5 shrink-0">
           <span class="w-2.5 h-3.5 bg-[#16a34a] border border-[#15803d] inline-block"></span>
@@ -285,16 +286,21 @@
   ];
 
   const ohlcData = [
-    { xIndex: 0, o: 43.550, h: 43.680, l: 41.095, c: 41.559 },
-    { xIndex: 1, o: 42.020, h: 44.670, l: 41.905, c: 43.709 },
-    { xIndex: 2, o: 43.580, h: 44.355, l: 40.960, c: 41.252 },
-    { xIndex: 3, o: 41.160, h: 41.770, l: 38.420, c: 40.538 },
-    { xIndex: 4, o: 41.705, h: 44.860, l: 41.075, c: 43.702 },
-    { xIndex: 5, o: 44.070, h: 45.230, l: 42.960, c: 43.421 },
-    { xIndex: 6, o: 43.180, h: 44.680, l: 42.770, c: 43.273 },
-    { xIndex: 7, o: 43.345, h: 45.175, l: 42.415, c: 44.725 },
-    { xIndex: 8, o: 44.725, h: 47.005, l: 44.320, c: 46.383 },
-    { xIndex: 9, o: 46.165, h: 46.605, l: 43.200, c: 46.123 }
+    { xIndex: 0, date: '2026-11-20', o: 43.55, h: 43.68, l: 41.09, c: 41.56 },
+    { xIndex: 1, date: '2026-11-23', o: 42.02, h: 44.67, l: 41.91, c: 43.71 },
+    { xIndex: 2, date: '2026-11-24', o: 43.58, h: 44.35, l: 40.96, c: 41.25 },
+    { xIndex: 3, date: '2026-11-25', o: 41.16, h: 41.77, l: 38.42, c: 40.54 },
+    { xIndex: 4, date: '2026-11-27', o: 41.70, h: 44.86, l: 41.08, c: 43.70 },
+    { xIndex: 5, date: '2026-11-30', o: 44.07, h: 45.23, l: 42.96, c: 43.42 },
+    { xIndex: 6, date: '2026-12-01', o: 43.18, h: 44.68, l: 42.77, c: 43.27 },
+    { xIndex: 7, date: '2026-12-02', o: 43.34, h: 45.17, l: 42.41, c: 44.73 },
+    { xIndex: 8, date: '2026-12-03', o: 44.73, h: 47.01, l: 44.32, c: 46.38 },
+    { xIndex: 9, date: '2026-12-04', o: 46.16, h: 46.60, l: 43.20, c: 46.12 },
+    { xIndex: 10, date: '2026-12-07', o: 46.62, h: 47.42, l: 44.74, c: 45.06, post: true },
+    { xIndex: 11, date: '2026-12-08', o: 45.38, h: 46.22, l: 45.08, c: 45.35, post: true },
+    { xIndex: 12, date: '2026-12-09', o: 45.26, h: 47.44, l: 44.39, c: 45.89, post: true },
+    { xIndex: 13, date: '2026-12-10', o: 47.06, h: 47.26, l: 43.17, c: 44.32, post: true },
+    { xIndex: 14, date: '2026-12-11', o: 43.17, h: 44.54, l: 42.51, c: 43.68, post: true }
   ];
 
   const closePlaceholders = labels.map((_, idx) => {
@@ -400,8 +406,8 @@
         const yHigh = y.getPixelForValue(d.h), yLow = y.getPixelForValue(d.l);
         const yOpen = y.getPixelForValue(d.o), yClose = y.getPixelForValue(d.c);
         const isBull = d.c >= d.o;
-        const fillColor = isBull ? '#16a34a' : '#dc2626';
-        const borderColor = isBull ? '#15803d' : '#b91c1c';
+        const fillColor = d.post ? (isBull ? '#2563eb' : '#f97316') : (isBull ? '#16a34a' : '#dc2626');
+        const borderColor = d.post ? (isBull ? '#1d4ed8' : '#ea580c') : (isBull ? '#15803d' : '#b91c1c');
         ctx.beginPath();
         ctx.setLineDash([]);
         ctx.strokeStyle = borderColor;
@@ -503,7 +509,7 @@
         },
         x: {
           offset: true,
-          ticks: { maxRotation: 45, minRotation: 0, callback: function(value, index) { return index < 10 ? labels[index] : ''; } },
+          ticks: { maxRotation: 45, minRotation: 0, callback: function(value, index) { return index < 10 ? labels[index] : ((ohlcData.some(d => d.post && d.xIndex === index) && (index - 10) % 2 === 0) ? labels[index] : ''); } },
           title: { display: true, text: 'Trading Session (Left Half: Historical OHLC | Right Half: Reserved Forecast Space)', font: { weight: '600' } },
           grid: { color: '#f1f5f9' }
         }

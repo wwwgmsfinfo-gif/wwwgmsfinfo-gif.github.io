@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nasdaq-100 (NQH27) Forecast</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+  .wrap-gutter { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+  .chart-wrapper { position: relative; width: 100%; height: 560px; }
+  @media (max-width: 640px) { .chart-wrapper { height: 460px; } }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .zoom-btn-active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; }
+  .zoom-btn-inactive { background-color: #ffffff; color: #475569; border-color: #cbd5e1; }
+  .zoom-btn-inactive:hover { background-color: #f1f5f9; color: #0f172a; }
+  a.src { color: #2563eb; text-decoration: underline; text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+</style>
+
+<div class="antialiased py-4 sm:py-6 wrap-gutter">
+<div class="max-w-6xl mx-auto space-y-5 sm:space-y-6">
+
+    <!-- Header Banner -->
+  <header class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border-rose-200 border">
+            FORECAST: HAWKISH FED AND AI FUNDING DOUBTS, BEARISH LEAN • UP 31% / FLAT 20% / DOWN 49%
+          </span>
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">NASDAQ-100 E-MINI FUTURES • NQH27 (CME)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
+          NASDAQ-100 (NQH27) — 1–2 Week Forecast (Dec 14 – Dec 28, 2026)
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 font-medium">
+          Last Settle (Dec 11): <span class="text-slate-900 font-bold">26,599.00</span> <span class="text-emerald-600 font-semibold">(+1.2% on the day • -2.3% on the week)</span> | Live: <span class="text-slate-500 font-semibold">market closed for the weekend</span> | Window: <span class="text-slate-800 font-semibold">5 sessions to Dec 18, extended to Dec 28</span>
+        </p>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs text-slate-600 flex flex-col sm:items-end gap-1 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="font-semibold text-slate-800">Target Zone (down):</span>
+          <span class="font-bold text-emerald-700">25,400 – 25,700 (-3.4% … -4.5%)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span class="font-semibold text-slate-800">Upside Branch:</span>
+          <span class="font-bold text-rose-700">27,300 – 27,600 (+2.6% … +3.8%)</span>
+        </div>
+        <div class="text-slate-500">
+          Invalidation Level: <span class="font-semibold text-rose-700">Daily Close &gt; 27,900 or &lt; 25,000</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Safe trading banner -->
+  <a href="https://privatex.trade/trade?pair=QQQB-USDT" target="_blank" rel="noopener" class="block bg-slate-900 hover:bg-slate-800 text-white rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 shadow-sm transition">
+    <span class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+      <span><strong>Trade the Nasdaq-100 safely on PrivatEx.</strong> QQQB-USDT: your keys, your funds, no middlemen.</span>
+    </span>
+    <span class="font-semibold text-emerald-300 whitespace-nowrap">Trade QQQB-USDT →</span>
+  </a>
+
+  <!-- CHART SECTION -->
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight uppercase">
+          CHART — NQH27 Daily Candlesticks (Left Half), Forecast Target Band &amp; Option / Volume Bank Levels
+        </h2>
+        <p class="text-xs text-slate-500 mt-0.5">Last 10 sessions occupy the left half of the canvas; right half is reserved for the forecast window. OHLC: NQH27 daily bars from <a class="src" href="https://www.barchart.com/futures/quotes/NQH27" target="_blank" rel="noopener">Barchart</a>. Option walls and volume edges come from the December contract (NQZ26, options as of Dec 10, expiring Dec 18) and are shifted by +276.5, the March–December spread on Dec 11; only out-of-the-money strikes count as walls.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="btnZoomActive" type="button" class="zoom-btn-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          Active Trading Zone (25,000 – 28,400)
+        </button>
+        <button id="btnZoomFull" type="button" class="zoom-btn-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          Full Levels Range (22,800 – 32,000)
+        </button>
+      </div>
+    </div>
+
+    <!-- Legend Box Above the Chart -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-slate-700">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-0.5 shrink-0">
+          <span class="w-2.5 h-3.5 bg-[#16a34a] border border-[#15803d] inline-block"></span>
+          <span class="w-2.5 h-3.5 bg-[#dc2626] border border-[#b91c1c] inline-block"></span>
+        </span>
+        <span>Candlesticks (Left Half): <strong class="font-semibold">NQH27 Daily OHLC (to 26,599)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-4 h-3.5 bg-emerald-500/20 border border-[#15803d] rounded-sm inline-block shrink-0"></span>
+        <span>Light-Green Band: <strong class="font-semibold">Main Target Zone (25,400 – 25,700)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-[3px] border-solid border-[#dc2626] inline-block shrink-0"></span>
+        <span>Red Solid Line: <strong class="font-semibold">Call Walls (Dec strikes 27,000 / 28,000 / 29,000 / 29,500)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-[2.5px] border-solid border-[#16a34a] inline-block shrink-0"></span>
+        <span>Green Solid Line: <strong class="font-semibold">Put Walls (Dec strikes 26,000 / 25,000 / 23,000)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-2 border-dashed border-[#9333ea] inline-block shrink-0"></span>
+        <span>Purple Dashed Line: <strong class="font-semibold">3M Volume Bank (26,992 / 31,760)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-2 border-dotted border-[#dc2626] inline-block shrink-0"></span>
+        <span>Red Dotted Line: <strong class="font-semibold">Invalidation Levels (27,900 / 25,000)</strong></span>
+      </div>
+    </div>
+
+    <div class="chart-wrapper">
+      <canvas id="plChart" role="img" aria-label="NQH27 daily candlesticks with option walls, volume bank, target zones and invalidation levels"></canvas>
+    </div>
+  </section>
+
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+      1. Forecast (1–2 Weeks: Dec 14 – Dec 28, 2026)
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.1 Scenario Probabilities</div>
+        <div class="text-sm font-bold text-slate-900">UP <span class="text-emerald-600">31%</span> · FLAT <span class="text-slate-600">20%</span> · DOWN <span class="text-rose-600">49%</span></div>
+        <div class="text-xs text-slate-600 mt-0.5">Flat band: 26,052 – 27,146 (±2.06%) • own score -0.21, with analysts -0.23 → 61% down once price leaves the band</div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.2 Target Range</div>
+        <div class="text-sm font-bold text-emerald-700">Down: 25,400 – 25,700 · Up: 27,300 – 27,600</div>
+        <div class="text-xs text-slate-600 mt-0.5">-3.4% to -4.5% / +2.6% to +3.8% vs Dec 11 settle (26,599)</div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.3 Key Structural Pivot</div>
+        <div class="text-sm font-bold text-slate-800">25,908 / 26,797</div>
+        <div class="text-xs text-slate-600 mt-0.5">Friday's range: a close below its low (the December low) starts the down scenario; a close above its high opens the up branch</div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.4 Scenario Invalidation</div>
+        <div class="text-sm font-bold text-rose-700">Daily Close &gt; 27,900 or &lt; 25,000</div>
+        <div class="text-xs text-slate-600 mt-0.5">Also: soft PPI and retail sales on Dec 15–16 that pull January hike odds below 50%</div>
+      </div>
+    </div>
+
+    <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+      <p>
+        <strong class="text-slate-900">Analytical Forecast:</strong> Thursday broke the index: the Nasdaq-100 fell 3.25% to 25,980 as chip stocks led the drop (<a class="src" href="https://aktiencheck.de/artikel/broadcom-aktie-nasdaq100-gewinner-am-morgen-2026-12-11" target="_blank" rel="noopener">Aktiencheck, Dec 11</a>). Oracle's results revived doubts about AI spending (<a class="src" href="https://www.swissinfo.ch/eng/stock-dip-buyers-step-in-after-oracle-spurs-slide%3a-markets-wrap/90618779" target="_blank" rel="noopener">Bloomberg via Swissinfo</a>), and an Nvidia-backed partner paused a data centre meant to serve Anthropic hours after Nvidia flagged financing concerns (<a class="src" href="https://www.forex.com/en-us/news-and-analysis/nasdaq-100-forecast-ndx-set-for-weekly-fall-as-ai-financing-worries-hit/" target="_blank" rel="noopener">FOREX.com, Dec 11</a>). Friday recovered part of it: Broadcom beat with AI chip sales up 245% and Nvidia's delayed 10-Q left past figures unchanged (<a class="src" href="https://stocktwits.com/news-articles/markets/equity/nvidia-s-10-q-filing-with-no-retrospective-change-strong-broadcom-report-soothed-ai-investors-this-week/cN5858CR9yb" target="_blank" rel="noopener">Stocktwits, Dec 11</a>); Broadcom closed +8.7% (<a class="src" href="https://aktiencheck.de/artikel/broadcom-aktie-nasdaq100-gewinner-am-abend-2026-12-11" target="_blank" rel="noopener">Aktiencheck, Dec 11</a>) and March futures +1.2% to 26,599 from a 25,908 low (<a class="src" href="https://www.barchart.com/futures/quotes/NQH27" target="_blank" rel="noopener">Barchart</a>). The Fed hiked on Dec 9 and signalled at least two more hikes in 2027 (<a class="src" href="https://virginiabusiness.com/fed-raises-interest-rates-quarter-point-signals-hikes-2027/" target="_blank" rel="noopener">Reuters via Virginia Business, Dec 9</a>); markets price about a 70% chance of a January hike (<a class="src" href="https://fxstreet.com/analysis/gold-weekly-forecast-hawkish-fed-outlook-caps-precious-metals-upside-202612111505" target="_blank" rel="noopener">FXStreet, Dec 11</a>). <strong>Probability math</strong> (score -2…+2 × weight): Fed and yields -1 × 0.25; AI earnings and funding news 0 × 0.25, Oracle and the data-centre pause against Broadcom and a clean Nvidia filing; positioning 0 × 0.15, leveraged funds near flat after covering 8,107; options and expiry flows -0.5 × 0.15, put/call up to 1.01; technicals -0.5 × 0.15; volatility -0.5 × 0.05, VIX 26.2, up 21% in five days. Own score -0.21; the analyst layer (-0.33 at 15%) takes it to -0.23: 61% for down once price leaves the band. Flat is 20%: base 30, minus 5 because the daily range (ATR 3.26%) is wider than half the band, minus 5 for PPI and retail sales in the first three sessions. Math: F = 0.20; P(up) = 0.80 × (0.5 − 0.5 × 0.23) = 31%; P(down) = 0.80 × (0.5 + 0.5 × 0.23) = 49%. <strong>Down (49%):</strong> a close below 25,908 sends price to <strong>25,400–25,700</strong>, above the 25,000 put strike (≈25,277 in March terms), by Dec 16–22. <strong>Up (31%):</strong> soft US data and a calm triple witching; a close above 26,797 opens <strong>27,300–27,600</strong>, the Dec 9–10 highs and the 27,000 call strike, by Dec 17–23. <strong>Flat (20%):</strong> price holds 26,052–27,146.
+      </p>
+      <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg p-3">
+        <strong class="text-slate-900">External Analysts</strong> (15% layer of the score): three views found, leaning bearish. FOREX.com (Fiona Cincotta) sees a bearish setup below the falling trendline: losses extend below 25,600 (the December low), then 25,000 and 24,700; buyers need 26,100, then 27,100 (<a class="src" href="https://www.forex.com/en-us/news-and-analysis/nasdaq-100-forecast-ndx-set-for-weekly-fall-as-ai-financing-worries-hit/" target="_blank" rel="noopener">FOREX.com, Dec 11</a>). InvestingCube puts support at 26,000, then 25,029, with AI worries and the Fed setting the next move (flat) (<a class="src" href="https://www.investingcube.com/indices/nasdaq-100-forecast-rebound-stalls-below-28000/" target="_blank" rel="noopener">InvestingCube</a>). FXEmpire (James Hyerczyk) leans neutral to mildly bullish with a first test at 27,101, inside the flat band (flat) (<a class="src" href="https://fxempire.com/forecasts/article/nasdaq-100-can-buyers-extend-the-rebound-as-fed-and-ai-risks-linger-1648475" target="_blank" rel="noopener">FXEmpire (Hyerczyk)</a>). Net -0.33: it strengthens the bearish call.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+      2. Why (Fundamental &amp; Microstructure Breakdown)
+    </h2>
+    <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.1 Fundamental Drivers &amp; Macro Primacy:</strong>
+        <strong>Rates up, AI money under review.</strong> November core CPI was 2.9% on the year and markets priced more hikes anyway (<a class="src" href="https://pro.thestreet.com/market-commentary/core-cpi-fails-warshs-test" target="_blank" rel="noopener">TheStreet, Dec 10</a>). The AI trade split: Broadcom's guidance helped, Oracle and the funding questions around Nvidia partners hurt, and Adobe gave a weak 2027 sales forecast (<a class="src" href="https://stocktwits.com/news-articles/markets/equity/nvidia-s-10-q-filing-with-no-retrospective-change-strong-broadcom-report-soothed-ai-investors-this-week/cN5858CR9yb" target="_blank" rel="noopener">Stocktwits, Dec 11</a>). The Nasdaq Composite gained 1.09% on Friday to 23,587.96 (<a class="src" href="https://techflowpost.com/en-US/newsletter/149462/us-stocks-close-nasdaq-up-109-dow-down-31-broadcom-up-87" target="_blank" rel="noopener">TechFlow, Dec 12</a>). No new US tariff decision on chips or tech imports was found in the last seven days.
+        <br><br>
+        <strong>Who wants what, and what it means for the window:</strong>
+        <ul class="mt-1">
+          <li class="mb-1">• <strong>Leveraged funds:</strong> net short only 830 contracts after covering 8,107 in the week: they no longer carry a large short to squeeze.</li>
+          <li class="mb-1">• <strong>Asset managers:</strong> net long 81,644 (79th percentile), trimmed 5.6%%; dealers cut their net short by 16,879.</li>
+          <li class="mb-1">• <strong>Other reportable traders:</strong> extended their net short by 13,031 to 10,988, the most bearish reading of the year for this group.</li>
+          <li>• <strong>Index funds:</strong> Anthropic joins the Nasdaq-100 before the open on Dec 21 (<a class="src" href="https://finviz.com/news/430081/anthropic-pbc-to-join-the-nasdaq-100-index-inclusion-to-coincide-with-annual-december-reconstitution" target="_blank" rel="noopener">Nasdaq release, Dec 3</a>); J.P. Morgan estimated about $12.7 billion of index buying (<a class="src" href="https://fourweekmba.com/ai-anthropic-to-join-the-nasdaq-100-on-21-dec-nasdaq-says/" target="_blank" rel="noopener">FourWeekMBA citing Reuters</a>). The buying is funded by selling other members, so it moves stocks more than the index.</li>
+        </ul>
+      </div>
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.2 OI, COT, Option Walls &amp; Curve:</strong>
+        <ul>
+          <li class="mb-1.5">• <strong>Open Interest:</strong> total 293,296 contracts, -7.4%% on the week, 8.5%% spreads: positions closed ahead of the December expiry.</li>
+          <li class="mb-1.5">• <strong>Option Walls (NQZ26, as of Dec 10):</strong> put/call 1.01, up from 0.92. Above price: calls at <strong>27,000 (4,029)</strong>, 28,000 (5,986), 29,000 (6,160) and 29,500 (6,531). Below: puts at <strong>26,000 (4,262)</strong>, <strong>25,000 (2,707)</strong> and 23,000 (2,156). They expire on Dec 18, so their pull is strongest in the first five sessions.</li>
+          <li>• <strong>Curve:</strong> normal contango, December 26,322.50, March 26,599, June 26,894.75.</li>
+        </ul>
+      </div>
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.3 Cross-Asset &amp; Relative Value:</strong>
+        Risk appetite is weak: the VIX rose 21% in five days to 26.2. The Dow and S&amp;P 500 held up better than the Nasdaq on Thursday (<a class="src" href="https://www.swissinfo.ch/eng/stock-dip-buyers-step-in-after-oracle-spurs-slide%3a-markets-wrap/90618779" target="_blank" rel="noopener">Bloomberg via Swissinfo</a>). Gold, the dollar and real yields reflect the same hawkish Fed; oil fell to a four-month low, which helps inflation only beyond this window.
+      </div>
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.4 Subordinate Technical Confirmation:</strong>
+        <code class="font-mono text-xs">RSI(14) = 42.4</code>; MFI 37.8 (16th percentile). Price is 1.6%% below the 20-day average and 7.1%% below the 50-day; the 20-day has been under the 50-day for 28 sessions. Friday's candle bounced from the December low at 25,908 but closed under Thursday's open of 27,300. ATR(14) is <strong>3.26%%</strong>, about 870 points a day.
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+      3. Upcoming Events &amp; Triggers (Dec 14 – Dec 28, 2026)
+    </h2>
+    <div class="table-wrap">
+      <table class="w-full text-sm text-left border-collapse min-w-[720px]">
+        <thead>
+          <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 font-semibold">
+            <th class="py-3 px-4">Event / Release</th>
+            <th class="py-3 px-4">Market Impact &amp; Transmission Mechanism for NQH27</th>
+            <th class="py-3 px-4 whitespace-nowrap">Date</th>
+            <th class="py-3 px-4">Impact</th>
+            <th class="py-3 px-4">Reference / Prior</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 text-slate-700">
+          <tr class="hover:bg-slate-50/80 bg-amber-50/30">
+            <td class="py-3 px-4 font-semibold text-slate-900">US PPI (November)</td>
+            <td class="py-3 px-4">Sets January hike odds.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-15</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+            <td class="py-3 px-4">8:30 ET (16:30 MSK) (<a class="src" href="https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026" target="_blank" rel="noopener">Finviz</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80 bg-amber-50/30">
+            <td class="py-3 px-4 font-semibold text-slate-900">US Retail Sales (Nov); S&amp;P Flash PMIs (Dec)</td>
+            <td class="py-3 px-4">Growth versus inflation read.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-16</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+            <td class="py-3 px-4">8:30 / 9:45 ET (16:30 / 17:45 MSK) (<a class="src" href="https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026" target="_blank" rel="noopener">Finviz</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">Micron FQ1 Results</td>
+            <td class="py-3 px-4">AI memory demand check.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-17</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">After close; per <a class="src" href="https://dailyfinancial.in/nasdaq-100-drops-2-6-as-chip-stocks-plunge-up-to-8-how-an-openai-report-nvidias-late-filing-and-weak-jobs-data-collided/" target="_blank" rel="noopener">Daily Financial</a></td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">BoJ, ECB and BoE Decisions</td>
+            <td class="py-3 px-4">Global yields and the yen.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-17</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">Per <a class="src" href="https://www.kitco.com/news/article/2026-12-11/wall-street-still-split-golds-near-term-trajectory-after-hawkish-fed-main" target="_blank" rel="noopener">Kitco, Dec 11</a></td>
+          </tr>
+          <tr class="hover:bg-slate-50/80 bg-amber-50/30">
+            <td class="py-3 px-4 font-semibold text-slate-900">Quarterly Expiry: NQZ26 Futures and Options (Triple Witching)</td>
+            <td class="py-3 px-4">Pinning, then positions reset.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-18</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+            <td class="py-3 px-4">Final triple witching of 2026 (<a class="src" href="https://finviz.com/news/432447/the-week-ahead-inflation-data-final-triple-witching-of-2026" target="_blank" rel="noopener">Finviz</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">Nasdaq-100 Reconstitution Effective (Anthropic joins)</td>
+            <td class="py-3 px-4">Rebalancing flows at the open.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-21</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">Effective before the open (<a class="src" href="https://finviz.com/news/430081/anthropic-pbc-to-join-the-nasdaq-100-index-inclusion-to-coincide-with-annual-december-reconstitution" target="_blank" rel="noopener">Nasdaq release, Dec 3</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">US PCE Prices (November)</td>
+            <td class="py-3 px-4">The Fed's inflation gauge.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-23</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+            <td class="py-3 px-4">Per <a class="src" href="https://www.benzinga.com/node/64028873" target="_blank" rel="noopener">Benzinga</a></td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">Earnings: NVDA, MSFT, AAPL, AMZN, GOOGL, META, AVGO, TSLA</td>
+            <td class="py-3 px-4">No report dates inside the window.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">After Dec 28</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script>
+(function() {
+  const labels = [
+    '2026-11-30', '2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11',
+    '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-28'
+  ];
+
+  const ohlcData = [
+    { xIndex: 0, o: 27120.25, h: 27530.75, l: 27063.50, c: 27394.00 },
+    { xIndex: 1, o: 27355.00, h: 27912.50, l: 27335.50, c: 27863.00 },
+    { xIndex: 2, o: 27785.00, h: 27852.00, l: 27538.25, c: 27714.75 },
+    { xIndex: 3, o: 27630.00, h: 28095.00, l: 27307.75, c: 27958.75 },
+    { xIndex: 4, o: 27967.25, h: 28041.75, l: 27110.50, c: 27228.50 },
+    { xIndex: 5, o: 27211.00, h: 27410.00, l: 26660.00, c: 26773.00 },
+    { xIndex: 6, o: 26821.25, h: 27104.75, l: 26697.75, c: 26996.75 },
+    { xIndex: 7, o: 26953.25, h: 27335.00, l: 26656.25, c: 27172.00 },
+    { xIndex: 8, o: 27300.00, h: 27347.00, l: 26158.00, c: 26288.50 },
+    { xIndex: 9, o: 26225.25, h: 26797.00, l: 25908.25, c: 26599.00 }
+  ];
+
+  const closePlaceholders = labels.map((_, idx) => {
+    const found = ohlcData.find(d => d.xIndex === idx);
+    return found ? found.c : null;
+  });
+
+  const TARGET_HI = 25700, TARGET_LO = 25400;
+  const horizontalLevels = [
+    { price: 31759.75, label: '31,760 Volume Bank (Upper)', color: '#9333ea', width: 2.2, dash: [6, 4] },
+    { price: 29776.5, label: '29,776 Call Wall, Dec 29,500 (6,531)', color: '#dc2626', width: 4.0, dash: [] },
+    { price: 29276.5, label: '29,276 Call Wall, Dec 29,000 (6,160)', color: '#dc2626', width: 4.0, dash: [] },
+    { price: 28276.5, label: '28,276 Call Wall, Dec 28,000 (5,986)', color: '#dc2626', width: 4.0, dash: [] },
+    { price: 27900, label: '27,900 Invalidation (close above)', color: '#dc2626', width: 2.2, dash: [2, 4] },
+    { price: 27600, label: '27,600 Upside Branch (+3.8%)', color: '#be123c', width: 2.0, dash: [4, 4] },
+    { price: 27276.5, label: '27,276 Call Wall, Dec 27,000 (4,029)', color: '#dc2626', width: 3.3, dash: [] },
+    { price: 27300, label: '27,300 Upside Branch (+2.6%)', color: '#be123c', width: 2.0, dash: [4, 4] },
+    { price: 26992.19, label: '26,992 Volume Bank (Lower)', color: '#9333ea', width: 2.4, dash: [6, 4] },
+    { price: 26276.5, label: '26,276 Put Wall, Dec 26,000 (4,262)', color: '#16a34a', width: 3.4, dash: [] },
+    { price: 25700, label: '25,700 Main Target (-3.4%)', color: '#15803d', width: 2.0, dash: [4, 4] },
+    { price: 25400, label: '25,400 Main Target (-4.5%)', color: '#15803d', width: 2.0, dash: [4, 4] },
+    { price: 25276.5, label: '25,276 Put Wall, Dec 25,000 (2,707)', color: '#16a34a', width: 2.9, dash: [] },
+    { price: 25000, label: '25,000 Invalidation (close below)', color: '#dc2626', width: 2.2, dash: [2, 4] },
+    { price: 23276.5, label: '23,276 Put Wall, Dec 23,000 (2,156)', color: '#16a34a', width: 2.7, dash: [] }
+  ];
+
+  function drawRoundedRect(ctx, x, y, width, height, radius) {
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.lineTo(x + width - radius, y);
+    ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+    ctx.lineTo(x + width, y + height - radius);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+    ctx.lineTo(x + radius, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+    ctx.lineTo(x, y + radius);
+    ctx.quadraticCurveTo(x, y, x + radius, y);
+    ctx.closePath();
+  }
+
+  const staticCandlesAndLevelsPlugin = {
+    id: 'staticCandlesAndLevelsPlugin',
+    beforeLayout(chart) {
+      chart.options.layout.padding.right = window.innerWidth < 640 ? 12 : 240;
+    },
+    beforeDatasetsDraw(chart) {
+      const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+      ctx.save();
+
+      const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.45)';
+      ctx.fillRect(xDivider, top, right - xDivider, bottom - top);
+      ctx.beginPath();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      ctx.moveTo(xDivider, top);
+      ctx.lineTo(xDivider, bottom);
+      ctx.stroke();
+
+      const yTopTarget = y.getPixelForValue(TARGET_HI);
+      const yBottomTarget = y.getPixelForValue(TARGET_LO);
+      const clampTop = Math.max(top, Math.min(bottom, yTopTarget));
+      const clampBottom = Math.max(top, Math.min(bottom, yBottomTarget));
+      if (clampBottom > clampTop) {
+        ctx.fillStyle = 'rgba(34, 197, 94, 0.18)';
+        ctx.fillRect(left, clampTop, right - left, clampBottom - clampTop);
+      }
+
+      horizontalLevels
+        .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+        .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+        .forEach(lvl => {
+          ctx.beginPath();
+          ctx.strokeStyle = lvl.color;
+          ctx.lineWidth = lvl.width;
+          ctx.setLineDash(lvl.dash);
+          ctx.moveTo(left, lvl.yPos);
+          ctx.lineTo(right, lvl.yPos);
+          ctx.stroke();
+        });
+
+      const slotWidth = x.getPixelForValue(1) - x.getPixelForValue(0);
+      const candleWidth = Math.max(6, Math.min(22, slotWidth * 0.58));
+      const closesOnly = ohlcData.filter(d => d.o == null);
+      if (closesOnly.length) {
+        ctx.beginPath();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2;
+        closesOnly.forEach((d, i) => {
+          const px = x.getPixelForValue(d.xIndex), py = y.getPixelForValue(d.c);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        closesOnly.forEach(d => {
+          ctx.beginPath();
+          ctx.fillStyle = '#0f172a';
+          ctx.arc(x.getPixelForValue(d.xIndex), y.getPixelForValue(d.c), 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      ohlcData.filter(d => d.o != null).forEach(d => {
+        const xCenter = x.getPixelForValue(d.xIndex);
+        const yHigh = y.getPixelForValue(d.h), yLow = y.getPixelForValue(d.l);
+        const yOpen = y.getPixelForValue(d.o), yClose = y.getPixelForValue(d.c);
+        const isBull = d.c >= d.o;
+        const fillColor = isBull ? '#16a34a' : '#dc2626';
+        const borderColor = isBull ? '#15803d' : '#b91c1c';
+        ctx.beginPath();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1.5;
+        ctx.moveTo(xCenter, yHigh);
+        ctx.lineTo(xCenter, yLow);
+        ctx.stroke();
+        const bodyTop = Math.min(yOpen, yClose);
+        const bodyHeight = Math.max(2, Math.max(yOpen, yClose) - bodyTop);
+        ctx.fillStyle = fillColor;
+        ctx.fillRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+      });
+      ctx.restore();
+    },
+    afterDatasetsDraw(chart) {
+      const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+      const isMobile = window.innerWidth < 640;
+      ctx.save();
+
+      const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+      ctx.font = '600 10px Inter, sans-serif';
+      ctx.fillStyle = '#64748b';
+      ctx.textAlign = 'left';
+      ctx.fillText(isMobile ? 'ACTUAL' : 'ACTUAL SESSIONS (NOV 30 – DEC 11)', left + 8, top + 14);
+      ctx.fillText(isMobile ? 'FORECAST' : 'FORECAST WINDOW / RESERVED SPACE', xDivider + 10, top + 14);
+
+      ctx.font = isMobile ? '600 10px Inter, sans-serif' : '600 11px Inter, sans-serif';
+      ctx.textBaseline = 'middle';
+      const visibleLevels = horizontalLevels
+        .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+        .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+        .sort((a, b) => a.yPos - b.yPos);
+
+      const minLabelGap = 14;
+      for (let i = 0; i < visibleLevels.length; i++) {
+        visibleLevels[i].labelY = i === 0
+          ? Math.max(top + 8, visibleLevels[i].yPos)
+          : Math.max(visibleLevels[i].yPos, visibleLevels[i - 1].labelY + minLabelGap);
+      }
+
+      visibleLevels.forEach(lvl => {
+        if (!isMobile) {
+          if (Math.abs(lvl.labelY - lvl.yPos) > 2) {
+            ctx.beginPath();
+            ctx.setLineDash([]);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = lvl.color;
+            ctx.moveTo(right, lvl.yPos);
+            ctx.lineTo(right + 6, lvl.labelY);
+            ctx.stroke();
+          }
+          ctx.textAlign = 'left';
+          ctx.fillStyle = lvl.color;
+          ctx.fillText(lvl.label, right + 9, lvl.labelY);
+        } else {
+          ctx.textAlign = 'right';
+          const textWidth = ctx.measureText(lvl.label).width;
+          const pillPaddingX = 5, pillHeight = 13;
+          drawRoundedRect(ctx, right - 6 - textWidth - pillPaddingX, lvl.labelY - pillHeight / 2, textWidth + pillPaddingX * 2, pillHeight, 3);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+          ctx.fill();
+          ctx.fillStyle = lvl.color;
+          ctx.fillText(lvl.label, right - 6, lvl.labelY);
+        }
+      });
+      ctx.restore();
+    }
+  };
+
+  const plChart = new Chart(document.getElementById('plChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'NQH27 Close',
+        data: closePlaceholders,
+        borderColor: 'transparent',
+        backgroundColor: 'transparent',
+        pointRadius: 0,
+        pointHoverRadius: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      events: [],
+      layout: { padding: { right: window.innerWidth < 640 ? 12 : 240, top: 16, bottom: 10, left: 4 } },
+      plugins: { legend: { display: false }, tooltip: { enabled: false } },
+      scales: {
+        y: {
+          min: 25000, max: 28400,
+          ticks: { stepSize: 200, callback: (val) => val.toLocaleString('en-US') },
+          title: { display: true, text: 'Price (index points)', font: { weight: '600' } },
+          grid: { color: '#f1f5f9' }
+        },
+        x: {
+          offset: true,
+          ticks: { maxRotation: 45, minRotation: 0, callback: function(value, index) { return index < 10 ? labels[index] : ''; } },
+          title: { display: true, text: 'Trading Session (Left Half: Historical OHLC | Right Half: Reserved Forecast Space)', font: { weight: '600' } },
+          grid: { color: '#f1f5f9' }
+        }
+      }
+    },
+    plugins: [staticCandlesAndLevelsPlugin]
+  });
+
+  const btnZoomActive = document.getElementById('btnZoomActive');
+  const btnZoomFull = document.getElementById('btnZoomFull');
+  function setZoom(min, max, step, on, off) {
+    plChart.options.scales.y.min = min;
+    plChart.options.scales.y.max = max;
+    plChart.options.scales.y.ticks.stepSize = step;
+    on.classList.add('zoom-btn-active'); on.classList.remove('zoom-btn-inactive');
+    off.classList.remove('zoom-btn-active'); off.classList.add('zoom-btn-inactive');
+    plChart.update();
+  }
+  btnZoomActive.addEventListener('click', () => setZoom(25000, 28400, 200, btnZoomActive, btnZoomFull));
+  btnZoomFull.addEventListener('click', () => setZoom(22800, 32000, 1000, btnZoomFull, btnZoomActive));
+})();
+</script>
