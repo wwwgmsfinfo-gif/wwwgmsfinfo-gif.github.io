@@ -92,6 +92,7 @@
 
     <!-- Legend Box Above the Chart -->
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-slate-700">
+        <div class="flex items-center gap-2" data-post-legend><span class="inline-flex items-center gap-0.5 shrink-0"><span style="width:10px;height:14px;display:inline-block;background:#2563eb;border:1px solid #1d4ed8"></span><span style="width:10px;height:14px;display:inline-block;background:#f97316;border:1px solid #ea580c"></span></span><span><strong class="font-semibold">After forecast: actual daily candles (blue up / orange down)</strong></span></div>
       <div class="flex items-center gap-2">
         <span class="inline-flex items-center gap-0.5 shrink-0">
           <span class="w-2.5 h-3.5 bg-[#16a34a] border border-[#15803d] inline-block"></span>
@@ -280,16 +281,21 @@
   ];
 
   const ohlcData = [
-    { xIndex: 0, o: 1320.6, h: 1345.2, l: 1289.4, c: 1298.6 },
-    { xIndex: 1, o: 1293.2, h: 1325.0, l: 1278.3, c: 1293.3 },
-    { xIndex: 2, o: 1294.2, h: 1328.6, l: 1273.6, c: 1321.0 },
-    { xIndex: 3, o: 1312.7, h: 1366.2, l: 1300.7, c: 1353.3 },
-    { xIndex: 4, o: 1347.8, h: 1364.0, l: 1289.7, c: 1349.6 },
-    { xIndex: 5, o: 1362.3, h: 1385.1, l: 1343.0, c: 1343.5 },
-    { xIndex: 6, o: 1350.0, h: 1366.2, l: 1325.5, c: 1328.9 },
-    { xIndex: 7, o: 1328.0, h: 1387.2, l: 1318.8, c: 1355.1 },
-    { xIndex: 8, o: 1376.0, h: 1376.0, l: 1287.3, c: 1302.7 },
-    { xIndex: 9, o: 1288.7, h: 1309.1, l: 1256.5, c: 1287.7 }
+    { xIndex: 0, date: '2026-11-30', o: 1320.60, h: 1345.20, l: 1289.40, c: 1298.60 },
+    { xIndex: 1, date: '2026-12-01', o: 1293.20, h: 1325.00, l: 1278.30, c: 1293.30 },
+    { xIndex: 2, date: '2026-12-02', o: 1294.20, h: 1328.60, l: 1273.60, c: 1321.00 },
+    { xIndex: 3, date: '2026-12-03', o: 1312.70, h: 1366.20, l: 1300.70, c: 1353.30 },
+    { xIndex: 4, date: '2026-12-04', o: 1347.80, h: 1364.00, l: 1289.70, c: 1349.60 },
+    { xIndex: 5, date: '2026-12-07', o: 1362.30, h: 1385.10, l: 1343.00, c: 1343.50 },
+    { xIndex: 6, date: '2026-12-08', o: 1350.00, h: 1366.20, l: 1325.50, c: 1328.90 },
+    { xIndex: 7, date: '2026-12-09', o: 1328.00, h: 1387.20, l: 1318.80, c: 1355.10 },
+    { xIndex: 8, date: '2026-12-10', o: 1376.00, h: 1376.00, l: 1287.30, c: 1302.70 },
+    { xIndex: 9, date: '2026-12-11', o: 1288.70, h: 1309.10, l: 1256.50, c: 1287.70 },
+    { xIndex: 10, date: '2026-12-14', o: 1296.30, h: 1297.40, l: 1258.40, c: 1264.20, post: true },
+    { xIndex: 11, date: '2026-12-15', o: 1266.10, h: 1306.80, l: 1259.30, c: 1305.10, post: true },
+    { xIndex: 12, date: '2026-12-16', o: 1296.10, h: 1298.60, l: 1253.90, c: 1258.30, post: true },
+    { xIndex: 13, date: '2026-12-17', o: 1279.60, h: 1327.00, l: 1273.00, c: 1319.30, post: true },
+    { xIndex: 14, date: '2026-12-18', o: 1315.90, h: 1323.10, l: 1291.70, c: 1320.60, post: true }
   ];
 
   const closePlaceholders = labels.map((_, idx) => {
@@ -395,8 +401,8 @@
         const yHigh = y.getPixelForValue(d.h), yLow = y.getPixelForValue(d.l);
         const yOpen = y.getPixelForValue(d.o), yClose = y.getPixelForValue(d.c);
         const isBull = d.c >= d.o;
-        const fillColor = isBull ? '#16a34a' : '#dc2626';
-        const borderColor = isBull ? '#15803d' : '#b91c1c';
+        const fillColor = d.post ? (isBull ? '#2563eb' : '#f97316') : (isBull ? '#16a34a' : '#dc2626');
+        const borderColor = d.post ? (isBull ? '#1d4ed8' : '#ea580c') : (isBull ? '#15803d' : '#b91c1c');
         ctx.beginPath();
         ctx.setLineDash([]);
         ctx.strokeStyle = borderColor;
@@ -498,7 +504,7 @@
         },
         x: {
           offset: true,
-          ticks: { maxRotation: 45, minRotation: 0, callback: function(value, index) { return index < 10 ? labels[index] : ''; } },
+          ticks: { maxRotation: 45, minRotation: 0, callback: function(value, index) { return index < 10 ? labels[index] : ((ohlcData.some(d => d.post && d.xIndex === index) && (index - 10) % 2 === 0) ? labels[index] : ''); } },
           title: { display: true, text: 'Trading Session (Left Half: Historical OHLC | Right Half: Reserved Forecast Space)', font: { weight: '600' } },
           grid: { color: '#f1f5f9' }
         }

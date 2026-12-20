@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coffee (KCH27) Forecast</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+  .wrap-gutter { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+  .chart-wrapper { position: relative; width: 100%; height: 560px; }
+  @media (max-width: 640px) { .chart-wrapper { height: 460px; } }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .zoom-btn-active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; }
+  .zoom-btn-inactive { background-color: #ffffff; color: #475569; border-color: #cbd5e1; }
+  .zoom-btn-inactive:hover { background-color: #f1f5f9; color: #0f172a; }
+  a.src { color: #2563eb; text-decoration: underline; text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+</style>
+
+<div class="antialiased py-4 sm:py-6 wrap-gutter">
+<div class="max-w-6xl mx-auto space-y-5 sm:space-y-6">
+
+    <!-- Header Banner -->
+  <header class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-amber-50 text-amber-700 border-amber-200 border">
+            FORECAST: SQUEEZE BREAKOUT MEETS RISING EXCHANGE STOCKS, NO CLEAR EDGE • UP 38% / FLAT 25% / DOWN 37%
+          </span>
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">ARABICA COFFEE FUTURES • KCH27 (ICE US)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
+          COFFEE (KCH27) — 1–2 Week Forecast (Dec 21, 2026 – Jan 5, 2027)
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 font-medium">
+          Last Settle (Dec 18): <span class="text-slate-900 font-bold">287.25 ¢/lb</span> <span class="text-emerald-600 font-semibold">(+2.9% on the day • +5.2% on the week)</span> | Live: <span class="text-slate-500 font-semibold">market closed for the weekend</span> | Window: <span class="text-slate-800 font-semibold">5 sessions to Dec 28, extended to Jan 5</span>
+        </p>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs text-slate-600 flex flex-col sm:items-end gap-1 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="font-semibold text-slate-800">Target Zone (up):</span>
+          <span class="font-bold text-emerald-700">297 – 303 ¢ (+3.4% … +5.5%)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span class="font-semibold text-slate-800">Downside Branch:</span>
+          <span class="font-bold text-rose-700">270 – 277 ¢ (-3.6% … -6.0%)</span>
+        </div>
+        <div class="text-slate-500">
+          Invalidation Level: <span class="font-semibold text-rose-700">Daily Close &gt; 312 ¢ or &lt; 266 ¢</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Safe trading banner -->
+  <a href="https://privatex.trade" target="_blank" rel="noopener" class="block bg-slate-900 hover:bg-slate-800 text-white rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 shadow-sm transition">
+    <span class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+      <span><strong>Trade safely on PrivatEx.</strong> Your keys, your funds, no middlemen.</span>
+    </span>
+    <span class="font-semibold text-emerald-300 whitespace-nowrap">Open PrivatEx →</span>
+  </a>
+
+  <!-- CHART SECTION -->
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight uppercase">
+          CHART — KCH27 Daily Candlesticks (Left Half), Forecast Target Band &amp; Option / Volume Bank Levels
+        </h2>
+        <p class="text-xs text-slate-500 mt-0.5">Last 10 sessions occupy the left half of the canvas; right half is reserved for the forecast window. OHLC: KCH27 daily bars from <a class="src" href="https://www.barchart.com/futures/quotes/KCH27" target="_blank" rel="noopener">Barchart</a>; Dec 18 close is the exchange settlement, 287.25. Option walls: March and May options (KCH27, KCK27) as of Dec 17; only out-of-the-money strikes count as walls.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="btnZoomActive" type="button" class="zoom-btn-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          Active Trading Zone (262 – 316 ¢)
+        </button>
+        <button id="btnZoomFull" type="button" class="zoom-btn-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          Full Levels Range (210 – 350 ¢)
+        </button>
+      </div>
+    </div>
+
+    <!-- Legend Box Above the Chart -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-slate-700">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-0.5 shrink-0">
+          <span class="w-2.5 h-3.5 bg-[#16a34a] border border-[#15803d] inline-block"></span>
+          <span class="w-2.5 h-3.5 bg-[#dc2626] border border-[#b91c1c] inline-block"></span>
+        </span>
+        <span>Candlesticks (Left Half): <strong class="font-semibold">KCH27 Daily OHLC (to 287.25)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-4 h-3.5 bg-emerald-500/20 border border-[#15803d] rounded-sm inline-block shrink-0"></span>
+        <span>Light-Green Band: <strong class="font-semibold">Main Target Zone (297 – 303)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-[3px] border-solid border-[#dc2626] inline-block shrink-0"></span>
+        <span>Red Solid Line: <strong class="font-semibold">Call Option Walls (290 May / 300 / 310)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-[2.5px] border-solid border-[#16a34a] inline-block shrink-0"></span>
+        <span>Green Solid Line: <strong class="font-semibold">Put Option Walls (270 / 260 / 250)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-2 border-dashed border-[#9333ea] inline-block shrink-0"></span>
+        <span>Purple Dashed Line: <strong class="font-semibold">3M Volume Bank (262.60 / 289.19)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-2 border-dotted border-[#dc2626] inline-block shrink-0"></span>
+        <span>Red Dotted Line: <strong class="font-semibold">Invalidation Levels (312 / 266)</strong></span>
+      </div>
+    </div>
+
+    <div class="chart-wrapper">
+      <canvas id="plChart" role="img" aria-label="KCH27 daily candlesticks with option walls, volume bank, target zones and invalidation levels"></canvas>
+    </div>
+  </section>
+
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+      1. Forecast (1–2 Weeks: Dec 21, 2026 – Jan 5, 2027)
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.1 Scenario Probabilities</div>
+        <div class="text-sm font-bold text-slate-900">UP <span class="text-emerald-600">38%</span> · FLAT <span class="text-slate-600">25%</span> · DOWN <span class="text-rose-600">37%</span></div>
+        <div class="text-xs text-slate-600 mt-0.5">Flat band: 278.4 – 296.1 ¢ (±3.09%) • own score +0.14; the analyst layer is capped at 10 points → no edge between up and down</div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.2 Target Range</div>
+        <div class="text-sm font-bold text-emerald-700">Up: 297 – 303 ¢ · Down: 270 – 277 ¢</div>
+        <div class="text-xs text-slate-600 mt-0.5">+3.4% to +5.5% / -3.6% to -6.0% vs Dec 18 settle (287.25)</div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.3 Key Structural Pivot</div>
+        <div class="text-sm font-bold text-slate-800">290 ¢ / 279 ¢</div>
+        <div class="text-xs text-slate-600 mt-0.5">Close above 290 (May call wall, top of the volume range) confirms the up scenario; close below 279 (Dec 17 settle) turns it to the down branch</div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.4 Scenario Invalidation</div>
+        <div class="text-sm font-bold text-rose-700">Daily Close &gt; 312 ¢ or &lt; 266 ¢</div>
+        <div class="text-xs text-slate-600 mt-0.5">Also: rains that ease Minas Gerais damage reports, or a real back above 5.75 per dollar</div>
+      </div>
+    </div>
+
+    <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+      <p>
+        <strong class="text-slate-900">Analytical Forecast:</strong> Arabica rose 5.4% in two sessions to a seven-week high, helped partly by the chance that Brazil grows less arabica in 2027 (<a class="src" href="https://www.tipranks.com/news/the-fly-commod/arabica-rallies-to-multiweek-peak-amid-brazil-output-doubts" target="_blank" rel="noopener">TipRanks / The Fly, citing Reuters, Dec 18</a>). Sucafina put Brazil's 2027/28 crop at 66.95 million bags, -11.2%, with arabica -20% on pruning, poor yields and rain damage in Minas Gerais (<a class="src" href="https://tradingeconomics.com/commodity/coffee/news/610715" target="_blank" rel="noopener">Trading Economics, Dec 17</a>). The real gained 1.59% on the week (<a class="src" href="https://timesbrasil.com.br/brasil/economia-brasileira/dolar-recua-a-r-566-e-acumula-queda-de-159-na-semana/" target="_blank" rel="noopener">Times Brasil / CNBC, Dec 18</a>). Against that, ICE certified stocks rose for 19 straight readings to 467,411 bags, 2.5 times the Nov 16 low. <strong>Probability math</strong> (score -2…+2 × weight): 2027/28 Brazil crop +1.5 × 0.25; nearby supply -1.5 × 0.25 (exchange stocks, record exports); Brazilian real +1 × 0.10; positioning +0.5 × 0.15, funds almost flat with room to buy, producers sell into rallies; technicals +0.5 × 0.15, an 18-session volatility squeeze broke upward but price stands at the top of the volume range; robusta +0.5 × 0.05; options 0 × 0.05. Own score +0.14, which gives 43% up and 32% down. The analyst layer (-1.0: both views sit below the band) would move it by 13 points; capped at 10, it leaves 38% up and 37% down. Flat is 25%: base 30, minus 5 because the daily range (ATR about 8.9¢) is wider than half the band; no strong scheduled event in the first three sessions. <strong>Up (38%):</strong> a close above 290 opens <strong>297–303</strong>, the 300 call cluster, by Dec 24 – Jan 5. <strong>Down (37%):</strong> origin selling and rising stocks; a close below 279 opens <strong>270–277</strong>, the 270 put cluster, by Dec 23–31. <strong>Flat (25%):</strong> price holds 278.4–296.1. The edge is the trigger, not the direction.
+      </p>
+      <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg p-3">
+        <strong class="text-slate-900">External Analysts</strong> (15% layer of the score): two views found, both below the band. Sucafina (Dec 16, before the breakout): support near $2.70 and a $2.70–2.80 range (<a class="src" href="https://sucafina.com/na/lp/market-report" target="_blank" rel="noopener">Sucafina, Dec 16</a>). Trading Economics' model: 271.12 by the end of the quarter (<a class="src" href="https://tradingeconomics.com/commodity/coffee" target="_blank" rel="noopener">Trading Economics</a>). Net -1.0, capped: it cancels the small bullish edge of the own score.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+      2. Why (Fundamental &amp; Microstructure Breakdown)
+    </h2>
+    <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.1 Fundamental Drivers &amp; Macro Primacy:</strong>
+        <strong>Next crop against current supply.</strong> Brazil exported 4.43 million bags in November, +22.3% y/y, and 21.11 million in the first five months of the 2026/27 season, +20.8%, with US buying back after tariffs were removed (<a class="src" href="https://www.agrolink.com.br/noticias/exportacoes-de-cafe-crescem-22-3--em-novembro_522132.html" target="_blank" rel="noopener">Agrolink, citing Cecafé</a>). USDA's Dec 16 report projects record global exports and consumption, with Brazil and Vietnam over 55% of output (<a class="src" href="https://dailycoffeenews.com/2026/12/17/global-coffee-market-outlook-record-production-persistent-risks/" target="_blank" rel="noopener">Daily Coffee News, Dec 17</a>). The market now trades the 2027/28 cut while physical coffee keeps arriving at ICE warehouses.
+        <br><br>
+        <strong>Who wants what, and what it means for the window:</strong>
+        <ul class="mt-1">
+          <li class="mb-1">• <strong>Brazilian farmers:</strong> a steadier real keeps them from selling more (<a class="src" href="https://vespertool.com/news/brazilian-farmers-hold-back-coffee-sales-into-the-holidays/" target="_blank" rel="noopener">Vesper, citing Sucafina</a>); the dollar closed at R$5.6593 on Dec 18 after Congress passed the 2027 budget (<a class="src" href="https://timesbrasil.com.br/brasil/economia-brasileira/dolar-recua-a-r-566-e-acumula-queda-de-159-na-semana/" target="_blank" rel="noopener">Times Brasil / CNBC, Dec 18</a>). A stronger real lifts the price in reais they need to sell.</li>
+          <li class="mb-1">• <strong>Exporters and warehouses:</strong> ICE certified stocks rose from a 27-year low of 186,414 bags on Nov 16 (<a class="src" href="https://www.webull.com/news/16036389387461632" target="_blank" rel="noopener">Barchart via Webull</a>) to 381,903 on Dec 9 (<a class="src" href="https://tradingeconomics.com/commodity/coffee/news/608703" target="_blank" rel="noopener">Trading Economics</a>) and 467,411 on Dec 18. More deliverable coffee weakens the March squeeze story.</li>
+          <li class="mb-1">• <strong>Speculators:</strong> money managers are net long only 507 contracts (0th percentile of the year, -70% on the week); managed longs sit near a three-year low (<a class="src" href="https://www.stonex.com/en-us/insights/daily-coffee-report-12-16-26/" target="_blank" rel="noopener">StoneX, Dec 16</a>). They have room to chase a breakout.</li>
+          <li class="mb-1">• <strong>Producers and merchants:</strong> net short 13,929 (89th percentile): hedgers stay on the sell side. Origin selling took back a thin rally in late November (<a class="src" href="https://vespertool.com/news/brazilian-farmers-hold-back-coffee-sales-into-the-holidays/" target="_blank" rel="noopener">Vesper, citing Sucafina</a>).</li>
+          <li>• <strong>Weather:</strong> Minas Gerais got 11 mm of rain in the week to Dec 5, 17% of normal (<a class="src" href="https://www.nasdaq.com/articles/coffee-prices-decline-outlook-ample-supplies" target="_blank" rel="noopener">Barchart via Nasdaq</a>), and growers later reported heavy-rain damage (<a class="src" href="https://tradingeconomics.com/commodity/coffee/news/610715" target="_blank" rel="noopener">Trading Economics, Dec 17</a>): both ways the 2027 crop is the talking point.</li>
+        </ul>
+      </div>
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.2 OI, COT, Option Walls &amp; Curve:</strong>
+        <ul>
+          <li class="mb-1.5">• <strong>Open Interest:</strong> total 171,621 contracts, +0.6% on the week. KCH27 OI rose 981 on the Dec 17 rally (<a class="src" href="https://www.barchart.com/futures/quotes/KCH27" target="_blank" rel="noopener">Barchart</a>): new buyers, not only covering; Friday's figure is not out yet.</li>
+          <li class="mb-1.5">• <strong>Option Walls (as of Dec 17):</strong> put/call 0.85, was 0.95, shifting to calls; calls built at 300 (+127), 330 (+120), 345 (+100). Above price: <strong>May 290 call (11,090)</strong>, March 300 call (3,396); computed March call clusters 300 (4,709), 310 (4,056), 330 (3,178). Below: computed put clusters <strong>270 (3,347)</strong>, 260 (5,512), 250 (8,222); listed March puts 260 (4,810), 250 (4,576), 220 (4,367).</li>
+          <li>• <strong>Curve:</strong> backwardation: March 287.25, May 279.30, July 273.15. The March–May spread is 7.95¢ against 8.65¢ on Dec 16 (<a class="src" href="https://www.stonex.com/en-us/insights/daily-coffee-report-12-16-26/" target="_blank" rel="noopener">StoneX, Dec 16</a>): rising stocks are slowly easing nearby tightness.</li>
+        </ul>
+      </div>
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.3 Cross-Asset &amp; Relative Value:</strong>
+        Robusta rebounded from a three-year low: March +1.9% to $2,783/t on Dec 18 on short covering as ICE robusta stocks slipped to 61,350 t; New York cocoa jumped 4.1% the same day (<a class="src" href="https://www.tipranks.com/news/the-fly-commod/arabica-rallies-to-multiweek-peak-amid-brazil-output-doubts" target="_blank" rel="noopener">TipRanks / The Fly, citing Reuters, Dec 18</a>). The arabica–robusta spread stood near 150.5¢ on Dec 16 (<a class="src" href="https://www.stonex.com/en-us/insights/daily-coffee-report-12-16-26/" target="_blank" rel="noopener">StoneX, Dec 16</a>).
+      </div>
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.4 Subordinate Technical Confirmation:</strong>
+        <code class="font-mono text-xs">RSI(14) = 62.2</code>, up 12.7 points in five sessions. Price is 5.8% above the 20-day average and 2.8% above the 50-day. ATR(14) is <strong>3.10%</strong>, about 8.9¢, at the bottom of its range after an 18-session volatility squeeze that broke upward. Price is 0.7% under the top of the 3-month volume range at 289.19. Dec 18 opened at its low, 281.45, and settled 2.5¢ under the 289.75 high (<a class="src" href="https://www.barchart.com/futures/quotes/KCH27" target="_blank" rel="noopener">Barchart</a>).
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+      3. Upcoming Events &amp; Triggers (Dec 21, 2026 – Jan 5, 2027)
+    </h2>
+    <div class="table-wrap">
+      <table class="w-full text-sm text-left border-collapse min-w-[720px]">
+        <thead>
+          <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 font-semibold">
+            <th class="py-3 px-4">Event / Release</th>
+            <th class="py-3 px-4">Market Impact &amp; Transmission Mechanism for KCH27</th>
+            <th class="py-3 px-4 whitespace-nowrap">Date</th>
+            <th class="py-3 px-4">Impact</th>
+            <th class="py-3 px-4">Reference / Prior</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 text-slate-700">
+          <tr class="hover:bg-slate-50/80 bg-amber-50/30">
+            <td class="py-3 px-4 font-semibold text-slate-900">ICE Certified Arabica Stocks</td>
+            <td class="py-3 px-4">Deliverable supply for March.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">Daily</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+            <td class="py-3 px-4">Latest 467,411 bags (Dec 18), 19 rises in a row; prior 453,946</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">Brazil Weekly Rainfall, Minas Gerais (Somar)</td>
+            <td class="py-3 px-4">2027 crop damage or relief.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">Weekly</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">Prior cited: 11 mm, 17% of normal (week to Dec 5) (<a class="src" href="https://www.nasdaq.com/articles/coffee-prices-decline-outlook-ample-supplies" target="_blank" rel="noopener">Barchart via Nasdaq</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">US PCE Prices (Nov)</td>
+            <td class="py-3 px-4">Moves the dollar and real.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-23</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">8:30 ET (16:30 MSK); core consensus +0.2% m/m, prior +0.3% (<a class="src" href="https://tradingeconomics.com/articles/12182026183700.htm" target="_blank" rel="noopener">Trading Economics</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">Christmas: US Markets Closed</td>
+            <td class="py-3 px-4">No trading.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-25</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">(<a class="src" href="https://tradingeconomics.com/articles/12182026183700.htm" target="_blank" rel="noopener">Trading Economics</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">Cecafé December Exports; Conab First 2027 Estimate</td>
+            <td class="py-3 px-4">Supply flow and next crop.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">Dates not found</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">—</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script>
+(function() {
+  const labels = [
+    '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10', '2026-12-11', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18',
+    '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24', '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-04', '2027-01-05'
+  ];
+
+  const ohlcData = [
+    { xIndex: 0, o: 267.45, h: 270.30, l: 263.15, c: 269.40 },
+    { xIndex: 1, o: 267.80, h: 271.60, l: 264.10, c: 269.95 },
+    { xIndex: 2, o: 270.00, h: 277.00, l: 269.35, c: 275.00 },
+    { xIndex: 3, o: 273.75, h: 278.40, l: 272.15, c: 275.55 },
+    { xIndex: 4, o: 274.00, h: 280.20, l: 268.25, c: 273.10 },
+    { xIndex: 5, o: 273.10, h: 275.70, l: 269.20, c: 270.70 },
+    { xIndex: 6, o: 270.80, h: 276.85, l: 270.65, c: 272.70 },
+    { xIndex: 7, o: 270.75, h: 274.40, l: 266.15, c: 272.50 },
+    { xIndex: 8, o: 273.40, h: 283.80, l: 273.00, c: 279.10 },
+    { xIndex: 9, o: 281.45, h: 289.75, l: 281.45, c: 287.25 }
+  ];
+
+  const closePlaceholders = labels.map((_, idx) => {
+    const found = ohlcData.find(d => d.xIndex === idx);
+    return found ? found.c : null;
+  });
+
+  const TARGET_HI = 303, TARGET_LO = 297;
+  const horizontalLevels = [
+    { price: 330, label: '330 Call Cluster (3,178)', color: '#dc2626', width: 2.6, dash: [] },
+    { price: 312, label: '312 Invalidation (close above)', color: '#dc2626', width: 2.2, dash: [2, 4] },
+    { price: 310, label: '310 Call Cluster (4,056)', color: '#dc2626', width: 2.9, dash: [] },
+    { price: 303, label: '303 Main Target (+5.5%)', color: '#15803d', width: 2.0, dash: [4, 4] },
+    { price: 300, label: '300 Call Cluster (4,709)', color: '#dc2626', width: 3.0, dash: [] },
+    { price: 297, label: '297 Main Target (+3.4%)', color: '#15803d', width: 2.0, dash: [4, 4] },
+    { price: 290, label: '290 Call Wall May (11,090)', color: '#dc2626', width: 4.2, dash: [] },
+    { price: 289.19, label: '289.19 Volume Bank (Upper)', color: '#9333ea', width: 2.4, dash: [6, 4] },
+    { price: 277, label: '277 Downside Branch (-3.6%)', color: '#be123c', width: 2.0, dash: [4, 4] },
+    { price: 270, label: '270 Downside Branch (-6.0%)', color: '#be123c', width: 2.0, dash: [4, 4] },
+    { price: 270, label: '270 Put Cluster (3,347)', color: '#16a34a', width: 2.7, dash: [] },
+    { price: 266, label: '266 Invalidation (close below)', color: '#dc2626', width: 2.2, dash: [2, 4] },
+    { price: 262.6, label: '262.60 Volume Bank (Lower)', color: '#9333ea', width: 2.2, dash: [6, 4] },
+    { price: 260, label: '260 Put Cluster (5,512)', color: '#16a34a', width: 3.2, dash: [] },
+    { price: 250, label: '250 Put Cluster (8,222)', color: '#16a34a', width: 3.6, dash: [] },
+    { price: 220, label: '220 Put Wall (4,367)', color: '#16a34a', width: 2.7, dash: [] }
+  ];
+
+  function drawRoundedRect(ctx, x, y, width, height, radius) {
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.lineTo(x + width - radius, y);
+    ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+    ctx.lineTo(x + width, y + height - radius);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+    ctx.lineTo(x + radius, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+    ctx.lineTo(x, y + radius);
+    ctx.quadraticCurveTo(x, y, x + radius, y);
+    ctx.closePath();
+  }
+
+  const staticCandlesAndLevelsPlugin = {
+    id: 'staticCandlesAndLevelsPlugin',
+    beforeLayout(chart) {
+      chart.options.layout.padding.right = window.innerWidth < 640 ? 12 : 240;
+    },
+    beforeDatasetsDraw(chart) {
+      const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+      ctx.save();
+
+      const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.45)';
+      ctx.fillRect(xDivider, top, right - xDivider, bottom - top);
+      ctx.beginPath();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      ctx.moveTo(xDivider, top);
+      ctx.lineTo(xDivider, bottom);
+      ctx.stroke();
+
+      const yTopTarget = y.getPixelForValue(TARGET_HI);
+      const yBottomTarget = y.getPixelForValue(TARGET_LO);
+      const clampTop = Math.max(top, Math.min(bottom, yTopTarget));
+      const clampBottom = Math.max(top, Math.min(bottom, yBottomTarget));
+      if (clampBottom > clampTop) {
+        ctx.fillStyle = 'rgba(34, 197, 94, 0.18)';
+        ctx.fillRect(left, clampTop, right - left, clampBottom - clampTop);
+      }
+
+      horizontalLevels
+        .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+        .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+        .forEach(lvl => {
+          ctx.beginPath();
+          ctx.strokeStyle = lvl.color;
+          ctx.lineWidth = lvl.width;
+          ctx.setLineDash(lvl.dash);
+          ctx.moveTo(left, lvl.yPos);
+          ctx.lineTo(right, lvl.yPos);
+          ctx.stroke();
+        });
+
+      const slotWidth = x.getPixelForValue(1) - x.getPixelForValue(0);
+      const candleWidth = Math.max(6, Math.min(22, slotWidth * 0.58));
+      const closesOnly = ohlcData.filter(d => d.o == null);
+      if (closesOnly.length) {
+        ctx.beginPath();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2;
+        closesOnly.forEach((d, i) => {
+          const px = x.getPixelForValue(d.xIndex), py = y.getPixelForValue(d.c);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        closesOnly.forEach(d => {
+          ctx.beginPath();
+          ctx.fillStyle = '#0f172a';
+          ctx.arc(x.getPixelForValue(d.xIndex), y.getPixelForValue(d.c), 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      ohlcData.filter(d => d.o != null).forEach(d => {
+        const xCenter = x.getPixelForValue(d.xIndex);
+        const yHigh = y.getPixelForValue(d.h), yLow = y.getPixelForValue(d.l);
+        const yOpen = y.getPixelForValue(d.o), yClose = y.getPixelForValue(d.c);
+        const isBull = d.c >= d.o;
+        const fillColor = isBull ? '#16a34a' : '#dc2626';
+        const borderColor = isBull ? '#15803d' : '#b91c1c';
+        ctx.beginPath();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1.5;
+        ctx.moveTo(xCenter, yHigh);
+        ctx.lineTo(xCenter, yLow);
+        ctx.stroke();
+        const bodyTop = Math.min(yOpen, yClose);
+        const bodyHeight = Math.max(2, Math.max(yOpen, yClose) - bodyTop);
+        ctx.fillStyle = fillColor;
+        ctx.fillRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+      });
+      ctx.restore();
+    },
+    afterDatasetsDraw(chart) {
+      const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+      const isMobile = window.innerWidth < 640;
+      ctx.save();
+
+      const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+      ctx.font = '600 10px Inter, sans-serif';
+      ctx.fillStyle = '#64748b';
+      ctx.textAlign = 'left';
+      ctx.fillText(isMobile ? 'ACTUAL' : 'ACTUAL SESSIONS (DEC 7 – DEC 18)', left + 8, top + 14);
+      ctx.fillText(isMobile ? 'FORECAST' : 'FORECAST WINDOW / RESERVED SPACE', xDivider + 10, top + 14);
+
+      ctx.font = isMobile ? '600 10px Inter, sans-serif' : '600 11px Inter, sans-serif';
+      ctx.textBaseline = 'middle';
+      const visibleLevels = horizontalLevels
+        .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+        .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+        .sort((a, b) => a.yPos - b.yPos);
+
+      const minLabelGap = 14;
+      for (let i = 0; i < visibleLevels.length; i++) {
+        visibleLevels[i].labelY = i === 0
+          ? Math.max(top + 8, visibleLevels[i].yPos)
+          : Math.max(visibleLevels[i].yPos, visibleLevels[i - 1].labelY + minLabelGap);
+      }
+
+      visibleLevels.forEach(lvl => {
+        if (!isMobile) {
+          if (Math.abs(lvl.labelY - lvl.yPos) > 2) {
+            ctx.beginPath();
+            ctx.setLineDash([]);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = lvl.color;
+            ctx.moveTo(right, lvl.yPos);
+            ctx.lineTo(right + 6, lvl.labelY);
+            ctx.stroke();
+          }
+          ctx.textAlign = 'left';
+          ctx.fillStyle = lvl.color;
+          ctx.fillText(lvl.label, right + 9, lvl.labelY);
+        } else {
+          ctx.textAlign = 'right';
+          const textWidth = ctx.measureText(lvl.label).width;
+          const pillPaddingX = 5, pillHeight = 13;
+          drawRoundedRect(ctx, right - 6 - textWidth - pillPaddingX, lvl.labelY - pillHeight / 2, textWidth + pillPaddingX * 2, pillHeight, 3);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+          ctx.fill();
+          ctx.fillStyle = lvl.color;
+          ctx.fillText(lvl.label, right - 6, lvl.labelY);
+        }
+      });
+      ctx.restore();
+    }
+  };
+
+  const plChart = new Chart(document.getElementById('plChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'KCH27 Close',
+        data: closePlaceholders,
+        borderColor: 'transparent',
+        backgroundColor: 'transparent',
+        pointRadius: 0,
+        pointHoverRadius: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      events: [],
+      layout: { padding: { right: window.innerWidth < 640 ? 12 : 240, top: 16, bottom: 10, left: 4 } },
+      plugins: { legend: { display: false }, tooltip: { enabled: false } },
+      scales: {
+        y: {
+          min: 262, max: 316,
+          ticks: { stepSize: 4, callback: (val) => val.toLocaleString('en-US') },
+          title: { display: true, text: 'Price (US cents / lb)', font: { weight: '600' } },
+          grid: { color: '#f1f5f9' }
+        },
+        x: {
+          offset: true,
+          ticks: { maxRotation: 45, minRotation: 0, callback: function(value, index) { return index < 10 ? labels[index] : ''; } },
+          title: { display: true, text: 'Trading Session (Left Half: Historical OHLC | Right Half: Reserved Forecast Space)', font: { weight: '600' } },
+          grid: { color: '#f1f5f9' }
+        }
+      }
+    },
+    plugins: [staticCandlesAndLevelsPlugin]
+  });
+
+  const btnZoomActive = document.getElementById('btnZoomActive');
+  const btnZoomFull = document.getElementById('btnZoomFull');
+  function setZoom(min, max, step, on, off) {
+    plChart.options.scales.y.min = min;
+    plChart.options.scales.y.max = max;
+    plChart.options.scales.y.ticks.stepSize = step;
+    on.classList.add('zoom-btn-active'); on.classList.remove('zoom-btn-inactive');
+    off.classList.remove('zoom-btn-active'); off.classList.add('zoom-btn-inactive');
+    plChart.update();
+  }
+  btnZoomActive.addEventListener('click', () => setZoom(262, 316, 4, btnZoomActive, btnZoomFull));
+  btnZoomFull.addEventListener('click', () => setZoom(210, 350, 10, btnZoomFull, btnZoomActive));
+})();
+</script>
