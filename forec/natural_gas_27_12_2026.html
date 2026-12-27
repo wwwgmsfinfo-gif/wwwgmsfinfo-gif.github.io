@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Natural Gas (NGG27) Forecast</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { color-scheme: light; }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+  }
+  .wrap-gutter { padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
+  .chart-wrapper { position: relative; width: 100%; height: 560px; }
+  @media (max-width: 640px) { .chart-wrapper { height: 460px; } }
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .zoom-btn-active { background-color: #0f172a; color: #ffffff; border-color: #0f172a; }
+  .zoom-btn-inactive { background-color: #ffffff; color: #475569; border-color: #cbd5e1; }
+  .zoom-btn-inactive:hover { background-color: #f1f5f9; color: #0f172a; }
+  a.src { color: #2563eb; text-decoration: underline; text-underline-offset: 2px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+</style>
+
+<div class="antialiased py-4 sm:py-6 wrap-gutter">
+<div class="max-w-6xl mx-auto space-y-5 sm:space-y-6">
+
+    <!-- Header Banner -->
+  <header class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-2">
+          <span class="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border-rose-200 border">
+            FORECAST: WARM JANUARY MAPS AGAINST RECORD LNG DEMAND, BEARISH LEAN • UP 21% / FLAT 26% / DOWN 53%
+          </span>
+          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider">NATURAL GAS FUTURES • NGG27 (NYMEX)</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-slate-900 tracking-tight">
+          NATURAL GAS (NGG27) — 1–2 Week Forecast (Dec 28, 2026 – Jan 11, 2027)
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1.5 font-medium">
+          Last Settle (Dec 24): <span class="text-slate-900 font-bold">$3.125 / MMBtu</span> <span class="text-rose-600 font-semibold">(-1.8% on the day</span> <span class="text-emerald-600 font-semibold">• +0.4% on the week)</span> | Live: <span class="text-slate-500 font-semibold">market closed for the weekend</span> | Window: <span class="text-slate-800 font-semibold">5 sessions to Jan 4, extended to Jan 11</span>
+        </p>
+      </div>
+      <div class="bg-slate-50 border border-slate-200 rounded-lg px-3.5 py-2.5 text-xs text-slate-600 flex flex-col sm:items-end gap-1 shrink-0">
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="font-semibold text-slate-800">Target Zone (down):</span>
+          <span class="font-bold text-emerald-700">$2.84 – $2.90 (-7.2% … -9.1%)</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+          <span class="font-semibold text-slate-800">Upside Branch:</span>
+          <span class="font-bold text-rose-700">$3.34 – $3.40 (+6.9% … +8.8%)</span>
+        </div>
+        <div class="text-slate-500">
+          Invalidation Level: <span class="font-semibold text-rose-700">Daily Close &gt; $3.50 or &lt; $2.75</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Safe trading banner -->
+  <a href="https://privatex.trade" target="_blank" rel="noopener" class="block bg-slate-900 hover:bg-slate-800 text-white rounded-xl px-4 py-3 text-xs sm:text-sm font-medium flex items-center justify-between gap-3 shadow-sm transition">
+    <span class="flex items-center gap-2">
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+      <span><strong>Trade safely on PrivatEx.</strong> Your keys, your funds, no middlemen.</span>
+    </span>
+    <span class="font-semibold text-emerald-300 whitespace-nowrap">Open PrivatEx →</span>
+  </a>
+
+  <!-- CHART SECTION -->
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-base sm:text-lg font-bold text-slate-900 tracking-tight uppercase">
+          CHART — NGG27 Daily Candlesticks (Left Half), Forecast Target Band &amp; Option Levels
+        </h2>
+        <p class="text-xs text-slate-500 mt-0.5">Last 10 sessions occupy the left half of the canvas; right half is reserved for the forecast window. January gas (NGF27) expires Dec 29, so the forecast uses February (NGG27); OHLC: NGG27 daily bars from <a class="src" href="https://www.barchart.com/futures/quotes/NGG27/price-history/historical" target="_blank" rel="noopener">Barchart</a>. Option walls: February options (ONG27) as of Dec 23, on NGG27 directly; only out-of-the-money strikes count as walls. The 3-month volume range belongs to January and is not drawn.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="btnZoomActive" type="button" class="zoom-btn-active px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          Active Trading Zone ($2.70 – $3.55)
+        </button>
+        <button id="btnZoomFull" type="button" class="zoom-btn-inactive px-3 py-1.5 rounded-lg text-xs font-semibold border transition cursor-pointer">
+          Full Levels Range ($2.40 – $3.95)
+        </button>
+      </div>
+    </div>
+
+    <!-- Legend Box Above the Chart -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 text-xs bg-slate-50 border border-slate-200 rounded-lg p-3 mb-4 text-slate-700">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex items-center gap-0.5 shrink-0">
+          <span class="w-2.5 h-3.5 bg-[#16a34a] border border-[#15803d] inline-block"></span>
+          <span class="w-2.5 h-3.5 bg-[#dc2626] border border-[#b91c1c] inline-block"></span>
+        </span>
+        <span>Candlesticks (Left Half): <strong class="font-semibold">NGG27 Daily OHLC (to $3.125)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-4 h-3.5 bg-emerald-500/20 border border-[#15803d] rounded-sm inline-block shrink-0"></span>
+        <span>Light-Green Band: <strong class="font-semibold">Main Target Zone ($2.84 – $2.90)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-[3px] border-solid border-[#dc2626] inline-block shrink-0"></span>
+        <span>Red Solid Line: <strong class="font-semibold">Call Option Walls ($3.40 / $3.50 / $3.85)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-[2.5px] border-solid border-[#16a34a] inline-block shrink-0"></span>
+        <span>Green Solid Line: <strong class="font-semibold">Put Option Walls ($2.70 / $2.50)</strong></span>
+      </div>
+      <div class="flex items-center gap-2">
+        <span class="w-6 h-0 border-t-2 border-dotted border-[#dc2626] inline-block shrink-0"></span>
+        <span>Red Dotted Line: <strong class="font-semibold">Invalidation Levels ($3.50 / $2.75)</strong></span>
+      </div>
+    </div>
+
+    <div class="chart-wrapper">
+      <canvas id="plChart" role="img" aria-label="NGG27 daily candlesticks with option walls, target zones and invalidation levels"></canvas>
+    </div>
+  </section>
+
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+      1. Forecast (1–2 Weeks: Dec 28, 2026 – Jan 11, 2027)
+    </h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-5">
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.1 Scenario Probabilities</div>
+        <div class="text-sm font-bold text-slate-900">UP <span class="text-emerald-600">21%</span> · FLAT <span class="text-slate-600">26%</span> · DOWN <span class="text-rose-600">53%</span></div>
+        <div class="text-xs text-slate-600 mt-0.5">Flat band: $2.944 – $3.306 (±5.79%) • market state -0.50, fundamentals -0.38 → C = -0.43 → 72% down once price leaves the band</div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.2 Target Range</div>
+        <div class="text-sm font-bold text-emerald-700">Down: $2.84 – $2.90 · Up: $3.34 – $3.40</div>
+        <div class="text-xs text-slate-600 mt-0.5">-7.2% to -9.1% / +6.9% to +8.8% vs Dec 24 settle ($3.125)</div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.3 Key Structural Pivot</div>
+        <div class="text-sm font-bold text-slate-800">$3.044 / $3.249</div>
+        <div class="text-xs text-slate-600 mt-0.5">Close below $3.044 (Dec 21 low; triple bottom with Dec 7 and Dec 24) confirms the down scenario; close above $3.249 (Dec 22 high) opens the up branch</div>
+      </div>
+      <div class="bg-slate-50 border border-slate-200/80 rounded-lg p-3.5">
+        <div class="text-xs font-semibold text-slate-500 uppercase mb-1">1.4 Scenario Invalidation</div>
+        <div class="text-sm font-bold text-rose-700">Daily Close &gt; $3.50 or &lt; $2.75</div>
+        <div class="text-xs text-slate-600 mt-0.5">Also: NOAA 8–14 day maps turning below normal for the East and Midwest</div>
+      </div>
+    </div>
+
+    <div class="space-y-3 text-sm text-slate-700 leading-relaxed">
+      <p>
+        <strong class="text-slate-900">Analytical Forecast:</strong> February gas settled at $3.125 on Dec 24 after a Christmas Eve sell-off in which winter delivery premiums eroded (<a class="src" href="https://pro.edgex.exchange/en-US/news/article/natural-gas-futures-retreat-mild-weather" target="_blank" rel="noopener">NGI via edgeX, Dec 24</a>). The EIA reported a 101 Bcf draw to 3,655 Bcf for the week to Dec 18, the season's first triple-digit withdrawal (<a class="src" href="https://pro.edgex.exchange/en-US/news/article/natural-gas-futures-slip-101-bcf-storage-draw" target="_blank" rel="noopener">NGI via edgeX, Dec 23</a>), yet analysts estimated the storage surplus rose to about 7% above normal (<a class="src" href="https://www.brecorder.com/news/amp/40454892" target="_blank" rel="noopener">Reuters via Business Recorder, Dec 23</a>). NOAA's Dec 26 outlook favours above-normal temperatures over most of the Lower 48 for Jan 1–5, above 90% in parts of the western Great Lakes, and again for Jan 3–9 (<a class="src" href="https://tgftp.ncep.noaa.gov/data/raw/fx/fxus06.kwbc.pmd.mrd.txt" target="_blank" rel="noopener">NOAA CPC, Dec 26</a>). <strong>Probability math</strong> (weights from our study of 10 markets, Sep 29 – Dec 24). Market state 50%: in 90 similar setups (a flat week after a 10-day fall of 0.9 band) price went on to reach 1.3 bands lower in 43% of cases and 1.3 bands higher in 14%, E = -0.50; of that, -0.25 is the downward drift common to all 10 markets in the sample, and -0.25 comes from the setup itself. Fundamentals 35%: warm January outlook -2, storage surplus -0.5, record output and more rigs -0.5, record LNG feedgas and record-low EU storage +1, January expiry 0, F = -0.38. Positioning and options 10%: new puts at $2.35–2.85, open interest falling to a 3-month low, funds covering part of a large short, -0.25. Analysts 5%: one short-term bearish view, -0.5. C = 0.50 × (-0.50) + 0.35 × (-0.38) + 0.10 × (-0.25) + 0.05 × (-0.5) = -0.43. Flat is 26%: the share of similar setups that stayed inside the band. Math: P(up) = 0.74 × (0.5 − 0.5 × 0.43) = 21%; P(down) = 0.74 × (0.5 + 0.5 × 0.43) = 53%. <strong>Down (53%):</strong> a close below $3.044 breaks the triple bottom and opens <strong>$2.84–2.90</strong>, by Dec 31 – Jan 8, after the Dec 31 and Jan 7 storage reports. <strong>Up (21%):</strong> a close above $3.249 opens <strong>$3.34–3.40</strong>, under the $3.40 and $3.50 calls, by Jan 4–11; it needs colder mid-January model runs. <strong>Flat (26%):</strong> price holds $2.944–3.306. The Dec 31 storage report is the first test: a draw well above normal with colder maps favours the up branch; a small draw keeps the down zone in play.
+      </p>
+      <p class="text-xs sm:text-sm text-slate-600 bg-slate-50 border border-slate-200/80 rounded-lg p-3">
+        <strong class="text-slate-900">External Analysts</strong> (15% layer of the score): one view found: FXEmpire's short-term outlook for January gas is bearish, with warm forecasts and the storage surplus keeping pressure on prices (<a class="src" href="https://www.fxempire.com/forecasts/article/natural-gas-news-warm-forecasts-and-storage-surplus-keep-pressure-on-prices-1653880" target="_blank" rel="noopener">FXEmpire</a>). Net -0.5.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+      2. Why (Fundamental &amp; Microstructure Breakdown)
+    </h2>
+    <div class="space-y-4 text-sm text-slate-700 leading-relaxed">
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.1 Fundamental Drivers &amp; Macro Primacy:</strong>
+        <strong>Warm January against record LNG pull.</strong> NOAA favours above-normal temperatures across nearly every central and eastern state through Jan 9 (<a class="src" href="https://tgftp.ncep.noaa.gov/data/raw/fx/fxus06.kwbc.pmd.mrd.txt" target="_blank" rel="noopener">NOAA CPC, Dec 26</a>). Supply is at records: Lower 48 output averaged 115.44 Bcf/d in December through Dec 17 (<a class="src" href="https://www.pgjonline.com/news/2026/december/368mmbtu-us-natural-gas-futures-fall-6-on-near-record-output-milder-weather" target="_blank" rel="noopener">Reuters via PGJ, Dec 17</a>), and gas rigs rose by one to 127 (<a class="src" href="https://rbnenergy.com/daily-posts/analyst-insight/us-rig-count-two-613-ahead-christmas-permian-leads" target="_blank" rel="noopener">RBN, citing Baker Hughes, Dec 23</a>). Demand from exporters is also at records: LNG feedgas averaged 20.1 Bcf/d through Dec 14 (<a class="src" href="https://aga.org/research-policy/resource-library/natural-gas-market-indicators-december-17-2026/" target="_blank" rel="noopener">AGA, Dec 17</a>). Europe needs that gas: EU storage was 54.95% full on Dec 23, a record low for the date, and the EU ban on remaining Russian LNG starts Jan 1, yet the Dutch TTF price fell 9.1% from Dec 22 to Dec 24 (<a class="src" href="https://kalshi.com/markets/kxttfmon/dutch-ttf-gas-monthly/kxttfmon-31dec261659" target="_blank" rel="noopener">Kalshi digest citing Anadolu and GIE</a>). JKM: not found. Canadian imports: not found. Producer curtailments: none found.
+        <br><br>
+        <strong>Who wants what, and what it means for the window:</strong>
+        <ul class="mt-1">
+          <li class="mb-1">• <strong>Speculators:</strong> money managers are net short 210,694 contracts (15th percentile) and covered 46,525 in the week: the short is still large, so a cold shift would force more covering.</li>
+          <li class="mb-1">• <strong>Other large traders:</strong> added 25,122 to their short, now 22,772: they sold into the covering.</li>
+          <li class="mb-1">• <strong>Swap dealers:</strong> net long 201,744, falling for five readings to the low of the window.</li>
+          <li class="mb-1">• <strong>Producers:</strong> net long 28,738 (87th percentile): little hedge selling at $3.</li>
+          <li>• <strong>Option buyers:</strong> fresh puts at $2.35 (+464), $2.40 (+113), $2.55 (+78), $2.75 (+70) and $2.85 (+70): downside protection is being bought.</li>
+        </ul>
+      </div>
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.2 OI, COT, Option Walls &amp; Curve:</strong>
+        <ul>
+          <li class="mb-1.5">• <strong>Open Interest:</strong> total 1,514,543 contracts, -4.1% on the week, falling for four readings to a 3-month low: positions are being closed. NGG27 OI rose from 177,289 on Dec 18 to 206,364 on Dec 24 as the roll moves into February (<a class="src" href="https://www.barchart.com/futures/quotes/NGG27/price-history/historical" target="_blank" rel="noopener">Barchart</a>).</li>
+          <li class="mb-1.5">• <strong>Option Walls (as of Dec 23):</strong> above price: $3.40 (1,175), <strong>$3.50 (3,469)</strong>, $3.85 (3,257). Below: <strong>$2.70 (3,129)</strong>, $2.50 (942). The $3.25 put cluster is now above price. No sizable wall stands inside the down zone.</li>
+          <li>• <strong>Curve:</strong> steep backwardation: January $3.44, February $3.12, March $2.34, April $2.32. Once January expires on Dec 29, February is the front month, and the market already prices a mild end of winter.</li>
+        </ul>
+      </div>
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.3 Cross-Asset &amp; Relative Value:</strong>
+        European gas fell 9.1% in two days despite record-low EU storage (<a class="src" href="https://kalshi.com/markets/kxttfmon/dutch-ttf-gas-monthly/kxttfmon-31dec261659" target="_blank" rel="noopener">Kalshi digest citing Anadolu and GIE</a>), so the export pull is not lifting Henry Hub. Gas has no direct peer in our set; the Nasdaq-100 gained 3.3% in five sessions while January gas lost 3.6%.
+      </div>
+      <div class="p-4 rounded-lg bg-slate-50 border border-slate-200/80">
+        <strong class="text-slate-900 block mb-1">2.4 Subordinate Technical Confirmation:</strong>
+        February prices: the Dec 21 low of $3.044, the Dec 7 low of $3.042 and the Dec 24 low of $3.056 form a triple bottom; the Dec 22 high of $3.249 caps the last week (<a class="src" href="https://www.barchart.com/futures/quotes/NGG27/price-history/historical" target="_blank" rel="noopener">Barchart</a>). January-contract indicators: <code class="font-mono text-xs">RSI(14) = 46.5</code>, -5.7 in five sessions; MFI 53.2 runs 6.7 points above RSI, so money came in ahead of price; ATR(14) 5.67%, price 5.3% below the 20-day average. Typical daily move is 2.59%, about 8 cents on February.
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white border border-slate-200 rounded-xl p-4 sm:p-6 shadow-sm">
+    <h2 class="text-base sm:text-lg font-bold text-slate-900 mb-4 pb-2 border-b border-slate-100 uppercase">
+      3. Upcoming Events &amp; Triggers (Dec 28, 2026 – Jan 11, 2027)
+    </h2>
+    <div class="table-wrap">
+      <table class="w-full text-sm text-left border-collapse min-w-[720px]">
+        <thead>
+          <tr class="bg-slate-50 border-y border-slate-200 text-slate-600 font-semibold">
+            <th class="py-3 px-4">Event / Release</th>
+            <th class="py-3 px-4">Market Impact &amp; Transmission Mechanism for NGG27</th>
+            <th class="py-3 px-4 whitespace-nowrap">Date</th>
+            <th class="py-3 px-4">Impact</th>
+            <th class="py-3 px-4">Reference / Prior</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200 text-slate-700">
+          <tr class="hover:bg-slate-50/80 bg-amber-50/30">
+            <td class="py-3 px-4 font-semibold text-slate-900">NOAA 6–10 and 8–14 Day Outlooks</td>
+            <td class="py-3 px-4">Mid-January cold decides direction.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">Daily</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+            <td class="py-3 px-4">15:00–16:00 ET (23:00–00:00 MSK) (<a class="src" href="https://tgftp.ncep.noaa.gov/data/raw/fx/fxus06.kwbc.pmd.mrd.txt" target="_blank" rel="noopener">NOAA CPC, Dec 26</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">NGF27 Last Trading Day</td>
+            <td class="py-3 px-4">February becomes the front month.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-29</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+            <td class="py-3 px-4">Expiration 12/29/26 (<a class="src" href="https://www.barchart.com/futures/quotes/NGF27" target="_blank" rel="noopener">Barchart</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">CFTC Commitments of Traders (data Dec 28)</td>
+            <td class="py-3 px-4">How much short covering.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-30</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">15:30 ET (23:30 MSK); prior MM net -210,694 (<a class="src" href="https://cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm" target="_blank" rel="noopener">CFTC</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80 bg-amber-50/30">
+            <td class="py-3 px-4 font-semibold text-slate-900">EIA Weekly Storage Report (week to Dec 25)</td>
+            <td class="py-3 px-4">Draw versus surplus.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2026-12-31</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+            <td class="py-3 px-4">10:30 ET (18:30 MSK); consensus not found; prior -101 Bcf (<a class="src" href="https://ir.eia.gov/ngs/schedule.html" target="_blank" rel="noopener">EIA schedule</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">New Year: US Markets Closed</td>
+            <td class="py-3 px-4">No trading.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2027-01-01</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">(<a class="src" href="https://www.bbntimes.com/technology/nasdaq-closed-for-christmas-at-25-187-15-after-1-2-weekly-gain-when-us-markets-reopen" target="_blank" rel="noopener">BBN Times</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">CFTC Commitments of Traders (data Dec 30)</td>
+            <td class="py-3 px-4">Holiday-delayed release.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2027-01-04</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">15:30 ET (23:30 MSK) (<a class="src" href="https://cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm" target="_blank" rel="noopener">CFTC</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">EIA Weekly Storage Report (week to Jan 1)</td>
+            <td class="py-3 px-4">Holiday-week draw.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2027-01-07</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-rose-100 text-rose-800">High</span></td>
+            <td class="py-3 px-4">10:30 ET (18:30 MSK); consensus not found (<a class="src" href="https://ir.eia.gov/ngs/schedule.html" target="_blank" rel="noopener">EIA schedule</a>)</td>
+          </tr>
+          <tr class="hover:bg-slate-50/80">
+            <td class="py-3 px-4 font-semibold text-slate-900">US Jobs Report (Dec)</td>
+            <td class="py-3 px-4">Dollar and risk tone.</td>
+            <td class="py-3 px-4 whitespace-nowrap font-medium">2027-01-08</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 text-xs font-semibold rounded bg-amber-100 text-amber-800">Medium</span></td>
+            <td class="py-3 px-4">8:30 ET (16:30 MSK) (<a class="src" href="https://www.regardsofwallstreet.com/news/december-jobs-report-2026-january-8-date-forecast" target="_blank" rel="noopener">Regards of Wall Street, citing BLS</a>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script>
+(function() {
+  const labels = [
+    '2026-12-11', '2026-12-14', '2026-12-15', '2026-12-16', '2026-12-17', '2026-12-18', '2026-12-21', '2026-12-22', '2026-12-23', '2026-12-24',
+    '2026-12-28', '2026-12-29', '2026-12-30', '2026-12-31', '2027-01-04', '2027-01-05', '2027-01-06', '2027-01-07', '2027-01-08', '2027-01-11'
+  ];
+
+  const ohlcData = [
+    { xIndex: 0, o: 3.419, h: 3.481, l: 3.350, c: 3.418 },
+    { xIndex: 1, o: 3.371, h: 3.423, l: 3.286, c: 3.369 },
+    { xIndex: 2, o: 3.346, h: 3.389, l: 3.276, c: 3.337 },
+    { xIndex: 3, o: 3.357, h: 3.446, l: 3.306, c: 3.311 },
+    { xIndex: 4, o: 3.327, h: 3.375, l: 3.101, c: 3.145 },
+    { xIndex: 5, o: 3.160, h: 3.170, l: 3.087, c: 3.114 },
+    { xIndex: 6, o: 3.111, h: 3.167, l: 3.044, c: 3.145 },
+    { xIndex: 7, o: 3.145, h: 3.249, l: 3.132, c: 3.181 },
+    { xIndex: 8, o: 3.165, h: 3.215, l: 3.135, c: 3.181 },
+    { xIndex: 9, o: 3.181, h: 3.192, l: 3.056, c: 3.125 }
+  ];
+
+  const closePlaceholders = labels.map((_, idx) => {
+    const found = ohlcData.find(d => d.xIndex === idx);
+    return found ? found.c : null;
+  });
+
+  const TARGET_HI = 2.9, TARGET_LO = 2.84;
+  const horizontalLevels = [
+    { price: 3.85, label: '$3.85 Call Cluster (3,257)', color: '#dc2626', width: 3.3, dash: [] },
+    { price: 3.5, label: '$3.50 Call Cluster (3,469)', color: '#dc2626', width: 3.4, dash: [] },
+    { price: 3.5, label: '$3.50 Invalidation (close above)', color: '#dc2626', width: 2.2, dash: [2, 4] },
+    { price: 3.4, label: '$3.40 Call Wall (1,175)', color: '#dc2626', width: 2.8, dash: [] },
+    { price: 3.4, label: '$3.40 Upside Branch (+8.8%)', color: '#be123c', width: 2.0, dash: [4, 4] },
+    { price: 3.34, label: '$3.34 Upside Branch (+6.9%)', color: '#be123c', width: 2.0, dash: [4, 4] },
+    { price: 2.9, label: '$2.90 Main Target (-7.2%)', color: '#15803d', width: 2.0, dash: [4, 4] },
+    { price: 2.84, label: '$2.84 Main Target (-9.1%)', color: '#15803d', width: 2.0, dash: [4, 4] },
+    { price: 2.75, label: '$2.75 Invalidation (close below)', color: '#dc2626', width: 2.2, dash: [2, 4] },
+    { price: 2.7, label: '$2.70 Put Cluster (3,129)', color: '#16a34a', width: 3.3, dash: [] },
+    { price: 2.5, label: '$2.50 Put Cluster (942)', color: '#16a34a', width: 2.5, dash: [] }
+  ];
+
+  function drawRoundedRect(ctx, x, y, width, height, radius) {
+    ctx.beginPath();
+    ctx.moveTo(x + radius, y);
+    ctx.lineTo(x + width - radius, y);
+    ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
+    ctx.lineTo(x + width, y + height - radius);
+    ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
+    ctx.lineTo(x + radius, y + height);
+    ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
+    ctx.lineTo(x, y + radius);
+    ctx.quadraticCurveTo(x, y, x + radius, y);
+    ctx.closePath();
+  }
+
+  const staticCandlesAndLevelsPlugin = {
+    id: 'staticCandlesAndLevelsPlugin',
+    beforeLayout(chart) {
+      chart.options.layout.padding.right = window.innerWidth < 640 ? 12 : 240;
+    },
+    beforeDatasetsDraw(chart) {
+      const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+      ctx.save();
+
+      const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+      ctx.fillStyle = 'rgba(241, 245, 249, 0.45)';
+      ctx.fillRect(xDivider, top, right - xDivider, bottom - top);
+      ctx.beginPath();
+      ctx.strokeStyle = '#cbd5e1';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([4, 4]);
+      ctx.moveTo(xDivider, top);
+      ctx.lineTo(xDivider, bottom);
+      ctx.stroke();
+
+      const yTopTarget = y.getPixelForValue(TARGET_HI);
+      const yBottomTarget = y.getPixelForValue(TARGET_LO);
+      const clampTop = Math.max(top, Math.min(bottom, yTopTarget));
+      const clampBottom = Math.max(top, Math.min(bottom, yBottomTarget));
+      if (clampBottom > clampTop) {
+        ctx.fillStyle = 'rgba(34, 197, 94, 0.18)';
+        ctx.fillRect(left, clampTop, right - left, clampBottom - clampTop);
+      }
+
+      horizontalLevels
+        .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+        .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+        .forEach(lvl => {
+          ctx.beginPath();
+          ctx.strokeStyle = lvl.color;
+          ctx.lineWidth = lvl.width;
+          ctx.setLineDash(lvl.dash);
+          ctx.moveTo(left, lvl.yPos);
+          ctx.lineTo(right, lvl.yPos);
+          ctx.stroke();
+        });
+
+      const slotWidth = x.getPixelForValue(1) - x.getPixelForValue(0);
+      const candleWidth = Math.max(6, Math.min(22, slotWidth * 0.58));
+      const closesOnly = ohlcData.filter(d => d.o == null);
+      if (closesOnly.length) {
+        ctx.beginPath();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = '#0f172a';
+        ctx.lineWidth = 2;
+        closesOnly.forEach((d, i) => {
+          const px = x.getPixelForValue(d.xIndex), py = y.getPixelForValue(d.c);
+          if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+        });
+        ctx.stroke();
+        closesOnly.forEach(d => {
+          ctx.beginPath();
+          ctx.fillStyle = '#0f172a';
+          ctx.arc(x.getPixelForValue(d.xIndex), y.getPixelForValue(d.c), 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      ohlcData.filter(d => d.o != null).forEach(d => {
+        const xCenter = x.getPixelForValue(d.xIndex);
+        const yHigh = y.getPixelForValue(d.h), yLow = y.getPixelForValue(d.l);
+        const yOpen = y.getPixelForValue(d.o), yClose = y.getPixelForValue(d.c);
+        const isBull = d.c >= d.o;
+        const fillColor = isBull ? '#16a34a' : '#dc2626';
+        const borderColor = isBull ? '#15803d' : '#b91c1c';
+        ctx.beginPath();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1.5;
+        ctx.moveTo(xCenter, yHigh);
+        ctx.lineTo(xCenter, yLow);
+        ctx.stroke();
+        const bodyTop = Math.min(yOpen, yClose);
+        const bodyHeight = Math.max(2, Math.max(yOpen, yClose) - bodyTop);
+        ctx.fillStyle = fillColor;
+        ctx.fillRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+        ctx.strokeStyle = borderColor;
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(xCenter - candleWidth / 2, bodyTop, candleWidth, bodyHeight);
+      });
+      ctx.restore();
+    },
+    afterDatasetsDraw(chart) {
+      const { ctx, chartArea: { left, right, top, bottom }, scales: { x, y } } = chart;
+      const isMobile = window.innerWidth < 640;
+      ctx.save();
+
+      const xDivider = (x.getPixelForValue(9) + x.getPixelForValue(10)) / 2;
+      ctx.font = '600 10px Inter, sans-serif';
+      ctx.fillStyle = '#64748b';
+      ctx.textAlign = 'left';
+      ctx.fillText(isMobile ? 'ACTUAL' : 'ACTUAL SESSIONS (DEC 11 – DEC 24)', left + 8, top + 14);
+      ctx.fillText(isMobile ? 'FORECAST' : 'FORECAST WINDOW / RESERVED SPACE', xDivider + 10, top + 14);
+
+      ctx.font = isMobile ? '600 10px Inter, sans-serif' : '600 11px Inter, sans-serif';
+      ctx.textBaseline = 'middle';
+      const visibleLevels = horizontalLevels
+        .map(lvl => ({ ...lvl, yPos: y.getPixelForValue(lvl.price) }))
+        .filter(lvl => lvl.yPos >= top - 4 && lvl.yPos <= bottom + 4)
+        .sort((a, b) => a.yPos - b.yPos);
+
+      const minLabelGap = 14;
+      for (let i = 0; i < visibleLevels.length; i++) {
+        visibleLevels[i].labelY = i === 0
+          ? Math.max(top + 8, visibleLevels[i].yPos)
+          : Math.max(visibleLevels[i].yPos, visibleLevels[i - 1].labelY + minLabelGap);
+      }
+
+      visibleLevels.forEach(lvl => {
+        if (!isMobile) {
+          if (Math.abs(lvl.labelY - lvl.yPos) > 2) {
+            ctx.beginPath();
+            ctx.setLineDash([]);
+            ctx.lineWidth = 1;
+            ctx.strokeStyle = lvl.color;
+            ctx.moveTo(right, lvl.yPos);
+            ctx.lineTo(right + 6, lvl.labelY);
+            ctx.stroke();
+          }
+          ctx.textAlign = 'left';
+          ctx.fillStyle = lvl.color;
+          ctx.fillText(lvl.label, right + 9, lvl.labelY);
+        } else {
+          ctx.textAlign = 'right';
+          const textWidth = ctx.measureText(lvl.label).width;
+          const pillPaddingX = 5, pillHeight = 13;
+          drawRoundedRect(ctx, right - 6 - textWidth - pillPaddingX, lvl.labelY - pillHeight / 2, textWidth + pillPaddingX * 2, pillHeight, 3);
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.90)';
+          ctx.fill();
+          ctx.fillStyle = lvl.color;
+          ctx.fillText(lvl.label, right - 6, lvl.labelY);
+        }
+      });
+      ctx.restore();
+    }
+  };
+
+  const plChart = new Chart(document.getElementById('plChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: labels,
+      datasets: [{
+        label: 'NGG27 Close',
+        data: closePlaceholders,
+        borderColor: 'transparent',
+        backgroundColor: 'transparent',
+        pointRadius: 0,
+        pointHoverRadius: 0
+      }]
+    },
+    options: {
+      responsive: true,
+      maintainAspectRatio: false,
+      animation: false,
+      events: [],
+      layout: { padding: { right: window.innerWidth < 640 ? 12 : 240, top: 16, bottom: 10, left: 4 } },
+      plugins: { legend: { display: false }, tooltip: { enabled: false } },
+      scales: {
+        y: {
+          min: 2.7, max: 3.55,
+          ticks: { stepSize: 0.05, callback: (val) => '$' + val.toLocaleString('en-US') },
+          title: { display: true, text: 'Price (USD / MMBtu)', font: { weight: '600' } },
+          grid: { color: '#f1f5f9' }
+        },
+        x: {
+          offset: true,
+          ticks: { maxRotation: 45, minRotation: 0, callback: function(value, index) { return index < 10 ? labels[index] : ''; } },
+          title: { display: true, text: 'Trading Session (Left Half: Historical OHLC | Right Half: Reserved Forecast Space)', font: { weight: '600' } },
+          grid: { color: '#f1f5f9' }
+        }
+      }
+    },
+    plugins: [staticCandlesAndLevelsPlugin]
+  });
+
+  const btnZoomActive = document.getElementById('btnZoomActive');
+  const btnZoomFull = document.getElementById('btnZoomFull');
+  function setZoom(min, max, step, on, off) {
+    plChart.options.scales.y.min = min;
+    plChart.options.scales.y.max = max;
+    plChart.options.scales.y.ticks.stepSize = step;
+    on.classList.add('zoom-btn-active'); on.classList.remove('zoom-btn-inactive');
+    off.classList.remove('zoom-btn-active'); off.classList.add('zoom-btn-inactive');
+    plChart.update();
+  }
+  btnZoomActive.addEventListener('click', () => setZoom(2.7, 3.55, 0.05, btnZoomActive, btnZoomFull));
+  btnZoomFull.addEventListener('click', () => setZoom(2.4, 3.95, 0.1, btnZoomFull, btnZoomActive));
+})();
+</script>
